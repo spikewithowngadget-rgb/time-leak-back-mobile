@@ -31,6 +31,9 @@ class CalendarEntryModel {
 
   String get fullName => '$name.$extension';
 
+  /// true если файл заметки уже скачан на устройство.
+  bool get isFileDownloaded => localPath.isNotEmpty;
+
   factory CalendarEntryModel.fromEntity(CalendarEntry entity) {
     return CalendarEntryModel(
       id: entity.id,

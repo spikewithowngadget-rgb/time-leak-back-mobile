@@ -44,7 +44,7 @@ void setupLocator() {
   sl.registerFactory(() => LoginCubit(sl<AuthRepository>()));
   sl.registerLazySingleton(() => RegisterCubit(sl<AuthRepository>()));
   sl.registerLazySingleton(() => UserCubit(sl<UserRepository>()));
-  sl.registerLazySingleton(() => ResetPasswordCubit(sl<AuthRepository>()));
+  sl.registerFactory(() => ResetPasswordCubit(sl<AuthRepository>()));
   sl.registerLazySingleton(() => NotificationService(sl<SyncedNotesRepository>()));
   sl.registerLazySingleton(() => AppIconBadgeService(sl<SyncedNotesRepository>(), sl<NotificationService>()));
 }

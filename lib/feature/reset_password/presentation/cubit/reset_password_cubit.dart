@@ -29,36 +29,37 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
   ResetPasswordCubit(this._repository) : super(ResetInitial());
 
-  // Шаг 1: Запрос кода
+  void _safeEmit(ResetPasswordState state) {
+    if (!isClosed) emit(state);
+  }
+
   Future<void> sendResetOtp(String phone) async {
-    emit(ResetLoading());
+    _safeEmit(ResetLoading());
     try {
       final res = await _repository.requestPasswordResetOtp(phone);
-      emit(ResetOtpSent(res.requestId));
+      _safeEmit(ResetOtpSent(res.requestId));
     } catch (e) {
-      emit(ResetError(e.toString()));
+      _safeEmit(ResetError(e.toString()));
     }
   }
 
-  // Шаг 2: Проверка кода
   Future<void> verifyResetCode(String requestId, String code) async {
-    emit(ResetLoading());
+    _safeEmit(ResetLoading());
     try {
       final res = await _repository.verifyPasswordResetOtp(requestId, code);
-      emit(ResetOtpVerified(res.verificationToken));
+      _safeEmit(ResetOtpVerified(res.verificationToken));
     } catch (e) {
-      emit(ResetError(e.toString()));
+      _safeEmit(ResetError(e.toString()));
     }
   }
 
-  // Шаг 3: Установка нового пароля
   Future<void> confirmNewPassword({
     required String phone,
     required String newPassword,
     required String confirmPassword,
     required String token,
   }) async {
-    emit(ResetLoading());
+    _safeEmit(ResetLoading());
     try {
       await _repository.confirmPasswordReset(
         phone: phone,
@@ -66,9 +67,9 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
         confirmPassword: confirmPassword,
         verificationToken: token,
       );
-      emit(ResetSuccess());
+      _safeEmit(ResetSuccess());
     } catch (e) {
-      emit(ResetError(e.toString()));
+      _safeEmit(ResetError(e.toString()));
     }
   }
 }

@@ -103,13 +103,13 @@ class CalendarCubit extends Cubit<CalendarState> {
     _watchYearsWithNotes();
   }
 
-  /// Синхронизация с бэком: подтянуть заметки в локальную БД (после переустановки/логина).
+  /// Cache-first: show local data immediately, then sync metadata from backend
+  /// and refresh badges without blocking the UI.
   Future<void> syncFromBackend() async {
+    loadMarkedDates();
     try {
       await _repo.syncFromBackend();
       loadMarkedDates();
-      // Бейдж обновится через watchUpcomingEntriesCount при insert'ах;
-      // дополнительно переприменяем на случай, если permission только что выдали.
       unawaited(sl<AppIconBadgeService>().refresh());
     } catch (_) {}
   }
@@ -206,6 +206,15 @@ class CalendarCubit extends Cubit<CalendarState> {
     _dataSubscription = _repo.watchCalendarsByDate(cleanDate).listen((models) {
       emit(state.copyWith(savedData: models));
     });
+
+    // Lazy-загрузка файлов: скачать полные заметки за выбранный день с API.
+    unawaited(_loadDayFiles(cleanDate));
+  }
+
+  Future<void> _loadDayFiles(DateTime date) async {
+    try {
+      await _repo.loadDayFromBackend(date);
+    } catch (_) {}
   }
 
   void clearPendingReminder() {

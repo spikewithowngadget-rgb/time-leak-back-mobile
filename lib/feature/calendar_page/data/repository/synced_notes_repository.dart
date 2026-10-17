@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:time_leak_flutter/core/dependencies/injection.dart';
 import 'package:time_leak_flutter/feature/calendar_page/data/models/calendar_entry_model.dart';
 import 'package:time_leak_flutter/feature/calendar_page/data/repository/calendar_repository.dart';
+import 'package:time_leak_flutter/feature/core/data/model/note_model.dart';
 import 'package:time_leak_flutter/feature/core/data/repository/notes_repository.dart';
 import 'package:time_leak_flutter/feature/locale/cubit/locale_cubit.dart';
 import 'package:time_leak_flutter/l10n/app_localizations.dart';
@@ -45,15 +46,15 @@ class SyncedNotesRepository {
   }) async {
     final result = await _local.putCalendar(pickedPath: pickedPath, type: type, date: date, title: noteTitle);
 
-    // Важно для UX: не ждём ответ бэка, чтобы сразу показать диалог напоминания.
-    // Локальная запись уже сохранена, а синхронизацию выполняем в фоне.
     unawaited(() async {
       try {
-        final note = await _api.createNote(noteType: noteTitle, filePaths: [result.localPath]);
+        final note = await _api.createNote(
+          noteType: noteTitle,
+          noteDate: formatNoteDate(date),
+          filePaths: [result.localPath],
+        );
         await _local.setBackendNoteId(result.id, note.id);
-      } catch (_) {
-        // офлайн или ошибка API — запись уже есть локально
-      }
+      } catch (_) {}
     }());
 
     return result;
@@ -83,6 +84,7 @@ class SyncedNotesRepository {
               title ??
               model.title ??
               calendarDefaultNoteTitle(lookupAppLocalizations(sl<LocaleCubit>().state), model.date),
+          noteDate: date != null ? formatNoteDate(date) : null,
         );
       } catch (_) {}
     }
@@ -109,13 +111,46 @@ class SyncedNotesRepository {
   /// Скачать файл в папку «Загрузки».
   Future<void> downloadCalendar(CalendarEntryModel model) => _local.downloadCalendar(model);
 
-  /// Синхронизация с бэком: загрузить заметки с API и сохранить в локальную БД.
-  /// Каждая новая запись попадает в локальную БД → поток бейджа обновляется сам.
+  // --- Синхронизация метаданных (для бейджей на календаре) ---
+
+  /// Синхронизация с бэком: загрузить **метаданные** заметок и создать записи-заглушки в БД.
+  /// Файлы НЕ скачиваются — только бейджи на календаре.
   Future<void> syncFromBackend() async {
-    final response = await _api.getNotes();
-    for (final note in response.data) {
-      final alreadyExists = await _local.hasEntryWithBackendNoteId(note.id);
+    final now = DateTime.now();
+    final from = formatNoteDate(DateTime(now.year, now.month, 1));
+    final to = formatNoteDate(DateTime(now.year + 10, 12, 31));
+
+    final metadata = await _api.getAllMetadata(from: from, to: to);
+    for (final meta in metadata) {
+      final alreadyExists = await _local.hasEntryWithBackendNoteId(meta.id);
       if (alreadyExists) continue;
+
+      final type = _mapFileType(meta.fileType);
+      await _local.insertSyncedEntry(
+        localPath: '',
+        originalName: meta.noteType,
+        extension: _extensionForType(meta.fileType),
+        type: type,
+        date: meta.calendarDate,
+        title: meta.noteType,
+        backendNoteId: meta.id,
+      );
+    }
+  }
+
+  // --- Lazy-загрузка файлов для конкретного дня ---
+
+  /// Загрузить полные заметки за день с API и скачать файлы.
+  /// Вызывается при тапе на день в календаре.
+  Future<void> loadDayFromBackend(DateTime date) async {
+    final dateStr = formatNoteDate(date);
+    final response = await _api.getNotesByDate(dateStr);
+
+    for (final note in response.data) {
+      final existing = await _local.getEntryByBackendNoteId(note.id);
+
+      if (existing != null && existing.isFileDownloaded) continue;
+
       if (note.noteFiles.isEmpty) continue;
 
       final firstUrl = note.noteFiles.first;
@@ -128,17 +163,29 @@ class SyncedNotesRepository {
         continue;
       }
 
-      await _local.insertSyncedEntry(
-        localPath: savePath,
-        originalName: name,
-        extension: extension,
-        type: type,
-        date: note.createdAt,
-        title: note.noteType,
-        backendNoteId: note.id,
-      );
+      if (existing != null) {
+        await _local.updateEntryFile(
+          existing.id,
+          localPath: savePath,
+          originalName: name,
+          extension: extension,
+          type: type,
+        );
+      } else {
+        await _local.insertSyncedEntry(
+          localPath: savePath,
+          originalName: name,
+          extension: extension,
+          type: type,
+          date: note.calendarDate,
+          title: note.noteType,
+          backendNoteId: note.id,
+        );
+      }
     }
   }
+
+  // --- Вспомогательные методы ---
 
   /// Из URL вида .../note-files/document/uuid.pdf извлечь type, extension, name.
   static (String type, String extension, String name) _parseNoteFileUrl(String url) {
@@ -159,5 +206,23 @@ class SyncedNotesRepository {
       }
     }
     return (type, extension, name);
+  }
+
+  static String _mapFileType(String apiFileType) {
+    return switch (apiFileType) {
+      'document' => 'doc',
+      '' => 'doc',
+      _ => apiFileType,
+    };
+  }
+
+  static String _extensionForType(String apiFileType) {
+    return switch (apiFileType) {
+      'image' => 'jpg',
+      'video' => 'mp4',
+      'audio' => 'm4a',
+      'document' => 'pdf',
+      _ => 'bin',
+    };
   }
 }

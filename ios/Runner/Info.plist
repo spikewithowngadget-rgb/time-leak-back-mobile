@@ -79,5 +79,10 @@
 	<!-- Export compliance: standard HTTPS/OS crypto only (no custom non-exempt encryption). -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>https</string>
+		<string>http</string>
+	</array>
 </dict>
 </plist>

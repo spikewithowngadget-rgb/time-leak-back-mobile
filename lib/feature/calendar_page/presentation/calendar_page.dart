@@ -14,6 +14,7 @@ import 'package:time_leak_flutter/core/router/app_router.gr.dart';
 import 'package:time_leak_flutter/core/shared/responsive.dart';
 import 'package:time_leak_flutter/feature/ads/data/model/ad_model.dart';
 import 'package:time_leak_flutter/feature/ads/data/repository/ads_repository.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:time_leak_flutter/feature/calendar_page/data/models/calendar_entry_model.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/cubit/calendar_cubit.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/action_panel.dart';
@@ -23,6 +24,7 @@ import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/medi
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/reminder_dialog.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/snack_bar.dart';
 import 'package:time_leak_flutter/feature/locale/cubit/locale_cubit.dart';
+import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/update_dialog.dart';
 import 'package:time_leak_flutter/feature/pin/presentation/calendar_pin_gate.dart';
 import 'package:time_leak_flutter/feature/user/cubit/user_cubit.dart';
 
@@ -52,6 +54,7 @@ class _CalendarViewState extends State<CalendarView> {
     sl<UserCubit>().fetchUser();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<CalendarCubit>().syncFromBackend();
+      UpdateChecker.checkAndShowDialog(context);
     });
   }
 
@@ -650,6 +653,9 @@ class EntryItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!entry.isFileDownloaded) {
+      return _PendingDownloadCard(title: entry.title ?? entry.name);
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -659,6 +665,40 @@ class EntryItemWidget extends StatelessWidget {
           MediaItemCard(file: File(entry.localPath), type: entry.type),
         EntryActionMenu(entry: entry),
       ],
+    );
+  }
+}
+
+class _PendingDownloadCard extends StatelessWidget {
+  final String title;
+  const _PendingDownloadCard({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.brandColor,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        children: [
+          const SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.brandColor1),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              title,
+              style: AppStyle.style(15, fontWeight: FontWeight.w500),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -818,40 +858,108 @@ class CalendarAdBlock extends StatelessWidget {
         if (ad == null || !ad.isActive || ad.imageUrl.isEmpty) return const SizedBox.shrink();
 
         final hPad = AppResponsive.horizontalPadding(context);
-        final adHeight = (AppResponsive.screenWidth(context) * 0.42).clamp(120.0, 180.0);
+        final adHeight = (AppResponsive.screenWidth(context) * 0.48).clamp(160.0, 220.0);
 
         return Padding(
           padding: EdgeInsets.fromLTRB(hPad, 24, hPad, 0),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Material(
-              color: AppColors.backgroundColor,
-              child: InkWell(
-                onTap: () {
-                  if (ad.targetUrl.isNotEmpty) {
-                    // При необходимости можно добавить url_launcher
-                  }
-                },
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: GestureDetector(
+            onTap: () {
+              if (ad.targetUrl.isNotEmpty) {
+                launchUrl(Uri.parse(ad.targetUrl), mode: LaunchMode.externalApplication);
+              }
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.brandColor1.withValues(alpha: 0.18),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Stack(
                   children: [
-                    if (ad.imageUrl.isNotEmpty)
-                      Image.network(
-                        ad.imageUrl,
+                    Image.network(
+                      ad.imageUrl,
+                      height: adHeight,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
                         height: adHeight,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const SizedBox(height: 120),
+                        color: AppColors.brandColor,
                       ),
-                    if (ad.title.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Text(
-                          ad.title,
-                          style: AppStyle.style(14, color: AppColors.black, fontWeight: FontWeight.w600),
+                    ),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withValues(alpha: 0.55),
+                            ],
+                            stops: const [0.35, 1.0],
+                          ),
                         ),
                       ),
+                    ),
+                    Positioned(
+                      top: 10,
+                      left: 12,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.campaign_rounded, size: 14, color: AppColors.brandColor1),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Ad',
+                              style: AppStyle.style(11, color: AppColors.brandColor3, fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (ad.title.isNotEmpty)
+                      Positioned(
+                        left: 16,
+                        right: 60,
+                        bottom: 16,
+                        child: Text(
+                          ad.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppStyle.style(
+                            16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            height: 1.25,
+                          ),
+                        ),
+                      ),
+                    Positioned(
+                      right: 12,
+                      bottom: 12,
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: AppColors.brandColor1,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+                      ),
+                    ),
                   ],
                 ),
               ),

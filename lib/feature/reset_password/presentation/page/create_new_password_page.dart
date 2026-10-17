@@ -10,6 +10,7 @@ import 'package:time_leak_flutter/core/shared/responsive.dart' show AuthPageHead
 import 'package:time_leak_flutter/core/shared/text_field.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/snack_bar.dart';
 import 'package:time_leak_flutter/feature/reset_password/presentation/cubit/reset_password_cubit.dart';
+import 'package:time_leak_flutter/feature/reset_password/presentation/widget/password_requirements.dart';
 
 @RoutePage()
 class CreateNewPasswordPage extends StatefulWidget {
@@ -25,6 +26,17 @@ class CreateNewPasswordPage extends StatefulWidget {
 class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
   final _passController = TextEditingController();
   final _confirmController = TextEditingController();
+  String _password = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _passController.addListener(() {
+      if (_passController.text != _password) {
+        setState(() => _password = _passController.text);
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -80,6 +92,8 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
                   isPassword: true,
                   enabled: state is! ResetLoading,
                 ),
+                SizedBox(height: context.heightByContext(12)),
+                PasswordRequirements(password: _password),
                 SizedBox(height: context.heightByContext(16)),
                 AppTextField(
                   controller: _confirmController,

@@ -25,6 +25,16 @@ class AccountDeactivatedException implements Exception {
   String toString() => message;
 }
 
+/// Бросается при 429 от email OTP: содержит retry_after_seconds для таймера UI.
+class EmailOtpRateLimitException implements Exception {
+  final String message;
+  final int? retryAfterSeconds;
+  EmailOtpRateLimitException(this.message, {this.retryAfterSeconds});
+
+  @override
+  String toString() => message;
+}
+
 class AuthRepository {
   final Dio _dio;
   final AppDatabase _db;
@@ -175,6 +185,48 @@ class AuthRepository {
       await _dio.post('/api/v1/auth/password-reset/confirm', data: body);
     } on DioException catch (e) {
       throw _messageFromDioException(e, fallback: 'Не удалось сменить пароль');
+    }
+  }
+
+  /// Отправить email OTP (POST /api/v1/auth/email-otp/request).
+  Future<EmailOtpRequestResponse> requestEmailOtp(String email) async {
+    try {
+      final response = await _dio.post(
+        '/api/v1/auth/email-otp/request',
+        data: {'email': email},
+      );
+      return EmailOtpRequestResponse.fromJson(response.data as Map<String, dynamic>);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 429) {
+        final data = e.response?.data;
+        final retryAfter = data is Map ? (data['retry_after_seconds'] as num?)?.toInt() : null;
+        throw EmailOtpRateLimitException(
+          _messageFromDioException(e, fallback: 'Слишком частые запросы'),
+          retryAfterSeconds: retryAfter,
+        );
+      }
+      throw _messageFromDioException(e, fallback: 'Не удалось отправить код на email');
+    }
+  }
+
+  /// Проверить email OTP (POST /api/v1/auth/email-otp/verify).
+  Future<EmailOtpVerifyResponse> verifyEmailOtp(String requestId, String code) async {
+    try {
+      final response = await _dio.post(
+        '/api/v1/auth/email-otp/verify',
+        data: {'request_id': requestId, 'code': code},
+      );
+      return EmailOtpVerifyResponse.fromJson(response.data as Map<String, dynamic>);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 429) {
+        final data = e.response?.data;
+        final retryAfter = data is Map ? (data['retry_after_seconds'] as num?)?.toInt() : null;
+        throw EmailOtpRateLimitException(
+          _messageFromDioException(e, fallback: 'Слишком много попыток'),
+          retryAfterSeconds: retryAfter,
+        );
+      }
+      throw _messageFromDioException(e, fallback: 'Неверный код');
     }
   }
 

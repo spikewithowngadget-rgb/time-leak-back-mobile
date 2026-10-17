@@ -176,6 +176,33 @@ class CalendarRepository {
     );
   }
 
+  /// Обновить файл для ранее вставленной метаданные-записи (после скачивания файла).
+  Future<void> updateEntryFile(
+    int entryId, {
+    required String localPath,
+    required String originalName,
+    required String extension,
+    required String type,
+  }) async {
+    await (_db.update(_db.calendarEntries)..where((t) => t.id.equals(entryId))).write(
+      CalendarEntriesCompanion(
+        localPath: Value(localPath),
+        originalName: Value(originalName),
+        extension: Value(extension),
+        type: Value(type),
+      ),
+    );
+  }
+
+  /// Найти локальную запись по backend_note_id и вернуть её.
+  Future<CalendarEntryModel?> getEntryByBackendNoteId(String backendNoteId) async {
+    final list = await (_db.select(
+      _db.calendarEntries,
+    )..where((t) => t.backendNoteId.equals(backendNoteId))).get();
+    if (list.isEmpty) return null;
+    return CalendarEntryModel.fromEntity(list.first);
+  }
+
   // --- Delete ---
 
   /// Удалить запись и файл с диска.
