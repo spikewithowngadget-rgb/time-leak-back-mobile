@@ -2,7 +2,7 @@ name: time_leak_flutter
 description: "TimeLeak: attach photos, videos, audio and documents to calendar dates and get reminders."
 publish_to: 'none'
 
-version: 1.2.3+30
+version: 1.2.4+30
 
 
 
