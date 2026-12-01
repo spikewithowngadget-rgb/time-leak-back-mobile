@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "يتطلب هذا التطبيق إذن الوصول إلى الكاميرا لالتقاط صور لتاريخ محدد.";
+"NSMicrophoneUsageDescription" = "يتطلب هذا التطبيق إذن الوصول إلى الميكروفون لتسجيل ملاحظات صوتية.";
+"NSPhotoLibraryUsageDescription" = "يتطلب هذا التطبيق إذن الوصول إلى المعرض لتحديد الصور لتاريخ محدد.";
+"NSPhotoLibraryAddUsageDescription" = "يتطلب هذا التطبيق إذن الحفظ في مكتبة الصور.";
+"NSFaceIDUsageDescription" = "افتح قفل TimeLeak باستخدام Face ID";

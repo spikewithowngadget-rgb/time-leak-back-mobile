@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfx/pdfx.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:time_leak_flutter/core/extension/l10n_ext.dart';
 import 'package:time_leak_flutter/core/resources/colors.dart';
 import 'package:time_leak_flutter/core/resources/style.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/snack_bar.dart';
@@ -38,7 +39,7 @@ class MediaFileOpener {
   static Future<void> open(BuildContext context, {required File file, required String type}) async {
     if (!await file.exists()) {
       if (context.mounted) {
-        TopSnackBar.show(context, message: 'File not found', duration: const Duration(seconds: 2));
+        TopSnackBar.show(context, message: context.l10n.media_errorFileNotFound, duration: const Duration(seconds: 2));
       }
       return;
     }
@@ -86,7 +87,7 @@ class MediaFileOpener {
       await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: p.basename(file.path)));
     } catch (_) {
       if (context.mounted) {
-        TopSnackBar.show(context, message: 'Could not open file', duration: const Duration(seconds: 2));
+        TopSnackBar.show(context, message: context.l10n.media_errorOpenFile, duration: const Duration(seconds: 2));
       }
     }
   }

@@ -9,23 +9,28 @@
       "fr",
       "hi",
       "it",
+      "ja",
+      "ko",
       "pt",
       "ru",
       "zh"
     ],
-    "total_keys": 129,
-    "keys_needing_translation": 21,
-    "generated_at": "2026-06-24T04:27:54.100247+00:00"
+    "total_keys": 171,
+    "keys_needing_translation": 0,
+    "generated_at": "2026-11-09T07:23:35.538894+00:00"
   },
   "missing_summary": {
-    "ar": 21,
-    "de": 21,
-    "es": 21,
-    "fr": 21,
-    "hi": 21,
-    "it": 21,
-    "pt": 21,
-    "zh": 21
+    "ar": 0,
+    "de": 0,
+    "es": 0,
+    "fr": 0,
+    "hi": 0,
+    "it": 0,
+    "ja": 0,
+    "ko": 0,
+    "pt": 0,
+    "ru": 0,
+    "zh": 0
   },
   "strings": {
     "login_welcomeBack": {
@@ -33,15 +38,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Welcome Back",
-        "de": "Welcome Back",
-        "es": "Welcome Back",
-        "fr": "Welcome Back",
-        "hi": "Welcome Back",
-        "it": "Welcome Back",
-        "pt": "Welcome Back",
+        "ar": "مرحبًا بعودتك",
+        "de": "Willkommen zurück",
+        "es": "Bienvenido de nuevo",
+        "fr": "Bon retour",
+        "hi": "वापसी पर स्वागत है",
+        "it": "Bentornato",
+        "ja": "おかえりなさい",
+        "ko": "다시 오신 것을 환영합니다",
+        "pt": "Bem-vindo de volta",
         "ru": "Добро пожаловать",
-        "zh": "Welcome Back"
+        "zh": "欢迎回来"
       }
     },
     "login_subtitle": {
@@ -49,15 +56,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Sign in to your TimeLeak account",
-        "de": "Sign in to your TimeLeak account",
-        "es": "Sign in to your TimeLeak account",
-        "fr": "Sign in to your TimeLeak account",
-        "hi": "Sign in to your TimeLeak account",
-        "it": "Sign in to your TimeLeak account",
-        "pt": "Sign in to your TimeLeak account",
+        "ar": "سجّل الدخول إلى حسابك في TimeLeak",
+        "de": "Melden Sie sich bei Ihrem TimeLeak-Konto an",
+        "es": "Inicia sesión en tu cuenta de TimeLeak",
+        "fr": "Connectez-vous à votre compte TimeLeak",
+        "hi": "अपने TimeLeak खाते में साइन इन करें",
+        "it": "Accedi al tuo account TimeLeak",
+        "ja": "TimeLeakアカウントにサインイン",
+        "ko": "TimeLeak 계정에 로그인하세요",
+        "pt": "Entre na sua conta TimeLeak",
         "ru": "Войдите в свой аккаунт TimeLeak",
-        "zh": "Sign in to your TimeLeak account"
+        "zh": "登录你的 TimeLeak 账户"
       }
     },
     "login_phoneLabel": {
@@ -65,15 +74,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Phone",
-        "de": "Phone",
-        "es": "Phone",
-        "fr": "Phone",
-        "hi": "Phone",
-        "it": "Phone",
-        "pt": "Phone",
+        "ar": "الهاتف",
+        "de": "Telefon",
+        "es": "Teléfono",
+        "fr": "Téléphone",
+        "hi": "फ़ोन",
+        "it": "Telefono",
+        "ja": "電話番号",
+        "ko": "전화번호",
+        "pt": "Telefone",
         "ru": "Телефон",
-        "zh": "Phone"
+        "zh": "手机"
       }
     },
     "login_passwordLabel": {
@@ -81,15 +92,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Password",
-        "de": "Password",
-        "es": "Password",
-        "fr": "Password",
-        "hi": "Password",
+        "ar": "كلمة المرور",
+        "de": "Passwort",
+        "es": "Contraseña",
+        "fr": "Mot de passe",
+        "hi": "पासवर्ड",
         "it": "Password",
-        "pt": "Password",
+        "ja": "パスワード",
+        "ko": "비밀번호",
+        "pt": "Senha",
         "ru": "Пароль",
-        "zh": "Password"
+        "zh": "密码"
       }
     },
     "login_forgotPassword": {
@@ -97,15 +110,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Forgot password?",
-        "de": "Forgot password?",
-        "es": "Forgot password?",
-        "fr": "Forgot password?",
-        "hi": "Forgot password?",
-        "it": "Forgot password?",
-        "pt": "Forgot password?",
+        "ar": "هل نسيت كلمة المرور؟",
+        "de": "Passwort vergessen?",
+        "es": "¿Olvidaste tu contraseña?",
+        "fr": "Mot de passe oublié ?",
+        "hi": "पासवर्ड भूल गए?",
+        "it": "Password dimenticata?",
+        "ja": "パスワードをお忘れですか？",
+        "ko": "비밀번호를 잊으셨나요?",
+        "pt": "Esqueceu a senha?",
         "ru": "Забыли пароль?",
-        "zh": "Forgot password?"
+        "zh": "忘记密码？"
       }
     },
     "login_signIn": {
@@ -113,15 +128,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Sign in",
-        "de": "Sign in",
-        "es": "Sign in",
-        "fr": "Sign in",
-        "hi": "Sign in",
-        "it": "Sign in",
-        "pt": "Sign in",
+        "ar": "تسجيل الدخول",
+        "de": "Anmelden",
+        "es": "Iniciar sesión",
+        "fr": "Se connecter",
+        "hi": "साइन इन करें",
+        "it": "Accedi",
+        "ja": "サインイン",
+        "ko": "로그인",
+        "pt": "Entrar",
         "ru": "Войти",
-        "zh": "Sign in"
+        "zh": "登录"
       }
     },
     "login_noAccount": {
@@ -129,15 +146,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "No account? ",
-        "de": "No account? ",
-        "es": "No account? ",
-        "fr": "No account? ",
-        "hi": "No account? ",
-        "it": "No account? ",
-        "pt": "No account? ",
+        "ar": "ليس لديك حساب؟",
+        "de": "Kein Konto?",
+        "es": "¿No tienes cuenta?",
+        "fr": "Pas de compte ?",
+        "hi": "खाता नहीं है?",
+        "it": "Non hai un account?",
+        "ja": "アカウントをお持ちでない方は",
+        "ko": "계정이 없으신가요?",
+        "pt": "Não tem conta?",
         "ru": "Нет аккаунта? ",
-        "zh": "No account? "
+        "zh": "没有账户？"
       }
     },
     "login_registerLink": {
@@ -145,15 +164,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Sign up",
-        "de": "Sign up",
-        "es": "Sign up",
-        "fr": "Sign up",
-        "hi": "Sign up",
-        "it": "Sign up",
-        "pt": "Sign up",
+        "ar": "إنشاء حساب",
+        "de": "Registrieren",
+        "es": "Regístrate",
+        "fr": "S'inscrire",
+        "hi": "साइन अप करें",
+        "it": "Registrati",
+        "ja": "新規登録",
+        "ko": "가입하기",
+        "pt": "Cadastre-se",
         "ru": "Зарегистрироваться",
-        "zh": "Sign up"
+        "zh": "注册"
       }
     },
     "register_title": {
@@ -161,15 +182,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Registration",
-        "de": "Registration",
-        "es": "Registration",
-        "fr": "Registration",
-        "hi": "Registration",
-        "it": "Registration",
-        "pt": "Registration",
+        "ar": "التسجيل",
+        "de": "Registrierung",
+        "es": "Registro",
+        "fr": "Inscription",
+        "hi": "पंजीकरण",
+        "it": "Registrazione",
+        "ja": "新規登録",
+        "ko": "회원가입",
+        "pt": "Cadastro",
         "ru": "Регистрация",
-        "zh": "Registration"
+        "zh": "注册"
       }
     },
     "register_phoneSubtitle": {
@@ -177,15 +200,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Enter your phone number to receive a verification code",
-        "de": "Enter your phone number to receive a verification code",
-        "es": "Enter your phone number to receive a verification code",
-        "fr": "Enter your phone number to receive a verification code",
-        "hi": "Enter your phone number to receive a verification code",
-        "it": "Enter your phone number to receive a verification code",
-        "pt": "Enter your phone number to receive a verification code",
+        "ar": "أدخل رقم هاتفك لتلقي رمز التحقق",
+        "de": "Geben Sie Ihre Telefonnummer ein, um einen Bestätigungscode zu erhalten",
+        "es": "Introduce tu número de teléfono para recibir un código de verificación",
+        "fr": "Saisissez votre numéro de téléphone pour recevoir un code de vérification",
+        "hi": "सत्यापन कोड पाने के लिए अपना फ़ोन नंबर दर्ज करें",
+        "it": "Inserisci il tuo numero di telefono per ricevere un codice di verifica",
+        "ja": "確認コードを受け取る電話番号を入力してください",
+        "ko": "인증 코드를 받을 전화번호를 입력하세요",
+        "pt": "Digite seu número de telefone para receber um código de verificação",
         "ru": "Введите ваш номер телефона для получения кода подтверждения",
-        "zh": "Enter your phone number to receive a verification code"
+        "zh": "输入手机号码以接收验证码"
       }
     },
     "register_phoneLabel": {
@@ -193,15 +218,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Phone number",
-        "de": "Phone number",
-        "es": "Phone number",
-        "fr": "Phone number",
-        "hi": "Phone number",
-        "it": "Phone number",
-        "pt": "Phone number",
+        "ar": "رقم الهاتف",
+        "de": "Telefonnummer",
+        "es": "Número de teléfono",
+        "fr": "Numéro de téléphone",
+        "hi": "फ़ोन नंबर",
+        "it": "Numero di telefono",
+        "ja": "電話番号",
+        "ko": "전화번호",
+        "pt": "Número de telefone",
         "ru": "Номер телефона",
-        "zh": "Phone number"
+        "zh": "手机号码"
       }
     },
     "register_getCode": {
@@ -209,15 +236,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Get code",
-        "de": "Get code",
-        "es": "Get code",
-        "fr": "Get code",
-        "hi": "Get code",
-        "it": "Get code",
-        "pt": "Get code",
+        "ar": "الحصول على الرمز",
+        "de": "Code anfordern",
+        "es": "Obtener código",
+        "fr": "Obtenir le code",
+        "hi": "कोड पाएँ",
+        "it": "Ottieni il codice",
+        "ja": "コードを取得",
+        "ko": "코드 받기",
+        "pt": "Obter código",
         "ru": "Получить код",
-        "zh": "Get code"
+        "zh": "获取验证码"
       }
     },
     "register_errorEnterPhone": {
@@ -225,15 +254,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Enter your phone number",
-        "de": "Enter your phone number",
-        "es": "Enter your phone number",
-        "fr": "Enter your phone number",
-        "hi": "Enter your phone number",
-        "it": "Enter your phone number",
-        "pt": "Enter your phone number",
+        "ar": "أدخل رقم هاتفك",
+        "de": "Geben Sie Ihre Telefonnummer ein",
+        "es": "Introduce tu número de teléfono",
+        "fr": "Saisissez votre numéro de téléphone",
+        "hi": "अपना फ़ोन नंबर दर्ज करें",
+        "it": "Inserisci il numero di telefono",
+        "ja": "電話番号を入力してください",
+        "ko": "전화번호를 입력하세요",
+        "pt": "Digite seu número de telefone",
         "ru": "Введите номер телефона",
-        "zh": "Enter your phone number"
+        "zh": "请输入手机号码"
       }
     },
     "register_verifyTitle": {
@@ -241,15 +272,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Verification",
-        "de": "Verification",
-        "es": "Verification",
-        "fr": "Verification",
-        "hi": "Verification",
-        "it": "Verification",
-        "pt": "Verification",
+        "ar": "التحقق",
+        "de": "Bestätigung",
+        "es": "Verificación",
+        "fr": "Vérification",
+        "hi": "सत्यापन",
+        "it": "Verifica",
+        "ja": "確認",
+        "ko": "인증",
+        "pt": "Verificação",
         "ru": "Подтверждение",
-        "zh": "Verification"
+        "zh": "验证"
       }
     },
     "register_verifySubtitle": {
@@ -259,15 +292,17 @@
       ],
       "missing_in": [],
       "translations": {
-        "ar": "We sent a code to {phone}",
-        "de": "We sent a code to {phone}",
-        "es": "We sent a code to {phone}",
-        "fr": "We sent a code to {phone}",
-        "hi": "We sent a code to {phone}",
-        "it": "We sent a code to {phone}",
-        "pt": "We sent a code to {phone}",
+        "ar": "أرسلنا رمزًا إلى {phone}",
+        "de": "Wir haben einen Code an {phone} gesendet",
+        "es": "Hemos enviado un código a {phone}",
+        "fr": "Nous avons envoyé un code au {phone}",
+        "hi": "हमने {phone} पर कोड भेजा है",
+        "it": "Abbiamo inviato un codice a {phone}",
+        "ja": "{phone} にコードを送信しました",
+        "ko": "{phone}(으)로 코드를 보냈습니다",
+        "pt": "Enviamos um código para {phone}",
         "ru": "Мы отправили код на номер {phone}",
-        "zh": "We sent a code to {phone}"
+        "zh": "我们已将验证码发送至 {phone}"
       }
     },
     "register_smsCodeLabel": {
@@ -275,15 +310,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "SMS code",
-        "de": "SMS code",
-        "es": "SMS code",
-        "fr": "SMS code",
-        "hi": "SMS code",
-        "it": "SMS code",
-        "pt": "SMS code",
+        "ar": "رمز الرسالة النصية",
+        "de": "SMS-Code",
+        "es": "Código SMS",
+        "fr": "Code SMS",
+        "hi": "SMS कोड",
+        "it": "Codice SMS",
+        "ja": "SMSコード",
+        "ko": "SMS 코드",
+        "pt": "Código SMS",
         "ru": "Код из СМС",
-        "zh": "SMS code"
+        "zh": "短信验证码"
       }
     },
     "register_resendCode": {
@@ -291,15 +328,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Resend code",
-        "de": "Resend code",
-        "es": "Resend code",
-        "fr": "Resend code",
-        "hi": "Resend code",
-        "it": "Resend code",
-        "pt": "Resend code",
+        "ar": "إعادة إرسال الرمز",
+        "de": "Code erneut senden",
+        "es": "Reenviar código",
+        "fr": "Renvoyer le code",
+        "hi": "कोड दोबारा भेजें",
+        "it": "Invia di nuovo il codice",
+        "ja": "コードを再送信",
+        "ko": "코드 다시 보내기",
+        "pt": "Reenviar código",
         "ru": "Отправить код повторно",
-        "zh": "Resend code"
+        "zh": "重新发送验证码"
       }
     },
     "register_confirm": {
@@ -307,15 +346,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Confirm",
-        "de": "Confirm",
-        "es": "Confirm",
-        "fr": "Confirm",
-        "hi": "Confirm",
-        "it": "Confirm",
-        "pt": "Confirm",
+        "ar": "تأكيد",
+        "de": "Bestätigen",
+        "es": "Confirmar",
+        "fr": "Confirmer",
+        "hi": "पुष्टि करें",
+        "it": "Conferma",
+        "ja": "確認する",
+        "ko": "확인",
+        "pt": "Confirmar",
         "ru": "Подтвердить",
-        "zh": "Confirm"
+        "zh": "确认"
       }
     },
     "register_errorEnterFullCode": {
@@ -323,15 +364,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Enter the full code",
-        "de": "Enter the full code",
-        "es": "Enter the full code",
-        "fr": "Enter the full code",
-        "hi": "Enter the full code",
-        "it": "Enter the full code",
-        "pt": "Enter the full code",
+        "ar": "أدخل الرمز كاملًا",
+        "de": "Geben Sie den vollständigen Code ein",
+        "es": "Introduce el código completo",
+        "fr": "Saisissez le code complet",
+        "hi": "पूरा कोड दर्ज करें",
+        "it": "Inserisci il codice completo",
+        "ja": "コードをすべて入力してください",
+        "ko": "코드를 모두 입력하세요",
+        "pt": "Digite o código completo",
         "ru": "Введите полный код",
-        "zh": "Enter the full code"
+        "zh": "请输入完整的验证码"
       }
     },
     "register_passwordTitle": {
@@ -339,15 +382,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Create a password",
-        "de": "Create a password",
-        "es": "Create a password",
-        "fr": "Create a password",
-        "hi": "Create a password",
-        "it": "Create a password",
-        "pt": "Create a password",
+        "ar": "أنشئ كلمة مرور",
+        "de": "Passwort erstellen",
+        "es": "Crea una contraseña",
+        "fr": "Créez un mot de passe",
+        "hi": "पासवर्ड बनाएँ",
+        "it": "Crea una password",
+        "ja": "パスワードを作成",
+        "ko": "비밀번호 만들기",
+        "pt": "Crie uma senha",
         "ru": "Придумайте пароль",
-        "zh": "Create a password"
+        "zh": "创建密码"
       }
     },
     "register_passwordSubtitle": {
@@ -355,15 +400,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Use at least 8 characters for a strong password",
-        "de": "Use at least 8 characters for a strong password",
-        "es": "Use at least 8 characters for a strong password",
-        "fr": "Use at least 8 characters for a strong password",
-        "hi": "Use at least 8 characters for a strong password",
-        "it": "Use at least 8 characters for a strong password",
-        "pt": "Use at least 8 characters for a strong password",
+        "ar": "استخدم 8 أحرف على الأقل لكلمة مرور قوية",
+        "de": "Verwenden Sie mindestens 8 Zeichen für ein sicheres Passwort",
+        "es": "Usa al menos 8 caracteres para una contraseña segura",
+        "fr": "Utilisez au moins 8 caractères pour un mot de passe sûr",
+        "hi": "मज़बूत पासवर्ड के लिए कम से कम 8 अक्षरों का उपयोग करें",
+        "it": "Usa almeno 8 caratteri per una password sicura",
+        "ja": "安全のため8文字以上で設定してください",
+        "ko": "안전한 비밀번호를 위해 8자 이상 입력하세요",
+        "pt": "Use pelo menos 8 caracteres para uma senha forte",
         "ru": "Пароль должен быть надежным и содержать не менее 8 символов",
-        "zh": "Use at least 8 characters for a strong password"
+        "zh": "请使用至少 8 个字符以确保密码安全"
       }
     },
     "register_confirmPasswordLabel": {
@@ -371,15 +418,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Confirm password",
-        "de": "Confirm password",
-        "es": "Confirm password",
-        "fr": "Confirm password",
-        "hi": "Confirm password",
-        "it": "Confirm password",
-        "pt": "Confirm password",
+        "ar": "تأكيد كلمة المرور",
+        "de": "Passwort bestätigen",
+        "es": "Confirmar contraseña",
+        "fr": "Confirmer le mot de passe",
+        "hi": "पासवर्ड की पुष्टि करें",
+        "it": "Conferma password",
+        "ja": "パスワードの確認",
+        "ko": "비밀번호 확인",
+        "pt": "Confirmar senha",
         "ru": "Подтвердите пароль",
-        "zh": "Confirm password"
+        "zh": "确认密码"
       }
     },
     "register_complete": {
@@ -387,15 +436,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Complete registration",
-        "de": "Complete registration",
-        "es": "Complete registration",
-        "fr": "Complete registration",
-        "hi": "Complete registration",
-        "it": "Complete registration",
-        "pt": "Complete registration",
+        "ar": "إكمال التسجيل",
+        "de": "Registrierung abschließen",
+        "es": "Completar registro",
+        "fr": "Terminer l'inscription",
+        "hi": "पंजीकरण पूरा करें",
+        "it": "Completa la registrazione",
+        "ja": "登録を完了",
+        "ko": "가입 완료",
+        "pt": "Concluir cadastro",
         "ru": "Завершить регистрацию",
-        "zh": "Complete registration"
+        "zh": "完成注册"
       }
     },
     "register_success": {
@@ -403,15 +454,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Registration successful!",
-        "de": "Registration successful!",
-        "es": "Registration successful!",
-        "fr": "Registration successful!",
-        "hi": "Registration successful!",
-        "it": "Registration successful!",
-        "pt": "Registration successful!",
+        "ar": "تم التسجيل بنجاح!",
+        "de": "Registrierung erfolgreich!",
+        "es": "¡Registro completado!",
+        "fr": "Inscription réussie !",
+        "hi": "पंजीकरण सफल रहा!",
+        "it": "Registrazione completata!",
+        "ja": "登録が完了しました！",
+        "ko": "가입이 완료되었습니다!",
+        "pt": "Cadastro realizado com sucesso!",
         "ru": "Регистрация прошла успешно!",
-        "zh": "Registration successful!"
+        "zh": "注册成功！"
       }
     },
     "register_errorFillAllFields": {
@@ -419,15 +472,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Fill in all fields",
-        "de": "Fill in all fields",
-        "es": "Fill in all fields",
-        "fr": "Fill in all fields",
-        "hi": "Fill in all fields",
-        "it": "Fill in all fields",
-        "pt": "Fill in all fields",
+        "ar": "املأ جميع الحقول",
+        "de": "Füllen Sie alle Felder aus",
+        "es": "Rellena todos los campos",
+        "fr": "Remplissez tous les champs",
+        "hi": "सभी फ़ील्ड भरें",
+        "it": "Compila tutti i campi",
+        "ja": "すべての項目を入力してください",
+        "ko": "모든 항목을 입력하세요",
+        "pt": "Preencha todos os campos",
         "ru": "Заполните все поля",
-        "zh": "Fill in all fields"
+        "zh": "请填写所有字段"
       }
     },
     "register_errorPasswordsMismatch": {
@@ -435,15 +490,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Passwords do not match",
-        "de": "Passwords do not match",
-        "es": "Passwords do not match",
-        "fr": "Passwords do not match",
-        "hi": "Passwords do not match",
-        "it": "Passwords do not match",
-        "pt": "Passwords do not match",
+        "ar": "كلمتا المرور غير متطابقتين",
+        "de": "Die Passwörter stimmen nicht überein",
+        "es": "Las contraseñas no coinciden",
+        "fr": "Les mots de passe ne correspondent pas",
+        "hi": "पासवर्ड मेल नहीं खाते",
+        "it": "Le password non coincidono",
+        "ja": "パスワードが一致しません",
+        "ko": "비밀번호가 일치하지 않습니다",
+        "pt": "As senhas não coincidem",
         "ru": "Пароли не совпадают",
-        "zh": "Passwords do not match"
+        "zh": "两次输入的密码不一致"
       }
     },
     "register_errorPasswordTooShort": {
@@ -451,15 +508,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Password is too short",
-        "de": "Password is too short",
-        "es": "Password is too short",
-        "fr": "Password is too short",
-        "hi": "Password is too short",
-        "it": "Password is too short",
-        "pt": "Password is too short",
+        "ar": "كلمة المرور قصيرة جدًا",
+        "de": "Das Passwort ist zu kurz",
+        "es": "La contraseña es demasiado corta",
+        "fr": "Le mot de passe est trop court",
+        "hi": "पासवर्ड बहुत छोटा है",
+        "it": "La password è troppo corta",
+        "ja": "パスワードが短すぎます",
+        "ko": "비밀번호가 너무 짧습니다",
+        "pt": "A senha é muito curta",
         "ru": "Пароль слишком короткий",
-        "zh": "Password is too short"
+        "zh": "密码太短"
       }
     },
     "reset_title": {
@@ -467,15 +526,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Password recovery",
-        "de": "Password recovery",
-        "es": "Password recovery",
-        "fr": "Password recovery",
-        "hi": "Password recovery",
-        "it": "Password recovery",
-        "pt": "Password recovery",
+        "ar": "استعادة كلمة المرور",
+        "de": "Passwort wiederherstellen",
+        "es": "Recuperar contraseña",
+        "fr": "Récupération du mot de passe",
+        "hi": "पासवर्ड पुनर्प्राप्ति",
+        "it": "Recupero password",
+        "ja": "パスワードの再設定",
+        "ko": "비밀번호 찾기",
+        "pt": "Recuperação de senha",
         "ru": "Восстановление",
-        "zh": "Password recovery"
+        "zh": "找回密码"
       }
     },
     "reset_subtitle": {
@@ -483,15 +544,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Enter your phone number to receive an access code",
-        "de": "Enter your phone number to receive an access code",
-        "es": "Enter your phone number to receive an access code",
-        "fr": "Enter your phone number to receive an access code",
-        "hi": "Enter your phone number to receive an access code",
-        "it": "Enter your phone number to receive an access code",
-        "pt": "Enter your phone number to receive an access code",
+        "ar": "أدخل رقم هاتفك لتلقي رمز الوصول",
+        "de": "Geben Sie Ihre Telefonnummer ein, um einen Zugangscode zu erhalten",
+        "es": "Introduce tu número de teléfono para recibir un código de acceso",
+        "fr": "Saisissez votre numéro de téléphone pour recevoir un code d'accès",
+        "hi": "एक्सेस कोड पाने के लिए अपना फ़ोन नंबर दर्ज करें",
+        "it": "Inserisci il tuo numero di telefono per ricevere un codice di accesso",
+        "ja": "アクセスコードを受け取る電話番号を入力してください",
+        "ko": "액세스 코드를 받을 전화번호를 입력하세요",
+        "pt": "Digite seu número de telefone para receber um código de acesso",
         "ru": "Введите номер телефона, чтобы получить код доступа",
-        "zh": "Enter your phone number to receive an access code"
+        "zh": "输入手机号码以接收访问码"
       }
     },
     "reset_sendCode": {
@@ -499,15 +562,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Send code",
-        "de": "Send code",
-        "es": "Send code",
-        "fr": "Send code",
-        "hi": "Send code",
-        "it": "Send code",
-        "pt": "Send code",
+        "ar": "إرسال الرمز",
+        "de": "Code senden",
+        "es": "Enviar código",
+        "fr": "Envoyer le code",
+        "hi": "कोड भेजें",
+        "it": "Invia codice",
+        "ja": "コードを送信",
+        "ko": "코드 보내기",
+        "pt": "Enviar código",
         "ru": "Отправить код",
-        "zh": "Send code"
+        "zh": "发送验证码"
       }
     },
     "reset_verifyTitle": {
@@ -515,15 +580,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Verification code",
-        "de": "Verification code",
-        "es": "Verification code",
-        "fr": "Verification code",
-        "hi": "Verification code",
-        "it": "Verification code",
-        "pt": "Verification code",
+        "ar": "رمز التحقق",
+        "de": "Bestätigungscode",
+        "es": "Código de verificación",
+        "fr": "Code de vérification",
+        "hi": "सत्यापन कोड",
+        "it": "Codice di verifica",
+        "ja": "確認コード",
+        "ko": "인증 코드",
+        "pt": "Código de verificação",
         "ru": "Код подтверждения",
-        "zh": "Verification code"
+        "zh": "验证码"
       }
     },
     "reset_verifySubtitle": {
@@ -533,15 +600,17 @@
       ],
       "missing_in": [],
       "translations": {
-        "ar": "We sent it to\n{phone}",
-        "de": "We sent it to\n{phone}",
-        "es": "We sent it to\n{phone}",
-        "fr": "We sent it to\n{phone}",
-        "hi": "We sent it to\n{phone}",
-        "it": "We sent it to\n{phone}",
-        "pt": "We sent it to\n{phone}",
+        "ar": "أرسلناه إلى\n{phone}",
+        "de": "Wir haben ihn gesendet an\n{phone}",
+        "es": "Lo hemos enviado a\n{phone}",
+        "fr": "Nous l'avons envoyé au\n{phone}",
+        "hi": "हमने इसे इस नंबर पर भेजा है\n{phone}",
+        "it": "L'abbiamo inviato a\n{phone}",
+        "ja": "次の番号に送信しました\n{phone}",
+        "ko": "다음 번호로 보냈습니다\n{phone}",
+        "pt": "Enviamos para\n{phone}",
         "ru": "Мы отправили его на номер\n{phone}",
-        "zh": "We sent it to\n{phone}"
+        "zh": "已发送至\n{phone}"
       }
     },
     "reset_resendCode": {
@@ -549,15 +618,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Send again",
-        "de": "Send again",
-        "es": "Send again",
-        "fr": "Send again",
-        "hi": "Send again",
-        "it": "Send again",
-        "pt": "Send again",
+        "ar": "الإرسال مرة أخرى",
+        "de": "Erneut senden",
+        "es": "Enviar de nuevo",
+        "fr": "Renvoyer",
+        "hi": "फिर से भेजें",
+        "it": "Invia di nuovo",
+        "ja": "再送信",
+        "ko": "다시 보내기",
+        "pt": "Enviar novamente",
         "ru": "Отправить еще раз",
-        "zh": "Send again"
+        "zh": "再次发送"
       }
     },
     "reset_continue": {
@@ -565,15 +636,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Continue",
-        "de": "Continue",
-        "es": "Continue",
-        "fr": "Continue",
-        "hi": "Continue",
-        "it": "Continue",
-        "pt": "Continue",
+        "ar": "متابعة",
+        "de": "Weiter",
+        "es": "Continuar",
+        "fr": "Continuer",
+        "hi": "जारी रखें",
+        "it": "Continua",
+        "ja": "続ける",
+        "ko": "계속",
+        "pt": "Continuar",
         "ru": "Продолжить",
-        "zh": "Continue"
+        "zh": "继续"
       }
     },
     "reset_newPasswordTitle": {
@@ -581,15 +654,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "New password",
-        "de": "New password",
-        "es": "New password",
-        "fr": "New password",
-        "hi": "New password",
-        "it": "New password",
-        "pt": "New password",
+        "ar": "كلمة مرور جديدة",
+        "de": "Neues Passwort",
+        "es": "Nueva contraseña",
+        "fr": "Nouveau mot de passe",
+        "hi": "नया पासवर्ड",
+        "it": "Nuova password",
+        "ja": "新しいパスワード",
+        "ko": "새 비밀번호",
+        "pt": "Nova senha",
         "ru": "Новый пароль",
-        "zh": "New password"
+        "zh": "新密码"
       }
     },
     "reset_newPasswordSubtitle": {
@@ -597,15 +672,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Create a new password for your account",
-        "de": "Create a new password for your account",
-        "es": "Create a new password for your account",
-        "fr": "Create a new password for your account",
-        "hi": "Create a new password for your account",
-        "it": "Create a new password for your account",
-        "pt": "Create a new password for your account",
+        "ar": "أنشئ كلمة مرور جديدة لحسابك",
+        "de": "Erstellen Sie ein neues Passwort für Ihr Konto",
+        "es": "Crea una nueva contraseña para tu cuenta",
+        "fr": "Créez un nouveau mot de passe pour votre compte",
+        "hi": "अपने खाते के लिए नया पासवर्ड बनाएँ",
+        "it": "Crea una nuova password per il tuo account",
+        "ja": "アカウントの新しいパスワードを作成してください",
+        "ko": "계정의 새 비밀번호를 만드세요",
+        "pt": "Crie uma nova senha para sua conta",
         "ru": "Создайте новый пароль для доступа к вашему аккаунту",
-        "zh": "Create a new password for your account"
+        "zh": "为你的账户创建新密码"
       }
     },
     "reset_passwordHint": {
@@ -613,15 +690,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Password",
-        "de": "Password",
-        "es": "Password",
-        "fr": "Password",
-        "hi": "Password",
+        "ar": "كلمة المرور",
+        "de": "Passwort",
+        "es": "Contraseña",
+        "fr": "Mot de passe",
+        "hi": "पासवर्ड",
         "it": "Password",
-        "pt": "Password",
+        "ja": "パスワード",
+        "ko": "비밀번호",
+        "pt": "Senha",
         "ru": "Пароль",
-        "zh": "Password"
+        "zh": "密码"
       }
     },
     "reset_confirmPasswordHint": {
@@ -629,15 +708,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Repeat password",
-        "de": "Repeat password",
-        "es": "Repeat password",
-        "fr": "Repeat password",
-        "hi": "Repeat password",
-        "it": "Repeat password",
-        "pt": "Repeat password",
+        "ar": "أعد إدخال كلمة المرور",
+        "de": "Passwort wiederholen",
+        "es": "Repite la contraseña",
+        "fr": "Répétez le mot de passe",
+        "hi": "पासवर्ड दोहराएँ",
+        "it": "Ripeti la password",
+        "ja": "パスワードを再入力",
+        "ko": "비밀번호 다시 입력",
+        "pt": "Repita a senha",
         "ru": "Повторите пароль",
-        "zh": "Repeat password"
+        "zh": "再次输入密码"
       }
     },
     "reset_updatePassword": {
@@ -645,15 +726,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Update password",
-        "de": "Update password",
-        "es": "Update password",
-        "fr": "Update password",
-        "hi": "Update password",
-        "it": "Update password",
-        "pt": "Update password",
+        "ar": "تحديث كلمة المرور",
+        "de": "Passwort aktualisieren",
+        "es": "Actualizar contraseña",
+        "fr": "Mettre à jour le mot de passe",
+        "hi": "पासवर्ड अपडेट करें",
+        "it": "Aggiorna password",
+        "ja": "パスワードを更新",
+        "ko": "비밀번호 변경",
+        "pt": "Atualizar senha",
         "ru": "Обновить пароль",
-        "zh": "Update password"
+        "zh": "更新密码"
       }
     },
     "reset_success": {
@@ -661,15 +744,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Password changed successfully!",
-        "de": "Password changed successfully!",
-        "es": "Password changed successfully!",
-        "fr": "Password changed successfully!",
-        "hi": "Password changed successfully!",
-        "it": "Password changed successfully!",
-        "pt": "Password changed successfully!",
+        "ar": "تم تغيير كلمة المرور بنجاح!",
+        "de": "Passwort erfolgreich geändert!",
+        "es": "¡Contraseña cambiada correctamente!",
+        "fr": "Mot de passe modifié avec succès !",
+        "hi": "पासवर्ड सफलतापूर्वक बदल गया!",
+        "it": "Password modificata con successo!",
+        "ja": "パスワードを変更しました！",
+        "ko": "비밀번호가 변경되었습니다!",
+        "pt": "Senha alterada com sucesso!",
         "ru": "Пароль успешно изменен!",
-        "zh": "Password changed successfully!"
+        "zh": "密码修改成功！"
       }
     },
     "reset_errorFillAllFields": {
@@ -677,15 +762,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Fill in all fields",
-        "de": "Fill in all fields",
-        "es": "Fill in all fields",
-        "fr": "Fill in all fields",
-        "hi": "Fill in all fields",
-        "it": "Fill in all fields",
-        "pt": "Fill in all fields",
+        "ar": "املأ جميع الحقول",
+        "de": "Füllen Sie alle Felder aus",
+        "es": "Rellena todos los campos",
+        "fr": "Remplissez tous les champs",
+        "hi": "सभी फ़ील्ड भरें",
+        "it": "Compila tutti i campi",
+        "ja": "すべての項目を入力してください",
+        "ko": "모든 항목을 입력하세요",
+        "pt": "Preencha todos os campos",
         "ru": "Заполните все поля",
-        "zh": "Fill in all fields"
+        "zh": "请填写所有字段"
       }
     },
     "reset_errorPasswordsMismatch": {
@@ -693,15 +780,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Passwords do not match",
-        "de": "Passwords do not match",
-        "es": "Passwords do not match",
-        "fr": "Passwords do not match",
-        "hi": "Passwords do not match",
-        "it": "Passwords do not match",
-        "pt": "Passwords do not match",
+        "ar": "كلمتا المرور غير متطابقتين",
+        "de": "Die Passwörter stimmen nicht überein",
+        "es": "Las contraseñas no coinciden",
+        "fr": "Les mots de passe ne correspondent pas",
+        "hi": "पासवर्ड मेल नहीं खाते",
+        "it": "Le password non coincidono",
+        "ja": "パスワードが一致しません",
+        "ko": "비밀번호가 일치하지 않습니다",
+        "pt": "As senhas não coincidem",
         "ru": "Пароли не совпадают",
-        "zh": "Passwords do not match"
+        "zh": "两次输入的密码不一致"
       }
     },
     "pin_screenTitle": {
@@ -709,15 +798,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Authorization",
-        "de": "Authorization",
-        "es": "Authorization",
-        "fr": "Authorization",
-        "hi": "Authorization",
-        "it": "Authorization",
-        "pt": "Authorization",
+        "ar": "التفويض",
+        "de": "Anmeldung",
+        "es": "Autorización",
+        "fr": "Autorisation",
+        "hi": "प्राधिकरण",
+        "it": "Autorizzazione",
+        "ja": "認証",
+        "ko": "인증",
+        "pt": "Autorização",
         "ru": "Авторизация",
-        "zh": "Authorization"
+        "zh": "授权"
       }
     },
     "pin_accessCode": {
@@ -725,15 +816,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Access code",
-        "de": "Access code",
-        "es": "Access code",
-        "fr": "Access code",
-        "hi": "Access code",
-        "it": "Access code",
-        "pt": "Access code",
+        "ar": "رمز الوصول",
+        "de": "Zugangscode",
+        "es": "Código de acceso",
+        "fr": "Code d'accès",
+        "hi": "एक्सेस कोड",
+        "it": "Codice di accesso",
+        "ja": "アクセスコード",
+        "ko": "액세스 코드",
+        "pt": "Código de acesso",
         "ru": "Код доступа",
-        "zh": "Access code"
+        "zh": "访问码"
       }
     },
     "pin_createCode": {
@@ -741,15 +834,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Create access code",
-        "de": "Create access code",
-        "es": "Create access code",
-        "fr": "Create access code",
-        "hi": "Create access code",
-        "it": "Create access code",
-        "pt": "Create access code",
+        "ar": "أنشئ رمز الوصول",
+        "de": "Zugangscode erstellen",
+        "es": "Crea un código de acceso",
+        "fr": "Créer un code d'accès",
+        "hi": "एक्सेस कोड बनाएँ",
+        "it": "Crea un codice di accesso",
+        "ja": "アクセスコードを作成",
+        "ko": "액세스 코드 만들기",
+        "pt": "Crie um código de acesso",
         "ru": "Придумайте код доступа",
-        "zh": "Create access code"
+        "zh": "创建访问码"
       }
     },
     "pin_confirmCode": {
@@ -757,15 +852,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Confirm code",
-        "de": "Confirm code",
-        "es": "Confirm code",
-        "fr": "Confirm code",
-        "hi": "Confirm code",
-        "it": "Confirm code",
-        "pt": "Confirm code",
+        "ar": "تأكيد الرمز",
+        "de": "Code bestätigen",
+        "es": "Confirma el código",
+        "fr": "Confirmer le code",
+        "hi": "कोड की पुष्टि करें",
+        "it": "Conferma il codice",
+        "ja": "コードを確認",
+        "ko": "코드 확인",
+        "pt": "Confirme o código",
         "ru": "Повторите код",
-        "zh": "Confirm code"
+        "zh": "确认访问码"
       }
     },
     "pin_wrongCode": {
@@ -773,15 +870,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Wrong code",
-        "de": "Wrong code",
-        "es": "Wrong code",
-        "fr": "Wrong code",
-        "hi": "Wrong code",
-        "it": "Wrong code",
-        "pt": "Wrong code",
+        "ar": "رمز خاطئ",
+        "de": "Falscher Code",
+        "es": "Código incorrecto",
+        "fr": "Code incorrect",
+        "hi": "गलत कोड",
+        "it": "Codice errato",
+        "ja": "コードが正しくありません",
+        "ko": "코드가 올바르지 않습니다",
+        "pt": "Código incorreto",
         "ru": "Неверный код",
-        "zh": "Wrong code"
+        "zh": "访问码错误"
       }
     },
     "pin_codesDoNotMatch": {
@@ -789,15 +888,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Codes do not match",
-        "de": "Codes do not match",
-        "es": "Codes do not match",
-        "fr": "Codes do not match",
-        "hi": "Codes do not match",
-        "it": "Codes do not match",
-        "pt": "Codes do not match",
+        "ar": "الرمزان غير متطابقين",
+        "de": "Die Codes stimmen nicht überein",
+        "es": "Los códigos no coinciden",
+        "fr": "Les codes ne correspondent pas",
+        "hi": "कोड मेल नहीं खाते",
+        "it": "I codici non coincidono",
+        "ja": "コードが一致しません",
+        "ko": "코드가 일치하지 않습니다",
+        "pt": "Os códigos não coincidem",
         "ru": "Коды не совпадают",
-        "zh": "Codes do not match"
+        "zh": "两次输入的访问码不一致"
       }
     },
     "pin_biometricReason": {
@@ -805,15 +906,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Unlock the app",
-        "de": "Unlock the app",
-        "es": "Unlock the app",
-        "fr": "Unlock the app",
-        "hi": "Unlock the app",
-        "it": "Unlock the app",
-        "pt": "Unlock the app",
+        "ar": "افتح قفل التطبيق",
+        "de": "App entsperren",
+        "es": "Desbloquea la app",
+        "fr": "Déverrouiller l'application",
+        "hi": "ऐप अनलॉक करें",
+        "it": "Sblocca l'app",
+        "ja": "アプリのロックを解除",
+        "ko": "앱 잠금 해제",
+        "pt": "Desbloqueie o aplicativo",
         "ru": "Разблокируйте приложение",
-        "zh": "Unlock the app"
+        "zh": "解锁应用"
       }
     },
     "drawer_settings": {
@@ -821,15 +924,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Settings",
-        "de": "Settings",
-        "es": "Settings",
-        "fr": "Settings",
-        "hi": "Settings",
-        "it": "Settings",
-        "pt": "Settings",
+        "ar": "الإعدادات",
+        "de": "Einstellungen",
+        "es": "Ajustes",
+        "fr": "Paramètres",
+        "hi": "सेटिंग्स",
+        "it": "Impostazioni",
+        "ja": "設定",
+        "ko": "설정",
+        "pt": "Configurações",
         "ru": "Настройки",
-        "zh": "Settings"
+        "zh": "设置"
       }
     },
     "drawer_language": {
@@ -837,15 +942,17 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Language",
-        "de": "Language",
-        "es": "Language",
-        "fr": "Language",
-        "hi": "Language",
-        "it": "Language",
-        "pt": "Language",
+        "ar": "اللغة",
+        "de": "Sprache",
+        "es": "Idioma",
+        "fr": "Langue",
+        "hi": "भाषा",
+        "it": "Lingua",
+        "ja": "言語",
+        "ko": "언어",
+        "pt": "Idioma",
         "ru": "Язык",
-        "zh": "Language"
+        "zh": "语言"
       }
     },
     "drawer_logout": {
@@ -853,115 +960,89 @@
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "Log out",
-        "de": "Log out",
-        "es": "Log out",
-        "fr": "Log out",
-        "hi": "Log out",
-        "it": "Log out",
-        "pt": "Log out",
+        "ar": "تسجيل الخروج",
+        "de": "Abmelden",
+        "es": "Cerrar sesión",
+        "fr": "Se déconnecter",
+        "hi": "लॉग आउट करें",
+        "it": "Esci",
+        "ja": "ログアウト",
+        "ko": "로그아웃",
+        "pt": "Sair",
         "ru": "Выйти",
-        "zh": "Log out"
+        "zh": "退出登录"
       }
     },
     "drawer_logoutConfirmTitle": {
       "source": "Sign out?",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "تسجيل الخروج؟",
+        "de": "Abmelden?",
+        "es": "¿Cerrar sesión?",
+        "fr": "Se déconnecter ?",
+        "hi": "साइन आउट करें?",
+        "it": "Esci dall'app?",
+        "ja": "ログアウトしますか？",
+        "ko": "로그아웃하시겠습니까?",
+        "pt": "Sair?",
         "ru": "Выйти из приложения?",
-        "zh": ""
+        "zh": "退出登录？"
       }
     },
     "drawer_logoutConfirmBody": {
       "source": "You will need to sign in with your phone and password again.",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "ستحتاج إلى تسجيل الدخول مرة أخرى باستخدام هاتفك وكلمة المرور.",
+        "de": "Sie müssen sich erneut mit Telefonnummer und Passwort anmelden.",
+        "es": "Tendrás que volver a iniciar sesión con tu teléfono y contraseña.",
+        "fr": "Vous devrez vous reconnecter avec votre téléphone et votre mot de passe.",
+        "hi": "आपको अपने फ़ोन और पासवर्ड से फिर से साइन इन करना होगा।",
+        "it": "Dovrai accedere di nuovo con telefono e password.",
+        "ja": "次回は電話番号とパスワードで再度サインインする必要があります。",
+        "ko": "다음에 전화번호와 비밀번호로 다시 로그인해야 합니다.",
+        "pt": "Será necessário entrar novamente com telefone e senha.",
         "ru": "Потребуется снова ввести телефон и пароль при следующем входе.",
-        "zh": ""
+        "zh": "你需要重新使用手机号和密码登录。"
       }
     },
     "drawer_logoutConfirmYes": {
       "source": "Sign out",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "تسجيل الخروج",
+        "de": "Abmelden",
+        "es": "Cerrar sesión",
+        "fr": "Se déconnecter",
+        "hi": "साइन आउट करें",
+        "it": "Esci",
+        "ja": "ログアウト",
+        "ko": "로그아웃",
+        "pt": "Sair",
         "ru": "Выйти",
-        "zh": ""
+        "zh": "退出"
       }
     },
     "drawer_logoutConfirmCancel": {
       "source": "Cancel",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "إلغاء",
+        "de": "Abbrechen",
+        "es": "Cancelar",
+        "fr": "Annuler",
+        "hi": "रद्द करें",
+        "it": "Annulla",
+        "ja": "キャンセル",
+        "ko": "취소",
+        "pt": "Cancelar",
         "ru": "Отмена",
-        "zh": ""
+        "zh": "取消"
       }
     },
     "drawer_about": {
@@ -975,6 +1056,8 @@
         "fr": "À propos de l’app",
         "hi": "ऐप के बारे में",
         "it": "Info sull’app",
+        "ja": "アプリについて",
+        "ko": "앱 정보",
         "pt": "Sobre o app",
         "ru": "О приложении",
         "zh": "关于应用"
@@ -991,6 +1074,8 @@
         "fr": "À propos",
         "hi": "ऐप के बारे में",
         "it": "Informazioni",
+        "ja": "アプリについて",
+        "ko": "앱 정보",
         "pt": "Sobre",
         "ru": "О приложении",
         "zh": "关于应用"
@@ -1003,54 +1088,69 @@
       "translations": {
         "ar": "الإصدار",
         "de": "Version",
-        "es": "Version",
+        "es": "Versión",
         "fr": "Version",
         "hi": "संस्करण",
-        "it": "Version",
-        "pt": "Version",
+        "it": "Versione",
+        "ja": "バージョン",
+        "ko": "버전",
+        "pt": "Versão",
         "ru": "Версия",
         "zh": "版本"
       }
     },
     "about_description": {
-      "source": "TimeLeak helps you capture what matters and tie it to the date you need — photos, voice notes, documents, and more.",
+      "source": "Do you ever lose track of document expiration dates or deadlines for personal or work-related tasks?\n\nThe result: problems, unnecessary expenses, wasted time, and missed opportunities!\n\nWith the TimeLeak app, you can easily attach information—such as photos, videos, audio messages, or documents—to any specific date in your calendar.\n\nWhen the deadline approaches, TimeLeak will send both an audible and a visual notification to your smartphone.\n\nYou can also share this information with colleagues, your spouse, or your children, effectively assigning tasks to them!",
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "يساعدك TimeLeak على حفظ ما يهمك وربطه بالتاريخ الذي تحتاجه — صور، ملاحظات صوتية، مستندات، وأكثر.",
-        "de": "TimeLeak hilft dir, Wichtiges festzuhalten und an das gewünschte Datum zu binden – Fotos, Sprachnotizen, Dokumente und mehr.",
-        "es": "TimeLeak te ayuda a guardar lo importante y vincularlo a la fecha que necesitas — fotos, notas de voz, documentos y más.",
-        "fr": "TimeLeak vous aide à capturer l’essentiel et à l’associer à la date voulue — photos, notes vocales, documents, et plus encore.",
-        "hi": "TimeLeak आपको ज़रूरी चीज़ें सहेजने और उन्हें आपकी मनचाही तारीख़ से जोड़ने में मदद करता है — फ़ोटो, वॉइस नोट्स, दस्तावेज़ और बहुत कुछ।",
-        "it": "TimeLeak ti aiuta a salvare ciò che conta e collegarlo alla data che ti serve — foto, note vocali, documenti e altro.",
-        "pt": "O TimeLeak ajuda você a guardar o que importa e vincular à data que precisa — fotos, notas de voz, documentos e muito mais.",
-        "ru": "TimeLeak помогает фиксировать важное и привязывать к нужной дате: фото, голос, документы и другое.",
-        "zh": "TimeLeak 帮助你记录重要内容并绑定到指定日期——照片、语音笔记、文档等。"
+        "ar": "نسيان مواعيد انتهاء صلاحية المستندات أو المهام، سواءً الشخصية أو المتعلقة بالعمل!\n\nالنتيجة: مشاكل، نفقات غير ضرورية، إهدار للوقت، وخسارة في الأرباح!\n\nفي تطبيق TimeLeak، ما عليك سوى النقر لإرفاق معلومات المهمة (صورة/فيديو/رسالة صوتية/مستند) بالتاريخ المطلوب في تقويمك!\n\nعند اقتراب الموعد النهائي، سيظهر إشعار صوتي ومرئي من TimeLeak على هاتفك الذكي.\n\nيمكنك أيضًا إعادة توجيه معلومات المهمة إلى موظف، أو زوج/زوجة، أو أطفال، وتكليفهم بها!",
+        "de": "Vergessen Sie oft Fristen für Dokumente oder Termine – ob privat oder beruflich?\n\nDie Folge: Probleme, unnötige Ausgaben, Zeitverlust und entgangene Gewinne!\n\nMit der App „TimeLeak“ können Sie ganz einfach Informationen zu einem bestimmten Termin im Kalender hinterlegen – sei es ein Foto, ein Video, eine Sprachnachricht oder ein Dokument!\n\nSobald der Termin ansteht, erhalten Sie auf Ihrem Smartphone eine akustische und visuelle Benachrichtigung von TimeLeak.\n\nZudem können Sie diese Informationen an Mitarbeiter, Ihren Partner oder Ihre Kinder weiterleiten und ihnen so eine Aufgabe zuweisen!",
+        "es": "¡Olvidarse de las fechas de vencimiento de documentos o tareas, tanto personales como laborales!\n\nEl resultado: ¡problemas, gastos innecesarios, pérdida de tiempo y de beneficios!\n\nEn la app TimeLeak, simplemente haz clic para adjuntar la información de la tarea (foto, vídeo, mensaje de audio o documento) a la fecha correspondiente en tu calendario.\n\nCuando se acerque la fecha límite, TimeLeak te enviará una notificación sonora y visual a tu smartphone.\n\nTambién puedes reenviar esta información a un empleado, tu pareja o tus hijos, ¡asignándoles la tarea!",
+        "fr": "Vous oubliez les dates d'échéance de vos documents ou les délais pour accomplir vos tâches, qu'elles soient personnelles ou professionnelles ?\n\nRésultat : des problèmes, des dépenses inutiles, une perte de temps et des opportunités manquées !\n\nAvec l'application TimeLeak, associez en quelques clics des informations à une date précise dans votre calendrier : photos, vidéos, messages audio ou documents !\n\nÀ l'approche de l'échéance, vous recevrez une notification sonore et visuelle sur votre smartphone.\n\nVous pouvez également transmettre ces informations à un collaborateur, votre conjoint ou vos enfants, en leur confiant ainsi une tâche !",
+        "hi": "डॉक्यूमेंट की एक्सपायरी डेट या पर्सनल और काम से जुड़े कामों के बारे में भूल जाना!\n\nनतीजा: दिक्कतें, फालतू खर्चे, समय की बर्बादी, और मुनाफ़ा खोना!\n\nTimeLeak ऐप में, बस अपने कैलेंडर में ज़रूरी तारीख पर टास्क की जानकारी (फोटो/वीडियो/ऑडियो मैसेज/डॉक्यूमेंट) अटैच करने के लिए क्लिक करें!\n\nजब डेडलाइन पास आएगी, तो TimeLeak से एक ऑडियो और विज़ुअल नोटिफिकेशन आपके स्मार्टफोन पर आएगा।\n\nआप यह टास्क जानकारी किसी एम्प्लॉई, पति/पत्नी या बच्चों को भी फॉरवर्ड कर सकते हैं, और उन्हें टास्क दे सकते हैं!",
+        "it": "Dimenticare le date di scadenza dei documenti o le attività, sia personali che lavorative!\n\nIl risultato: problemi, spese inutili, tempo sprecato e mancati profitti!\n\nCon l'app TimeLeak, basta un clic per allegare le informazioni relative all'attività (foto/video/messaggio audio/documento) alla data di scadenza nel tuo calendario!\n\nQuando la scadenza si avvicina, riceverai una notifica audio e visiva da TimeLeak sul tuo smartphone.\n\nPuoi anche inoltrare queste informazioni a un dipendente, al coniuge o ai figli, assegnando loro l'attività!",
+        "ja": "書類の有効期限や、仕事関連のタスクを忘れてしまうことはありませんか？\n\nその結果、問題、無駄な出費、時間の浪費、そして利益の損失につながります！\n\nTimeLeakアプリを使えば、カレンダーの該当日にタスク情報（写真、動画、音声メッセージ、書類など）を簡単に添付できます。\n\n期限が近づくと、TimeLeakからスマートフォンに音と画面による通知が届きます。\n\nこのタスク情報を従業員、配偶者、お子様などに転送して、タスクを割り当てることもできます。",
+        "ko": "개인적인 일이나 업무 관련 서류 만료일을 잊어버리시나요?\n\n결과적으로, 문제가 발생하고, 불필요한 비용이 지출되며, 시간이 낭비되고, 수익이 감소합니다!\n\nTimeLeak 앱에서는 캘린더의 원하는 날짜에 작업 정보(사진/동영상/음성 메시지/문서)를 첨부하기만 하면 됩니다!\n\n마감일이 다가오면 TimeLeak에서 스마트폰으로 음성 및 시각적 알림을 보내드립니다.\n\n직원, 배우자 또는 자녀에게 작업 정보를 전달하고 작업을 할당할 수도 있습니다!",
+        "pt": "Esquecer-se de datas de entrega de documentos ou tarefas, tanto pessoais como profissionais!\n\nO resultado: problemas, despesas desnecessárias, tempo perdido e lucros cessantes!\n\nNa aplicação TimeLeak, basta clicar para anexar a informação da tarefa (foto/vídeo/mensagem áudio/documento) à data pretendida no seu calendário!\n\nQuando o prazo estiver a aproximar-se, uma notificação audiovisual do TimeLeak aparecerá no seu smartphone.\n\nTambém pode encaminhar estas informações da tarefa para um funcionário, cônjuge ou filhos, atribuindo-lhes a tarefa!",
+        "ru": "Забываете о сроках действия документов или выполнения дел как личных так и по работе!\n\nРезультат - проблемы, расходы по глупости, потеря времени, упущенная выгода!\n\nВ приложении TimeLeak кликами прикрепите к требуемой дате в календаре инфо о деле: фото /видео /аудиосообщение /документ!\n\nКогда подойдет срок в смартфоне появится звуковое и визуальное уведомление от TimeLeak.\n\nТакже Вы можете переслать это инфо о деле сотруднику, супругу, детям, дав задание им!",
+        "zh": "忘记文件过期日期或任务（无论是个人事务还是工作事务）？\n\n结果：问题不断、不必要的开支、时间浪费、利润损失！\n\n在 TimeLeak 应用中，只需点击即可将任务信息（照片/视频/语音消息/文档）附加到日历中的相应日期！\n\n截止日期临近时，TimeLeak 会在您的智能手机上发出声音和视觉通知。\n\n您还可以将此任务信息转发给员工、配偶或子女，并分配给他们！"
       }
     },
     "about_reference": {
-      "source": "Reference: Maksa Tleshov",
+      "source": "Reference: Maksat Tleshov",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
-        "ru": "Референс: Maksa Tleshov",
-        "zh": ""
+        "ar": "المرجع: Maksat Tleshov",
+        "de": "Referenz: Maksat Tleshov",
+        "es": "Referencia: Maksat Tleshov",
+        "fr": "Référence : Maksat Tleshov",
+        "hi": "संदर्भ: Maksat Tleshov",
+        "it": "Riferimento: Maksat Tleshov",
+        "ja": "リファレンス：Maksat Tleshov",
+        "ko": "참고: Maksat Tleshov",
+        "pt": "Referência: Maksat Tleshov",
+        "ru": "Референс: Maksat Tleshov",
+        "zh": "参考：Maksat Tleshov"
+      }
+    },
+    "about_privacyPolicy": {
+      "source": "Privacy Policy",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "سياسة الخصوصية",
+        "de": "Datenschutzerklärung",
+        "es": "Política de privacidad",
+        "fr": "Politique de confidentialité",
+        "hi": "गोपनीयता नीति",
+        "it": "Informativa sulla privacy",
+        "ja": "プライバシーポリシー",
+        "ko": "개인정보 처리방침",
+        "pt": "Política de privacidade",
+        "ru": "Политика конфиденциальности",
+        "zh": "隐私政策"
       }
     },
     "about_deleteAccount": {
@@ -1064,6 +1164,8 @@
         "fr": "Supprimer le compte",
         "hi": "खाता हटाएँ",
         "it": "Elimina account",
+        "ja": "アカウントを削除",
+        "ko": "계정 삭제",
         "pt": "Excluir conta",
         "ru": "Удалить аккаунт",
         "zh": "删除账号"
@@ -1080,6 +1182,8 @@
         "fr": "Désactiver le compte ?",
         "hi": "खाता निष्क्रिय करें?",
         "it": "Disattivare l’account?",
+        "ja": "アカウントを無効にしますか？",
+        "ko": "계정을 비활성화할까요?",
         "pt": "Desativar conta?",
         "ru": "Деактивировать аккаунт?",
         "zh": "停用账号？"
@@ -1091,11 +1195,13 @@
       "missing_in": [],
       "translations": {
         "ar": "سيتم إلغاء تفعيل حسابك. لن تتمكن من تسجيل الدخول مرة أخرى.",
-        "de": "Dein Konto wird deaktiviert. Danach kannst du dich nicht mehr anmelden.",
+        "de": "Ihr Konto wird deaktiviert. Danach können Sie sich nicht mehr anmelden.",
         "es": "Tu cuenta se desactivará. No podrás volver a iniciar sesión.",
         "fr": "Votre compte sera désactivé. Vous ne pourrez plus vous connecter.",
         "hi": "आपका खाता निष्क्रिय कर दिया जाएगा। आप फिर से साइन इन नहीं कर पाएँगे।",
         "it": "Il tuo account verrà disattivato. Non potrai più accedere.",
+        "ja": "アカウントは無効になり、再度サインインできなくなります。",
+        "ko": "계정이 비활성화되며 다시 로그인할 수 없습니다.",
         "pt": "Sua conta será desativada. Você não poderá entrar novamente.",
         "ru": "Аккаунт будет деактивирован. Войти снова будет нельзя.",
         "zh": "你的账号将被停用，之后将无法再次登录。"
@@ -1112,6 +1218,8 @@
         "fr": "Désactiver",
         "hi": "निष्क्रिय करें",
         "it": "Disattiva",
+        "ja": "無効にする",
+        "ko": "비활성화",
         "pt": "Desativar",
         "ru": "Деактивировать",
         "zh": "停用"
@@ -1128,6 +1236,8 @@
         "fr": "Annuler",
         "hi": "रद्द करें",
         "it": "Annulla",
+        "ja": "キャンセル",
+        "ko": "취소",
         "pt": "Cancelar",
         "ru": "Отмена",
         "zh": "取消"
@@ -1139,30 +1249,34 @@
       "missing_in": [],
       "translations": {
         "ar": "تعذر تحميل ملفك الشخصي. حاول مرة أخرى.",
-        "de": "Profil konnte nicht geladen werden. Bitte versuche es erneut.",
+        "de": "Profil konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
         "es": "No se pudo cargar tu perfil. Inténtalo de nuevo.",
         "fr": "Impossible de charger votre profil. Veuillez réessayer.",
         "hi": "आपका प्रोफ़ाइल लोड नहीं हो सका। कृपया फिर से प्रयास करें।",
         "it": "Impossibile caricare il profilo. Riprova.",
+        "ja": "プロフィールを読み込めませんでした。もう一度お試しください。",
+        "ko": "프로필을 불러올 수 없습니다. 다시 시도해 주세요.",
         "pt": "Não foi possível carregar seu perfil. Tente novamente.",
         "ru": "Не удалось загрузить профиль. Попробуйте позже.",
         "zh": "无法加载你的资料。请重试。"
       }
     },
     "about_deleteErrorForbidden": {
-      "source": "Could not deactivate: access denied. The server must allow this action for logged-in users—contact support or your backend team.",
+      "source": "Could not deactivate the account: access denied. Please contact support.",
       "placeholders": [],
       "missing_in": [],
       "translations": {
-        "ar": "تعذر إلغاء التفعيل: تم رفض الوصول. يجب أن يسمح الخادم بهذه العملية للمستخدمين المسجلين—تواصل مع الدعم أو فريق الباك-إند.",
-        "de": "Deaktivierung fehlgeschlagen: Zugriff verweigert. Der Server muss diese Aktion für angemeldete Nutzer erlauben – wende dich an den Support oder euer Backend-Team.",
-        "es": "No se pudo desactivar: acceso denegado. El servidor debe permitir esta acción para usuarios con sesión iniciada—contacta con soporte o con tu equipo backend.",
-        "fr": "Impossible de désactiver : accès refusé. Le serveur doit autoriser cette action pour les utilisateurs connectés — contactez le support ou votre équipe backend.",
-        "hi": "निष्क्रिय नहीं किया जा सका: अनुमति नहीं है। सर्वर को लॉग-इन उपयोगकर्ताओं के लिए यह कार्रवाई अनुमति देनी होगी—सपोर्ट या अपनी बैकएंड टीम से संपर्क करें।",
-        "it": "Impossibile disattivare: accesso negato. Il server deve consentire questa azione per gli utenti autenticati—contatta l’assistenza o il tuo team backend.",
-        "pt": "Não foi possível desativar: acesso negado. O servidor precisa permitir esta ação para usuários autenticados—fale com o suporte ou com sua equipe de backend.",
-        "ru": "Не удалось деактивировать: доступ запрещён (403). На сервере нужно разрешить этот запрос для пользовательского JWT или выдать отдельный эндпоинт — обратитесь к команде бэкенда.",
-        "zh": "无法停用：访问被拒绝。服务器必须允许已登录用户执行此操作——请联系支持或后端团队。"
+        "ar": "تعذر إلغاء تفعيل الحساب: تم رفض الوصول. يرجى التواصل مع الدعم.",
+        "de": "Konto konnte nicht deaktiviert werden: Zugriff verweigert. Bitte wenden Sie sich an den Support.",
+        "es": "No se pudo desactivar la cuenta: acceso denegado. Contacta con soporte.",
+        "fr": "Impossible de désactiver le compte : accès refusé. Contactez le support.",
+        "hi": "खाता निष्क्रिय नहीं किया जा सका: अनुमति नहीं है। कृपया सपोर्ट से संपर्क करें।",
+        "it": "Impossibile disattivare l'account: accesso negato. Contatta l'assistenza.",
+        "ja": "無効にできませんでした：アクセスが拒否されました。サポートにお問い合わせください。",
+        "ko": "비활성화할 수 없습니다: 액세스가 거부되었습니다. 고객 지원에 문의하세요.",
+        "pt": "Não foi possível desativar a conta: acesso negado. Fale com o suporte.",
+        "ru": "Не удалось деактивировать аккаунт: доступ запрещён. Обратитесь в поддержку.",
+        "zh": "无法停用账户：访问被拒绝。请联系客服。"
       }
     },
     "onboarding_title": {
@@ -1176,6 +1290,8 @@
         "fr": "Oublié ?",
         "hi": "भूल गए?",
         "it": "Dimenticato?",
+        "ja": "忘れていませんか？",
+        "ko": "잊으셨나요?",
         "pt": "Esqueceu?",
         "ru": "Забыли",
         "zh": "忘了吗？"
@@ -1192,6 +1308,8 @@
         "fr": "• permis expiré => amende, repasser, fourrière\n• anniversaire de mariage => problème à la maison",
         "hi": "• ड्राइविंग लाइसेंस खत्म => जुर्माना, पुनः परीक्षा, वाहन जब्त\n• शादी की सालगिरह => घर पर समस्या",
         "it": "• patente scaduta => multa, riesame, rimozione\n• anniversario di matrimonio => problemi a casa",
+        "ja": "• 運転免許の期限切れ => 罰金、再試験、レッカー移動\n• 結婚記念日 => 家庭のトラブル",
+        "ko": "• 운전면허 만료 => 벌금, 재시험, 차량 견인\n• 결혼기념일 => 집안 문제",
         "pt": "• carta caducada => multa, repetição, reboque\n• aniversário de casamento => problema em casa",
         "ru": "• истекли вод. права => штраф, пересдача, штрафстоянка\n• годовщина свадьбы => жена обидится",
         "zh": "• 驾照过期 => 罚款、重考、扣车场\n• 结婚纪念日 => 家里不高兴"
@@ -1208,6 +1326,8 @@
         "fr": "Comment vous le rappeler ?",
         "hi": "खुद को कैसे याद दिलाएँ?",
         "it": "Come te lo ricordi?",
+        "ja": "どうやって思い出しますか？",
+        "ko": "어떻게 기억하시겠어요?",
         "pt": "Como se lembra?",
         "ru": "Как напомнить себе про это?",
         "zh": "怎么提醒自己？"
@@ -1224,6 +1344,8 @@
         "fr": "L'application TimeLeak s'en charge pour vous !",
         "hi": "TimeLeak ऐप यह आपके लिए करेगा!",
         "it": "L'app TimeLeak lo fa per te!",
+        "ja": "モバイルアプリTimeLeakにお任せください！",
+        "ko": "모바일 앱 TimeLeak이 대신해 드립니다!",
         "pt": "A app TimeLeak faz isso por si!",
         "ru": "Мобильное приложение TimeLeak сделает это!",
         "zh": "TimeLeak 移动应用来帮你！"
@@ -1240,6 +1362,8 @@
         "fr": "• déclaration fiscale => amendes pour le comptable et l'entreprise",
         "hi": "• टैक्स रिपोर्ट => लेखाकार और संगठन पर जुर्माना",
         "it": "• dichiarazione dei redditi => multe per commercialista e azienda",
+        "ja": "• 税務申告 => 経理担当者と会社に罰金",
+        "ko": "• 세금 신고 => 회계 담당자와 회사에 벌금",
         "pt": "• declaração fiscal => multas para o contabilista e a empresa",
         "ru": "• отчет в налоговую => штраф на бухгалтера и организацию",
         "zh": "• 报税 => 对会计和公司的罚款"
@@ -1256,6 +1380,8 @@
         "fr": "Dans TimeLeak, prenez une photo, une vidéo, un vocal ou choisissez un document — puis touchez la date souhaitée !",
         "hi": "TimeLeak में फोटो, वीडियो, वॉइस या दस्तावेज़ चुनें — फिर सही तारीख पर टैप करें!",
         "it": "In TimeLeak scatta foto, video, nota vocale o scegli un documento — poi tocca la data che ti serve!",
+        "ja": "TimeLeakなら、写真、動画、音声メモを撮るか書類を選んで、日付をタップするだけ！",
+        "ko": "TimeLeak에서는 사진, 동영상, 음성 메모를 찍거나 문서를 선택한 뒤 원하는 날짜를 탭하기만 하면 됩니다!",
         "pt": "No TimeLeak tire foto, vídeo, nota de voz ou escolha um documento — depois toque na data certa!",
         "ru": "В Таймлик просто сделав фото или видео или аудиосообщение или выбрав документ кликните по нужной дате!",
         "zh": "在 TimeLeak 中拍照、录像、语音或选择文件，然后点击对应日期即可！"
@@ -1272,6 +1398,8 @@
         "fr": "Suivant",
         "hi": "आगे",
         "it": "Avanti",
+        "ja": "次へ",
+        "ko": "다음",
         "pt": "Seguinte",
         "ru": "Далее",
         "zh": "下一步"
@@ -1288,6 +1416,8 @@
         "fr": "Passer",
         "hi": "छोड़ें",
         "it": "Salta",
+        "ja": "スキップ",
+        "ko": "건너뛰기",
         "pt": "Saltar",
         "ru": "Пропустить",
         "zh": "跳过"
@@ -1306,6 +1436,8 @@
         "fr": "Rappel de TimeLeak : {date} — vous avez une note",
         "hi": "TimeLeak अनुस्मारक: {date} — आपके पास एक नोट है",
         "it": "Promemoria da TimeLeak: {date} — hai una nota",
+        "ja": "TimeLeakからのリマインダー：{date}にメモがあります",
+        "ko": "TimeLeak 알림: {date}에 메모가 있습니다",
         "pt": "Lembrete do TimeLeak: {date} — você tem uma nota",
         "ru": "Напоминание от TimeLeak: {date} у вас заметка",
         "zh": "TimeLeak 提醒：{date}，您有一条笔记"
@@ -1322,6 +1454,8 @@
         "fr": "Vous avez une note",
         "hi": "आपके पास एक नोट है",
         "it": "Hai una nota",
+        "ja": "メモがあります",
+        "ko": "메모가 있습니다",
         "pt": "Você tem uma nota",
         "ru": "У вас заметка",
         "zh": "您有一条笔记"
@@ -1330,101 +1464,73 @@
     "calendar_cameraSheetTitle": {
       "source": "Camera",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "الكاميرا",
+        "de": "Kamera",
+        "es": "Cámara",
+        "fr": "Appareil photo",
+        "hi": "कैमरा",
+        "it": "Fotocamera",
+        "ja": "カメラ",
+        "ko": "카메라",
+        "pt": "Câmera",
         "ru": "Камера",
-        "zh": ""
+        "zh": "相机"
       }
     },
     "calendar_cameraPhoto": {
       "source": "Take photo",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "التقاط صورة",
+        "de": "Foto aufnehmen",
+        "es": "Hacer foto",
+        "fr": "Prendre une photo",
+        "hi": "फ़ोटो लें",
+        "it": "Scatta foto",
+        "ja": "写真を撮る",
+        "ko": "사진 촬영",
+        "pt": "Tirar foto",
         "ru": "Сделать фото",
-        "zh": ""
+        "zh": "拍照"
       }
     },
     "calendar_cameraVideo": {
       "source": "Record video",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "تسجيل فيديو",
+        "de": "Video aufnehmen",
+        "es": "Grabar vídeo",
+        "fr": "Enregistrer une vidéo",
+        "hi": "वीडियो रिकॉर्ड करें",
+        "it": "Registra video",
+        "ja": "動画を撮る",
+        "ko": "동영상 녹화",
+        "pt": "Gravar vídeo",
         "ru": "Снять видео",
-        "zh": ""
+        "zh": "录像"
       }
     },
     "calendar_selectDayFirst": {
       "source": "Select a day on the calendar first",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "حدد يومًا في التقويم أولًا",
+        "de": "Wählen Sie zuerst einen Tag im Kalender aus",
+        "es": "Primero selecciona un día en el calendario",
+        "fr": "Sélectionnez d'abord un jour dans le calendrier",
+        "hi": "पहले कैलेंडर में कोई दिन चुनें",
+        "it": "Seleziona prima un giorno nel calendario",
+        "ja": "先にカレンダーで日付を選択してください",
+        "ko": "먼저 캘린더에서 날짜를 선택하세요",
+        "pt": "Selecione primeiro um dia no calendário",
         "ru": "Сначала выберите день в календаре",
-        "zh": ""
+        "zh": "请先在日历中选择日期"
       }
     },
     "calendar_status_fileSaved": {
@@ -1438,6 +1544,8 @@
         "fr": "Fichier enregistré",
         "hi": "फ़ाइल सहेजी गई",
         "it": "File salvato",
+        "ja": "ファイルを保存しました",
+        "ko": "파일을 저장했습니다",
         "pt": "Arquivo salvo",
         "ru": "Файл успешно сохранен",
         "zh": "文件已保存"
@@ -1454,6 +1562,8 @@
         "fr": "Échec de l’enregistrement",
         "hi": "सहेजने में त्रुटि",
         "it": "Errore di salvataggio",
+        "ja": "保存に失敗しました",
+        "ko": "저장하지 못했습니다",
         "pt": "Erro ao salvar",
         "ru": "Ошибка при сохранении",
         "zh": "保存失败"
@@ -1470,6 +1580,8 @@
         "fr": "Fichier supprimé",
         "hi": "फ़ाइल हटाई गई",
         "it": "File eliminato",
+        "ja": "ファイルを削除しました",
+        "ko": "파일을 삭제했습니다",
         "pt": "Arquivo excluído",
         "ru": "Файл удален",
         "zh": "文件已删除"
@@ -1486,6 +1598,8 @@
         "fr": "Échec de la suppression",
         "hi": "हटाने में त्रुटि",
         "it": "Errore di eliminazione",
+        "ja": "削除に失敗しました",
+        "ko": "삭제하지 못했습니다",
         "pt": "Erro ao excluir",
         "ru": "Ошибка при удалении",
         "zh": "删除失败"
@@ -1502,6 +1616,8 @@
         "fr": "Enregistré dans Téléchargements",
         "hi": "डाउनलोड में सहेजा गया",
         "it": "Salvato in Download",
+        "ja": "ダウンロードに保存しました",
+        "ko": "다운로드에 저장했습니다",
         "pt": "Salvo em Downloads",
         "ru": "Файл сохранен в Загрузки",
         "zh": "已保存到下载"
@@ -1518,6 +1634,8 @@
         "fr": "Échec de l’export",
         "hi": "निर्यात में त्रुटि",
         "it": "Errore di esportazione",
+        "ja": "エクスポートに失敗しました",
+        "ko": "내보내지 못했습니다",
         "pt": "Erro ao exportar",
         "ru": "Ошибка при экспорте",
         "zh": "导出失败"
@@ -1534,6 +1652,8 @@
         "fr": "En répétition",
         "hi": "दोहराव",
         "it": "In ripetizione",
+        "ja": "繰り返し中",
+        "ko": "반복 중",
         "pt": "Em repetição",
         "ru": "На Повторе",
         "zh": "重复"
@@ -1550,6 +1670,8 @@
         "fr": "Supprimer",
         "hi": "हटाएँ",
         "it": "Elimina",
+        "ja": "削除",
+        "ko": "삭제",
         "pt": "Excluir",
         "ru": "Удалить",
         "zh": "删除"
@@ -1566,6 +1688,8 @@
         "fr": "Télécharger",
         "hi": "डाउनलोड",
         "it": "Scarica",
+        "ja": "ダウンロード",
+        "ko": "다운로드",
         "pt": "Baixar",
         "ru": "Скачать",
         "zh": "下载"
@@ -1582,6 +1706,8 @@
         "fr": "Rappeler",
         "hi": "याद दिलाएँ",
         "it": "Ricorda",
+        "ja": "通知",
+        "ko": "알림",
         "pt": "Lembrar",
         "ru": "Напомнить",
         "zh": "提醒"
@@ -1598,6 +1724,8 @@
         "fr": "Rappel enregistré",
         "hi": "अनुस्मारक सहेजा गया",
         "it": "Promemoria salvato",
+        "ja": "リマインダーを保存しました",
+        "ko": "알림을 저장했습니다",
         "pt": "Lembrete salvo",
         "ru": "Напоминание сохранено",
         "zh": "提醒已保存"
@@ -1616,6 +1744,8 @@
         "fr": "Enregistrement : {duration}",
         "hi": "रिकॉर्डिंग: {duration}",
         "it": "Registrazione: {duration}",
+        "ja": "録音中：{duration}",
+        "ko": "녹음 중: {duration}",
         "pt": "Gravação: {duration}",
         "ru": "Запись: {duration}",
         "zh": "录音：{duration}"
@@ -1632,6 +1762,8 @@
         "fr": "Rappel",
         "hi": "अनुस्मारक",
         "it": "Promemoria",
+        "ja": "リマインダー",
+        "ko": "알림",
         "pt": "Lembrete",
         "ru": "Напоминание",
         "zh": "提醒"
@@ -1640,26 +1772,19 @@
     "calendar_reminderDialog_afterAttachTitle": {
       "source": "Remind me",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "ذكّرني",
+        "de": "Erinnere mich",
+        "es": "Recordarme",
+        "fr": "Me rappeler",
+        "hi": "मुझे याद दिलाएँ",
+        "it": "Ricordami",
+        "ja": "通知する",
+        "ko": "알림 받기",
+        "pt": "Lembre-me",
         "ru": "Напоминать",
-        "zh": ""
+        "zh": "提醒我"
       }
     },
     "calendar_reminderDialog_current": {
@@ -1673,6 +1798,8 @@
         "fr": "Maintenant :",
         "hi": "अभी:",
         "it": "Ora:",
+        "ja": "現在：",
+        "ko": "현재:",
         "pt": "Agora:",
         "ru": "Сейчас:",
         "zh": "当前："
@@ -1689,6 +1816,8 @@
         "fr": "Changer pour",
         "hi": "बदलें",
         "it": "Cambia a",
+        "ja": "変更先",
+        "ko": "변경",
         "pt": "Mudar para",
         "ru": "Изменить на",
         "zh": "更改为"
@@ -1697,201 +1826,145 @@
     "calendar_reminderDialog_yearly_title": {
       "source": "Annually",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "سنويًا",
+        "de": "Jährlich",
+        "es": "Anualmente",
+        "fr": "Chaque année",
+        "hi": "वार्षिक",
+        "it": "Annualmente",
+        "ja": "毎年",
+        "ko": "매년",
+        "pt": "Anualmente",
         "ru": "Ежегодно",
-        "zh": ""
+        "zh": "每年"
       }
     },
     "calendar_reminderDialog_yearly_subtitle": {
       "source": "In 365 days",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "بعد 365 يومًا",
+        "de": "In 365 Tagen",
+        "es": "En 365 días",
+        "fr": "Dans 365 jours",
+        "hi": "365 दिनों में",
+        "it": "Tra 365 giorni",
+        "ja": "365日後",
+        "ko": "365일 후",
+        "pt": "Em 365 dias",
         "ru": "Через 365 дней",
-        "zh": ""
+        "zh": "365 天后"
       }
     },
     "calendar_reminderDialog_quarterly_title": {
       "source": "Quarterly",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "كل ثلاثة أشهر",
+        "de": "Vierteljährlich",
+        "es": "Trimestralmente",
+        "fr": "Chaque trimestre",
+        "hi": "त्रैमासिक",
+        "it": "Trimestralmente",
+        "ja": "四半期ごと",
+        "ko": "분기별",
+        "pt": "Trimestralmente",
         "ru": "Ежеквартально",
-        "zh": ""
+        "zh": "每季度"
       }
     },
     "calendar_reminderDialog_quarterly_subtitle": {
       "source": "In 3 months",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "بعد 3 أشهر",
+        "de": "In 3 Monaten",
+        "es": "En 3 meses",
+        "fr": "Dans 3 mois",
+        "hi": "3 महीनों में",
+        "it": "Tra 3 mesi",
+        "ja": "3か月後",
+        "ko": "3개월 후",
+        "pt": "Em 3 meses",
         "ru": "Через 3 месяца",
-        "zh": ""
+        "zh": "3 个月后"
       }
     },
     "calendar_reminderDialog_monthly_title": {
       "source": "Monthly",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "شهريًا",
+        "de": "Monatlich",
+        "es": "Mensualmente",
+        "fr": "Chaque mois",
+        "hi": "मासिक",
+        "it": "Mensilmente",
+        "ja": "毎月",
+        "ko": "매월",
+        "pt": "Mensalmente",
         "ru": "Ежемесячно",
-        "zh": ""
+        "zh": "每月"
       }
     },
     "calendar_reminderDialog_monthly_subtitle": {
       "source": "In 30 days",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "بعد 30 يومًا",
+        "de": "In 30 Tagen",
+        "es": "En 30 días",
+        "fr": "Dans 30 jours",
+        "hi": "30 दिनों में",
+        "it": "Tra 30 giorni",
+        "ja": "30日後",
+        "ko": "30일 후",
+        "pt": "Em 30 dias",
         "ru": "Через 30 дней",
-        "zh": ""
+        "zh": "30 天后"
       }
     },
     "calendar_reminderDialog_customDays_title": {
       "source": "Custom",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "مخصص",
+        "de": "Benutzerdefiniert",
+        "es": "Personalizado",
+        "fr": "Personnalisé",
+        "hi": "कस्टम",
+        "it": "Personalizzato",
+        "ja": "カスタム",
+        "ko": "사용자 지정",
+        "pt": "Personalizado",
         "ru": "Мой выбор",
-        "zh": ""
+        "zh": "自定义"
       }
     },
     "calendar_reminderDialog_customDays_subtitle": {
       "source": "Enter number of days",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "أدخل عدد الأيام",
+        "de": "Anzahl der Tage eingeben",
+        "es": "Introduce el número de días",
+        "fr": "Saisissez le nombre de jours",
+        "hi": "दिनों की संख्या दर्ज करें",
+        "it": "Inserisci il numero di giorni",
+        "ja": "日数を入力",
+        "ko": "일수를 입력하세요",
+        "pt": "Informe o número de dias",
         "ru": "Укажите число дней",
-        "zh": ""
+        "zh": "输入天数"
       }
     },
     "calendar_reminderDialog_everyDay_title": {
@@ -1905,6 +1978,8 @@
         "fr": "Chaque jour",
         "hi": "हर दिन",
         "it": "Ogni giorno",
+        "ja": "毎日",
+        "ko": "매일",
         "pt": "Todos os dias",
         "ru": "Каждый день",
         "zh": "每天"
@@ -1921,6 +1996,8 @@
         "fr": "Dans 24 heures",
         "hi": "24 घंटे में",
         "it": "Tra 24 ore",
+        "ja": "24時間後",
+        "ko": "24시간 후",
         "pt": "Em 24 horas",
         "ru": "Через 24 часа",
         "zh": "24 小时后"
@@ -1937,6 +2014,8 @@
         "fr": "Personnalisé",
         "hi": "कस्टम",
         "it": "Personalizzato",
+        "ja": "カスタム",
+        "ko": "사용자 지정",
         "pt": "Personalizado",
         "ru": "Свой вариант",
         "zh": "自定义"
@@ -1953,6 +2032,8 @@
         "fr": "Indiquez jours, heures ou minutes",
         "hi": "दिन, घंटे या मिनट बताएं",
         "it": "Specifica giorni, ore o minuti",
+        "ja": "日、時間、分を指定",
+        "ko": "일, 시간, 분을 지정하세요",
         "pt": "Informe dias, horas ou minutos",
         "ru": "Укажите дни, часы или минуты",
         "zh": "设置天、小时或分钟"
@@ -1969,6 +2050,8 @@
         "fr": "Jours",
         "hi": "दिन",
         "it": "Giorni",
+        "ja": "日",
+        "ko": "일",
         "pt": "Dias",
         "ru": "Дни",
         "zh": "天"
@@ -1985,6 +2068,8 @@
         "fr": "Heures",
         "hi": "घंटे",
         "it": "Ore",
+        "ja": "時間",
+        "ko": "시간",
         "pt": "Horas",
         "ru": "Часы",
         "zh": "小时"
@@ -2001,6 +2086,8 @@
         "fr": "Minutes",
         "hi": "मिनट",
         "it": "Minuti",
+        "ja": "分",
+        "ko": "분",
         "pt": "Minutos",
         "ru": "Минуты",
         "zh": "分钟"
@@ -2017,6 +2104,8 @@
         "fr": "Enregistrer",
         "hi": "सहेजें",
         "it": "Salva",
+        "ja": "保存",
+        "ko": "저장",
         "pt": "Salvar",
         "ru": "Сохранить",
         "zh": "保存"
@@ -2033,6 +2122,8 @@
         "fr": "Impossible de définir le rappel",
         "hi": "अनुस्मारक सेट नहीं हो सका",
         "it": "Impossibile impostare il promemoria",
+        "ja": "リマインダーを設定できませんでした",
+        "ko": "알림을 설정할 수 없습니다",
         "pt": "Não foi possível definir o lembrete",
         "ru": "Ошибка при установке напоминания",
         "zh": "无法设置提醒"
@@ -2049,6 +2140,8 @@
         "fr": "Non défini",
         "hi": "सेट नहीं",
         "it": "Non impostato",
+        "ja": "未設定",
+        "ko": "설정 안 함",
         "pt": "Não definido",
         "ru": "Не задано",
         "zh": "未设置"
@@ -2057,76 +2150,55 @@
     "calendar_reminderLabel_yearly": {
       "source": "Annually",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "سنويًا",
+        "de": "Jährlich",
+        "es": "Anualmente",
+        "fr": "Chaque année",
+        "hi": "वार्षिक",
+        "it": "Annualmente",
+        "ja": "毎年",
+        "ko": "매년",
+        "pt": "Anualmente",
         "ru": "Ежегодно",
-        "zh": ""
+        "zh": "每年"
       }
     },
     "calendar_reminderLabel_quarterly": {
       "source": "Quarterly",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "كل ثلاثة أشهر",
+        "de": "Vierteljährlich",
+        "es": "Trimestralmente",
+        "fr": "Chaque trimestre",
+        "hi": "त्रैमासिक",
+        "it": "Trimestralmente",
+        "ja": "四半期ごと",
+        "ko": "분기별",
+        "pt": "Trimestralmente",
         "ru": "Ежеквартально",
-        "zh": ""
+        "zh": "每季度"
       }
     },
     "calendar_reminderLabel_monthly": {
       "source": "Monthly",
       "placeholders": [],
-      "missing_in": [
-        "ar",
-        "de",
-        "es",
-        "fr",
-        "hi",
-        "it",
-        "pt",
-        "zh"
-      ],
+      "missing_in": [],
       "translations": {
-        "ar": "",
-        "de": "",
-        "es": "",
-        "fr": "",
-        "hi": "",
-        "it": "",
-        "pt": "",
+        "ar": "شهريًا",
+        "de": "Monatlich",
+        "es": "Mensualmente",
+        "fr": "Chaque mois",
+        "hi": "मासिक",
+        "it": "Mensilmente",
+        "ja": "毎月",
+        "ko": "매월",
+        "pt": "Mensalmente",
         "ru": "Ежемесячно",
-        "zh": ""
+        "zh": "每月"
       }
     },
     "calendar_reminderLabel_everyDay": {
@@ -2140,6 +2212,8 @@
         "fr": "Chaque jour",
         "hi": "हर दिन",
         "it": "Ogni giorno",
+        "ja": "毎日",
+        "ko": "매일",
         "pt": "Todos os dias",
         "ru": "Каждый день",
         "zh": "每天"
@@ -2158,6 +2232,8 @@
         "fr": "Dans {count} j.",
         "hi": "{count} दिन में",
         "it": "Tra {count} g.",
+        "ja": "{count}日後",
+        "ko": "{count}일 후",
         "pt": "Em {count} d.",
         "ru": "Через {count} д.",
         "zh": "{count} 天后"
@@ -2176,6 +2252,8 @@
         "fr": "Dans {count} h",
         "hi": "{count} घंटे में",
         "it": "Tra {count} h",
+        "ja": "{count}時間後",
+        "ko": "{count}시간 후",
         "pt": "Em {count} h",
         "ru": "Через {count} ч.",
         "zh": "{count} 小时后"
@@ -2194,6 +2272,8 @@
         "fr": "Dans {count} min",
         "hi": "{count} मिनट में",
         "it": "Tra {count} min",
+        "ja": "{count}分後",
+        "ko": "{count}분 후",
         "pt": "Em {count} min",
         "ru": "Через {count} мин.",
         "zh": "{count} 分钟后"
@@ -2210,6 +2290,8 @@
         "fr": "Nombre de jours",
         "hi": "दिनों की संख्या",
         "it": "Numero di giorni",
+        "ja": "日数",
+        "ko": "일수",
         "pt": "Número de dias",
         "ru": "Число дней",
         "zh": "天数"
@@ -2226,6 +2308,8 @@
         "fr": "Nombre d’heures",
         "hi": "घंटों की संख्या",
         "it": "Numero di ore",
+        "ja": "時間数",
+        "ko": "시간 수",
         "pt": "Número de horas",
         "ru": "Число часов",
         "zh": "小时数"
@@ -2242,6 +2326,8 @@
         "fr": "Nombre de minutes",
         "hi": "मिनटों की संख्या",
         "it": "Numero di minuti",
+        "ja": "分数",
+        "ko": "분 수",
         "pt": "Número de minutos",
         "ru": "Число минут",
         "zh": "分钟数"
@@ -2258,6 +2344,8 @@
         "fr": "j",
         "hi": "दिन",
         "it": "g",
+        "ja": "日",
+        "ko": "일",
         "pt": "d",
         "ru": "дн.",
         "zh": "天"
@@ -2274,6 +2362,8 @@
         "fr": "h",
         "hi": "घं",
         "it": "h",
+        "ja": "時間",
+        "ko": "시간",
         "pt": "h",
         "ru": "ч.",
         "zh": "小时"
@@ -2290,9 +2380,761 @@
         "fr": "min",
         "hi": "मि",
         "it": "min",
+        "ja": "分",
+        "ko": "분",
         "pt": "min",
         "ru": "мин.",
         "zh": "分钟"
+      }
+    },
+    "note_titleHeading": {
+      "source": "Note title",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "عنوان الملاحظة",
+        "de": "Titel der Notiz",
+        "es": "Título de la nota",
+        "fr": "Titre de la note",
+        "hi": "नोट का शीर्षक",
+        "it": "Titolo della nota",
+        "ja": "メモのタイトル",
+        "ko": "메모 제목",
+        "pt": "Título da nota",
+        "ru": "Заголовок заметки",
+        "zh": "笔记标题"
+      }
+    },
+    "note_editHeading": {
+      "source": "Edit note",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعديل الملاحظة",
+        "de": "Notiz bearbeiten",
+        "es": "Editar nota",
+        "fr": "Modifier la note",
+        "hi": "नोट संपादित करें",
+        "it": "Modifica nota",
+        "ja": "メモを編集",
+        "ko": "메모 편집",
+        "pt": "Editar nota",
+        "ru": "Редактировать заметку",
+        "zh": "编辑笔记"
+      }
+    },
+    "note_recordingProgress": {
+      "source": "Recording {elapsed} / {limit}",
+      "placeholders": [
+        "elapsed",
+        "limit"
+      ],
+      "missing_in": [],
+      "translations": {
+        "ar": "جارٍ التسجيل {elapsed} / {limit}",
+        "de": "Aufnahme {elapsed} / {limit}",
+        "es": "Grabando {elapsed} / {limit}",
+        "fr": "Enregistrement {elapsed} / {limit}",
+        "hi": "रिकॉर्डिंग {elapsed} / {limit}",
+        "it": "Registrazione {elapsed} / {limit}",
+        "ja": "録音中 {elapsed} / {limit}",
+        "ko": "녹음 중 {elapsed} / {limit}",
+        "pt": "Gravando {elapsed} / {limit}",
+        "ru": "Запись {elapsed} / {limit}",
+        "zh": "正在录音 {elapsed} / {limit}"
+      }
+    },
+    "note_typeHeading": {
+      "source": "Note type",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "نوع الملاحظة",
+        "de": "Art der Notiz",
+        "es": "Tipo de nota",
+        "fr": "Type de note",
+        "hi": "नोट का प्रकार",
+        "it": "Tipo di nota",
+        "ja": "メモの種類",
+        "ko": "메모 유형",
+        "pt": "Tipo de nota",
+        "ru": "Тип заметки",
+        "zh": "笔记类型"
+      }
+    },
+    "note_typeOneTime": {
+      "source": "One-time",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "لمرة واحدة",
+        "de": "Einmalig",
+        "es": "Única",
+        "fr": "Ponctuelle",
+        "hi": "एक बार का",
+        "it": "Singola",
+        "ja": "1回のみ",
+        "ko": "일회성",
+        "pt": "Única",
+        "ru": "Одноразовая",
+        "zh": "一次性"
+      }
+    },
+    "note_typeRecurring": {
+      "source": "Recurring",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "متكررة",
+        "de": "Wiederkehrend",
+        "es": "Periódica",
+        "fr": "Récurrente",
+        "hi": "बार-बार होने वाला",
+        "it": "Ricorrente",
+        "ja": "繰り返し",
+        "ko": "반복",
+        "pt": "Recorrente",
+        "ru": "Циклическая",
+        "zh": "循环"
+      }
+    },
+    "note_recurrenceWeekly": {
+      "source": "Weekly",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "أسبوعيًا",
+        "de": "Wöchentlich",
+        "es": "Semanalmente",
+        "fr": "Chaque semaine",
+        "hi": "साप्ताहिक",
+        "it": "Settimanalmente",
+        "ja": "毎週",
+        "ko": "매주",
+        "pt": "Semanalmente",
+        "ru": "Еженедельно",
+        "zh": "每周"
+      }
+    },
+    "note_reminderDaysHint": {
+      "source": "How many days in advance to remind you",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "قبل كم يومًا تريد التذكير",
+        "de": "Wie viele Tage vorher erinnern",
+        "es": "Con cuántos días de antelación avisarte",
+        "fr": "Combien de jours à l'avance vous le rappeler",
+        "hi": "कितने दिन पहले याद दिलाना है",
+        "it": "Con quanti giorni di anticipo ricordartelo",
+        "ja": "何日前に通知するか",
+        "ko": "며칠 전에 알릴까요",
+        "pt": "Com quantos dias de antecedência lembrar",
+        "ru": "За сколько дней напомнить",
+        "zh": "提前几天提醒"
+      }
+    },
+    "note_daysCount": {
+      "source": "{count, plural, =1{1 day} other{{count} days}}",
+      "placeholders": [
+        "count"
+      ],
+      "missing_in": [],
+      "translations": {
+        "ar": "{count, plural, =0{0 يوم} =1{يوم واحد} =2{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+        "de": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+        "es": "{count, plural, =1{1 día} other{{count} días}}",
+        "fr": "{count, plural, =0{0 jour} =1{1 jour} other{{count} jours}}",
+        "hi": "{count} दिन",
+        "it": "{count, plural, =1{1 giorno} other{{count} giorni}}",
+        "ja": "{count}日",
+        "ko": "{count}일",
+        "pt": "{count, plural, =0{0 dia} =1{1 dia} other{{count} dias}}",
+        "ru": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
+        "zh": "{count} 天"
+      }
+    },
+    "share_title": {
+      "source": "Share",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "مشاركة",
+        "de": "Teilen",
+        "es": "Compartir",
+        "fr": "Partager",
+        "hi": "साझा करें",
+        "it": "Condividi",
+        "ja": "共有",
+        "ko": "공유",
+        "pt": "Compartilhar",
+        "ru": "Поделиться",
+        "zh": "分享"
+      }
+    },
+    "share_message": {
+      "source": "{title} — Open in TimeLeak: {url}",
+      "placeholders": [
+        "title",
+        "url"
+      ],
+      "missing_in": [],
+      "translations": {
+        "ar": "{title} — افتح في TimeLeak: {url}",
+        "de": "{title} — In TimeLeak öffnen: {url}",
+        "es": "{title} — Abrir en TimeLeak: {url}",
+        "fr": "{title} — Ouvrir dans TimeLeak : {url}",
+        "hi": "{title} — TimeLeak में खोलें: {url}",
+        "it": "{title} — Apri in TimeLeak: {url}",
+        "ja": "{title} — TimeLeakで開く：{url}",
+        "ko": "{title} — TimeLeak에서 열기: {url}",
+        "pt": "{title} — Abrir no TimeLeak: {url}",
+        "ru": "{title} — Открой в TimeLeak: {url}",
+        "zh": "{title} — 在 TimeLeak 中打开：{url}"
+      }
+    },
+    "share_errorNotSynced": {
+      "source": "This note hasn't synced yet",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "لم تتم مزامنة هذه الملاحظة بعد",
+        "de": "Diese Notiz wurde noch nicht synchronisiert",
+        "es": "Esta nota aún no se ha sincronizado",
+        "fr": "Cette note n'est pas encore synchronisée",
+        "hi": "यह नोट अभी सिंक नहीं हुआ है",
+        "it": "Questa nota non è ancora sincronizzata",
+        "ja": "このメモはまだ同期されていません",
+        "ko": "이 메모는 아직 동기화되지 않았습니다",
+        "pt": "Esta nota ainda não foi sincronizada",
+        "ru": "Заметка ещё не синхронизирована",
+        "zh": "此笔记尚未同步"
+      }
+    },
+    "share_errorCreateLink": {
+      "source": "Could not create the link",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر إنشاء الرابط",
+        "de": "Link konnte nicht erstellt werden",
+        "es": "No se pudo crear el enlace",
+        "fr": "Impossible de créer le lien",
+        "hi": "लिंक नहीं बनाया जा सका",
+        "it": "Impossibile creare il link",
+        "ja": "リンクを作成できませんでした",
+        "ko": "링크를 만들 수 없습니다",
+        "pt": "Não foi possível criar o link",
+        "ru": "Ошибка при создании ссылки",
+        "zh": "无法创建链接"
+      }
+    },
+    "deepLink_errorOpenNote": {
+      "source": "Could not open the note from this link",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر فتح الملاحظة من هذا الرابط",
+        "de": "Notiz konnte über diesen Link nicht geöffnet werden",
+        "es": "No se pudo abrir la nota desde este enlace",
+        "fr": "Impossible d'ouvrir la note à partir de ce lien",
+        "hi": "इस लिंक से नोट नहीं खोला जा सका",
+        "it": "Impossibile aprire la nota da questo link",
+        "ja": "このリンクからメモを開けませんでした",
+        "ko": "이 링크에서 메모를 열 수 없습니다",
+        "pt": "Não foi possível abrir a nota por este link",
+        "ru": "Не удалось открыть заметку по ссылке",
+        "zh": "无法通过此链接打开笔记"
+      }
+    },
+    "media_errorFileNotFound": {
+      "source": "File not found",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "الملف غير موجود",
+        "de": "Datei nicht gefunden",
+        "es": "Archivo no encontrado",
+        "fr": "Fichier introuvable",
+        "hi": "फ़ाइल नहीं मिली",
+        "it": "File non trovato",
+        "ja": "ファイルが見つかりません",
+        "ko": "파일을 찾을 수 없습니다",
+        "pt": "Arquivo não encontrado",
+        "ru": "Файл не найден",
+        "zh": "找不到文件"
+      }
+    },
+    "media_errorOpenFile": {
+      "source": "Could not open the file",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر فتح الملف",
+        "de": "Datei konnte nicht geöffnet werden",
+        "es": "No se pudo abrir el archivo",
+        "fr": "Impossible d'ouvrir le fichier",
+        "hi": "फ़ाइल नहीं खोली जा सकी",
+        "it": "Impossibile aprire il file",
+        "ja": "ファイルを開けませんでした",
+        "ko": "파일을 열 수 없습니다",
+        "pt": "Não foi possível abrir o arquivo",
+        "ru": "Не удалось открыть файл",
+        "zh": "无法打开文件"
+      }
+    },
+    "update_title": {
+      "source": "Update available",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "يتوفر تحديث",
+        "de": "Update verfügbar",
+        "es": "Actualización disponible",
+        "fr": "Mise à jour disponible",
+        "hi": "अपडेट उपलब्ध है",
+        "it": "Aggiornamento disponibile",
+        "ja": "アップデートがあります",
+        "ko": "업데이트 가능",
+        "pt": "Atualização disponível",
+        "ru": "Доступно обновление",
+        "zh": "有可用更新"
+      }
+    },
+    "update_action": {
+      "source": "Update",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تحديث",
+        "de": "Aktualisieren",
+        "es": "Actualizar",
+        "fr": "Mettre à jour",
+        "hi": "अपडेट करें",
+        "it": "Aggiorna",
+        "ja": "アップデート",
+        "ko": "업데이트",
+        "pt": "Atualizar",
+        "ru": "Обновить",
+        "zh": "更新"
+      }
+    },
+    "update_later": {
+      "source": "Later",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "لاحقًا",
+        "de": "Später",
+        "es": "Más tarde",
+        "fr": "Plus tard",
+        "hi": "बाद में",
+        "it": "Più tardi",
+        "ja": "後で",
+        "ko": "나중에",
+        "pt": "Mais tarde",
+        "ru": "Позже",
+        "zh": "稍后"
+      }
+    },
+    "password_reqMinLength": {
+      "source": "At least {count} characters",
+      "placeholders": [
+        "count"
+      ],
+      "missing_in": [],
+      "translations": {
+        "ar": "{count} أحرف على الأقل",
+        "de": "Mindestens {count} Zeichen",
+        "es": "Al menos {count} caracteres",
+        "fr": "Au moins {count} caractères",
+        "hi": "कम से कम {count} अक्षर",
+        "it": "Almeno {count} caratteri",
+        "ja": "{count}文字以上",
+        "ko": "{count}자 이상",
+        "pt": "Pelo menos {count} caracteres",
+        "ru": "Минимум {count} символов",
+        "zh": "至少 {count} 个字符"
+      }
+    },
+    "password_reqUppercase": {
+      "source": "Uppercase letter",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "حرف كبير",
+        "de": "Großbuchstabe",
+        "es": "Letra mayúscula",
+        "fr": "Lettre majuscule",
+        "hi": "बड़ा अक्षर",
+        "it": "Lettera maiuscola",
+        "ja": "大文字",
+        "ko": "대문자",
+        "pt": "Letra maiúscula",
+        "ru": "Заглавная буква",
+        "zh": "大写字母"
+      }
+    },
+    "password_reqDigit": {
+      "source": "Digit",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "رقم",
+        "de": "Ziffer",
+        "es": "Dígito",
+        "fr": "Chiffre",
+        "hi": "अंक",
+        "it": "Cifra",
+        "ja": "数字",
+        "ko": "숫자",
+        "pt": "Dígito",
+        "ru": "Цифра",
+        "zh": "数字"
+      }
+    },
+    "password_reqSpecial": {
+      "source": "Special character",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "رمز خاص",
+        "de": "Sonderzeichen",
+        "es": "Carácter especial",
+        "fr": "Caractère spécial",
+        "hi": "विशेष वर्ण",
+        "it": "Carattere speciale",
+        "ja": "記号",
+        "ko": "특수문자",
+        "pt": "Caractere especial",
+        "ru": "Спецсимвол",
+        "zh": "特殊字符"
+      }
+    },
+    "ads_label": {
+      "source": "Ad",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "إعلان",
+        "de": "Anzeige",
+        "es": "Anuncio",
+        "fr": "Annonce",
+        "hi": "विज्ञापन",
+        "it": "Annuncio",
+        "ja": "広告",
+        "ko": "광고",
+        "pt": "Anúncio",
+        "ru": "Реклама",
+        "zh": "广告"
+      }
+    },
+    "notification_channelNotes": {
+      "source": "Note reminders",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تذكيرات الملاحظات",
+        "de": "Notiz-Erinnerungen",
+        "es": "Recordatorios de notas",
+        "fr": "Rappels de notes",
+        "hi": "नोट अनुस्मारक",
+        "it": "Promemoria delle note",
+        "ja": "メモのリマインダー",
+        "ko": "메모 알림",
+        "pt": "Lembretes de notas",
+        "ru": "Напоминания о заметках",
+        "zh": "笔记提醒"
+      }
+    },
+    "notification_channelNotesDescription": {
+      "source": "Reminders for your notes",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تذكيرات ملاحظاتك",
+        "de": "Erinnerungen für Ihre Notizen",
+        "es": "Recordatorios de tus notas",
+        "fr": "Rappels pour vos notes",
+        "hi": "आपके नोट्स के अनुस्मारक",
+        "it": "Promemoria per le tue note",
+        "ja": "メモのリマインダー通知",
+        "ko": "메모 리마인더",
+        "pt": "Lembretes das suas notas",
+        "ru": "Уведомления для заметок",
+        "zh": "你的笔记提醒"
+      }
+    },
+    "notification_channelBadge": {
+      "source": "App badge",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "شارة التطبيق",
+        "de": "App-Badge",
+        "es": "Insignia de la app",
+        "fr": "Badge de l'application",
+        "hi": "ऐप बैज",
+        "it": "Badge dell'app",
+        "ja": "アプリバッジ",
+        "ko": "앱 배지",
+        "pt": "Selo do aplicativo",
+        "ru": "Значок приложения",
+        "zh": "应用角标"
+      }
+    },
+    "notification_channelBadgeDescription": {
+      "source": "Shows the reminder count on the app icon",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "يعرض عدد التذكيرات على أيقونة التطبيق",
+        "de": "Zeigt die Anzahl der Erinnerungen auf dem App-Symbol an",
+        "es": "Muestra el número de recordatorios en el icono de la app",
+        "fr": "Affiche le nombre de rappels sur l'icône de l'application",
+        "hi": "ऐप आइकन पर अनुस्मारकों की संख्या दिखाता है",
+        "it": "Mostra il numero di promemoria sull'icona dell'app",
+        "ja": "アプリアイコンにリマインダーの件数を表示します",
+        "ko": "앱 아이콘에 알림 개수를 표시합니다",
+        "pt": "Mostra o número de lembretes no ícone do aplicativo",
+        "ru": "Показывает число напоминаний на значке приложения",
+        "zh": "在应用图标上显示提醒数量"
+      }
+    },
+    "notification_noteCount": {
+      "source": "{count, plural, =1{1 note} other{{count} notes}}",
+      "placeholders": [
+        "count"
+      ],
+      "missing_in": [],
+      "translations": {
+        "ar": "{count, plural, =0{0 ملاحظة} =1{ملاحظة واحدة} =2{ملاحظتان} few{{count} ملاحظات} many{{count} ملاحظة} other{{count} ملاحظة}}",
+        "de": "{count, plural, =1{1 Notiz} other{{count} Notizen}}",
+        "es": "{count, plural, =1{1 nota} other{{count} notas}}",
+        "fr": "{count, plural, =0{0 note} =1{1 note} other{{count} notes}}",
+        "hi": "{count} नोट",
+        "it": "{count, plural, =1{1 nota} other{{count} note}}",
+        "ja": "{count}件のメモ",
+        "ko": "메모 {count}개",
+        "pt": "{count, plural, =0{0 nota} =1{1 nota} other{{count} notas}}",
+        "ru": "{count, plural, one{{count} заметка} few{{count} заметки} many{{count} заметок} other{{count} заметки}}",
+        "zh": "{count} 条笔记"
+      }
+    },
+    "auth_errorRequest": {
+      "source": "Request failed",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "فشل الطلب",
+        "de": "Anfrage fehlgeschlagen",
+        "es": "Error en la solicitud",
+        "fr": "Échec de la requête",
+        "hi": "अनुरोध विफल रहा",
+        "it": "Richiesta non riuscita",
+        "ja": "リクエストに失敗しました",
+        "ko": "요청에 실패했습니다",
+        "pt": "Falha na solicitação",
+        "ru": "Ошибка запроса",
+        "zh": "请求失败"
+      }
+    },
+    "auth_errorAccountDeactivated": {
+      "source": "Account disabled",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تم تعطيل الحساب",
+        "de": "Konto deaktiviert",
+        "es": "Cuenta desactivada",
+        "fr": "Compte désactivé",
+        "hi": "खाता अक्षम है",
+        "it": "Account disattivato",
+        "ja": "アカウントは無効です",
+        "ko": "계정이 비활성화되었습니다",
+        "pt": "Conta desativada",
+        "ru": "Аккаунт отключён",
+        "zh": "账户已停用"
+      }
+    },
+    "auth_errorSignIn": {
+      "source": "Sign-in failed",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "فشل تسجيل الدخول",
+        "de": "Anmeldung fehlgeschlagen",
+        "es": "Error al iniciar sesión",
+        "fr": "Échec de la connexion",
+        "hi": "साइन इन विफल रहा",
+        "it": "Accesso non riuscito",
+        "ja": "サインインに失敗しました",
+        "ko": "로그인에 실패했습니다",
+        "pt": "Falha ao entrar",
+        "ru": "Ошибка авторизации",
+        "zh": "登录失败"
+      }
+    },
+    "auth_errorUnexpected": {
+      "source": "An unexpected error occurred",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "حدث خطأ غير متوقع",
+        "de": "Ein unerwarteter Fehler ist aufgetreten",
+        "es": "Se ha producido un error inesperado",
+        "fr": "Une erreur inattendue s'est produite",
+        "hi": "एक अप्रत्याशित त्रुटि हुई",
+        "it": "Si è verificato un errore imprevisto",
+        "ja": "予期しないエラーが発生しました",
+        "ko": "예기치 않은 오류가 발생했습니다",
+        "pt": "Ocorreu um erro inesperado",
+        "ru": "Произошла непредвиденная ошибка",
+        "zh": "发生意外错误"
+      }
+    },
+    "auth_errorSendCode": {
+      "source": "Could not send the code",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر إرسال الرمز",
+        "de": "Code konnte nicht gesendet werden",
+        "es": "No se pudo enviar el código",
+        "fr": "Impossible d'envoyer le code",
+        "hi": "कोड नहीं भेजा जा सका",
+        "it": "Impossibile inviare il codice",
+        "ja": "コードを送信できませんでした",
+        "ko": "코드를 보낼 수 없습니다",
+        "pt": "Não foi possível enviar o código",
+        "ru": "Не удалось отправить код",
+        "zh": "无法发送验证码"
+      }
+    },
+    "auth_errorTelegramSession": {
+      "source": "Could not start Telegram verification",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر بدء التحقق عبر Telegram",
+        "de": "Telegram-Bestätigung konnte nicht gestartet werden",
+        "es": "No se pudo iniciar la verificación por Telegram",
+        "fr": "Impossible de lancer la vérification Telegram",
+        "hi": "Telegram सत्यापन शुरू नहीं किया जा सका",
+        "it": "Impossibile avviare la verifica tramite Telegram",
+        "ja": "Telegram認証を開始できませんでした",
+        "ko": "Telegram 인증을 시작할 수 없습니다",
+        "pt": "Não foi possível iniciar a verificação pelo Telegram",
+        "ru": "Не удалось начать подтверждение через Telegram",
+        "zh": "无法启动 Telegram 验证"
+      }
+    },
+    "auth_errorInvalidCode": {
+      "source": "Invalid code",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "رمز غير صحيح",
+        "de": "Ungültiger Code",
+        "es": "Código incorrecto",
+        "fr": "Code incorrect",
+        "hi": "गलत कोड",
+        "it": "Codice errato",
+        "ja": "コードが正しくありません",
+        "ko": "코드가 올바르지 않습니다",
+        "pt": "Código incorreto",
+        "ru": "Неверный код",
+        "zh": "验证码错误"
+      }
+    },
+    "auth_errorChangePassword": {
+      "source": "Could not change the password",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر تغيير كلمة المرور",
+        "de": "Passwort konnte nicht geändert werden",
+        "es": "No se pudo cambiar la contraseña",
+        "fr": "Impossible de modifier le mot de passe",
+        "hi": "पासवर्ड नहीं बदला जा सका",
+        "it": "Impossibile modificare la password",
+        "ja": "パスワードを変更できませんでした",
+        "ko": "비밀번호를 변경할 수 없습니다",
+        "pt": "Não foi possível alterar a senha",
+        "ru": "Не удалось сменить пароль",
+        "zh": "无法修改密码"
+      }
+    },
+    "auth_errorTooManyRequests": {
+      "source": "Too many requests",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "طلبات كثيرة جدًا",
+        "de": "Zu viele Anfragen",
+        "es": "Demasiadas solicitudes",
+        "fr": "Trop de requêtes",
+        "hi": "बहुत अधिक अनुरोध",
+        "it": "Troppe richieste",
+        "ja": "リクエストが多すぎます",
+        "ko": "요청이 너무 많습니다",
+        "pt": "Muitas solicitações",
+        "ru": "Слишком частые запросы",
+        "zh": "请求过于频繁"
+      }
+    },
+    "auth_errorSendEmailCode": {
+      "source": "Could not send the code by email",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر إرسال الرمز عبر البريد الإلكتروني",
+        "de": "Code konnte nicht per E-Mail gesendet werden",
+        "es": "No se pudo enviar el código por correo electrónico",
+        "fr": "Impossible d'envoyer le code par e-mail",
+        "hi": "ईमेल से कोड नहीं भेजा जा सका",
+        "it": "Impossibile inviare il codice via email",
+        "ja": "メールでコードを送信できませんでした",
+        "ko": "이메일로 코드를 보낼 수 없습니다",
+        "pt": "Não foi possível enviar o código por e-mail",
+        "ru": "Не удалось отправить код на email",
+        "zh": "无法通过电子邮件发送验证码"
+      }
+    },
+    "auth_errorTooManyAttempts": {
+      "source": "Too many attempts",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "محاولات كثيرة جدًا",
+        "de": "Zu viele Versuche",
+        "es": "Demasiados intentos",
+        "fr": "Trop de tentatives",
+        "hi": "बहुत अधिक प्रयास",
+        "it": "Troppi tentativi",
+        "ja": "試行回数が多すぎます",
+        "ko": "시도 횟수가 너무 많습니다",
+        "pt": "Muitas tentativas",
+        "ru": "Слишком много попыток",
+        "zh": "尝试次数过多"
+      }
+    },
+    "user_errorLoadProfile": {
+      "source": "Could not load your profile",
+      "placeholders": [],
+      "missing_in": [],
+      "translations": {
+        "ar": "تعذر تحميل ملفك الشخصي",
+        "de": "Profil konnte nicht geladen werden",
+        "es": "No se pudo cargar tu perfil",
+        "fr": "Impossible de charger votre profil",
+        "hi": "आपकी प्रोफ़ाइल लोड नहीं हो सकी",
+        "it": "Impossibile caricare il profilo",
+        "ja": "プロフィールを読み込めませんでした",
+        "ko": "프로필을 불러올 수 없습니다",
+        "pt": "Não foi possível carregar seu perfil",
+        "ru": "Ошибка при получении профиля",
+        "zh": "无法加载你的资料"
       }
     }
   }

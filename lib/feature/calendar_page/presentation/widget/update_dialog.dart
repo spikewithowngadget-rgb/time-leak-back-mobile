@@ -1,12 +1,22 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:time_leak_flutter/core/dependencies/injection.dart';
+import 'package:time_leak_flutter/core/extension/l10n_ext.dart';
 import 'package:time_leak_flutter/core/resources/colors.dart';
 import 'package:time_leak_flutter/core/resources/style.dart';
 import 'package:time_leak_flutter/core/service/dio.dart';
 
 class UpdateChecker {
+  static final Uri _storeUrl = Uri.parse(
+    Platform.isIOS
+        ? 'https://apps.apple.com/app/id6762095094'
+        : 'https://play.google.com/store/apps/details?id=kz.timeleak.app',
+  );
+
   static Future<void> checkAndShowDialog(BuildContext context) async {
     try {
       final dio = sl<DioClient>().dio;
@@ -53,7 +63,9 @@ class UpdateChecker {
     showDialog(
       context: context,
       barrierDismissible: !force,
-      builder: (ctx) => Dialog(
+      builder: (ctx) => PopScope(
+        canPop: !force,
+        child: Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         backgroundColor: AppColors.backgroundColor,
         child: Padding(
@@ -72,7 +84,7 @@ class UpdateChecker {
               ),
               const SizedBox(height: 16),
               Text(
-                'Update Available',
+                ctx.l10n.update_title,
                 style: AppStyle.style(20, fontWeight: FontWeight.w700, color: AppColors.black),
               ),
               const SizedBox(height: 6),
@@ -107,21 +119,23 @@ class UpdateChecker {
                     elevation: 0,
                   ),
                   onPressed: () {
-                    Navigator.of(ctx).pop();
+                    launchUrl(_storeUrl, mode: LaunchMode.externalApplication);
+                    if (!force) Navigator.of(ctx).pop();
                   },
-                  child: Text('Update', style: AppStyle.style(16, fontWeight: FontWeight.w600, color: Colors.white)),
+                  child: Text(ctx.l10n.update_action, style: AppStyle.style(16, fontWeight: FontWeight.w600, color: Colors.white)),
                 ),
               ),
               if (!force) ...[
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text('Later', style: AppStyle.style(14, color: AppColors.grey)),
+                  child: Text(ctx.l10n.update_later, style: AppStyle.style(14, color: AppColors.grey)),
                 ),
               ],
             ],
           ),
         ),
+      ),
       ),
     );
   }

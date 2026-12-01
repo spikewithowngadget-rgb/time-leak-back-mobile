@@ -2,8 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:time_leak_flutter/core/dependencies/injection.dart';
 import 'package:time_leak_flutter/core/security/pin_session.dart';
 import 'package:time_leak_flutter/core/storage/app_database.dart';
+import 'package:time_leak_flutter/feature/locale/cubit/locale_cubit.dart';
 import 'package:time_leak_flutter/feature/notification/app_icon_badge_service.dart';
 import 'package:time_leak_flutter/feature/register/data/models/register_models.dart';
+import 'package:time_leak_flutter/l10n/app_localizations.dart';
+
+AppLocalizations get _l10n => lookupAppLocalizations(sl<LocaleCubit>().state);
 
 String _messageFromDioException(DioException e, {String? fallback}) {
   final data = e.response?.data;
@@ -11,15 +15,14 @@ String _messageFromDioException(DioException e, {String? fallback}) {
     final err = data['error'] ?? data['message'] ?? data['detail'];
     if (err != null) return err.toString();
   }
-  if (data is String && data.isNotEmpty) return data;
-  if (e.message != null && e.message!.isNotEmpty) return e.message!;
-  return fallback ?? 'Ошибка запроса';
+  if (data is String && data.isNotEmpty && !data.trimLeft().startsWith('<')) return data;
+  return fallback ?? _l10n.auth_errorRequest;
 }
 
 /// Бросается, если бэкенд ответил 403 "account_deactivated" при логине/обновлении.
 class AccountDeactivatedException implements Exception {
   final String message;
-  AccountDeactivatedException([this.message = 'Аккаунт отключён']);
+  AccountDeactivatedException([String? message]) : message = message ?? _l10n.auth_errorAccountDeactivated;
 
   @override
   String toString() => message;
@@ -67,11 +70,11 @@ class AuthRepository {
       await _db.updateTokens(accessToken, refreshToken);
     } on DioException catch (e) {
       if (e.response?.statusCode == 403) {
-        throw AccountDeactivatedException(_messageFromDioException(e, fallback: 'Аккаунт отключён'));
+        throw AccountDeactivatedException(_messageFromDioException(e, fallback: _l10n.auth_errorAccountDeactivated));
       }
-      throw _messageFromDioException(e, fallback: 'Ошибка авторизации');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorSignIn);
     } catch (e) {
-      throw 'Произошла непредвиденная ошибка';
+      throw _l10n.auth_errorUnexpected;
     }
   }
 
@@ -81,7 +84,7 @@ class AuthRepository {
       final response = await _dio.post('/api/v1/auth/otp/request', data: {'phone': phone});
       return OtpRequestResponse.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw _messageFromDioException(e, fallback: 'Не удалось отправить код');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorSendCode);
     }
   }
 
@@ -103,7 +106,7 @@ class AuthRepository {
       final response = await _dio.post('/api/v1/auth/telegram-otp/request', data: body);
       return OtpRequestResponse.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw _messageFromDioException(e, fallback: 'Не удалось создать Telegram OTP сессию');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorTelegramSession);
     }
   }
 
@@ -116,7 +119,7 @@ class AuthRepository {
       );
       return OtpVerifyResponse.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw _messageFromDioException(e, fallback: 'Неверный код');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorInvalidCode);
     }
   }
 
@@ -148,7 +151,7 @@ class AuthRepository {
       final response = await _dio.post('/api/v1/auth/password-reset/otp/request', data: {'phone': phone});
       return OtpRequestResponse.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw _messageFromDioException(e, fallback: 'Не удалось отправить код');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorSendCode);
     }
   }
 
@@ -161,7 +164,7 @@ class AuthRepository {
       );
       return OtpVerifyResponse.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw _messageFromDioException(e, fallback: 'Неверный код');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorInvalidCode);
     }
   }
 
@@ -184,7 +187,7 @@ class AuthRepository {
       };
       await _dio.post('/api/v1/auth/password-reset/confirm', data: body);
     } on DioException catch (e) {
-      throw _messageFromDioException(e, fallback: 'Не удалось сменить пароль');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorChangePassword);
     }
   }
 
@@ -201,11 +204,11 @@ class AuthRepository {
         final data = e.response?.data;
         final retryAfter = data is Map ? (data['retry_after_seconds'] as num?)?.toInt() : null;
         throw EmailOtpRateLimitException(
-          _messageFromDioException(e, fallback: 'Слишком частые запросы'),
+          _messageFromDioException(e, fallback: _l10n.auth_errorTooManyRequests),
           retryAfterSeconds: retryAfter,
         );
       }
-      throw _messageFromDioException(e, fallback: 'Не удалось отправить код на email');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorSendEmailCode);
     }
   }
 
@@ -222,11 +225,11 @@ class AuthRepository {
         final data = e.response?.data;
         final retryAfter = data is Map ? (data['retry_after_seconds'] as num?)?.toInt() : null;
         throw EmailOtpRateLimitException(
-          _messageFromDioException(e, fallback: 'Слишком много попыток'),
+          _messageFromDioException(e, fallback: _l10n.auth_errorTooManyAttempts),
           retryAfterSeconds: retryAfter,
         );
       }
-      throw _messageFromDioException(e, fallback: 'Неверный код');
+      throw _messageFromDioException(e, fallback: _l10n.auth_errorInvalidCode);
     }
   }
 

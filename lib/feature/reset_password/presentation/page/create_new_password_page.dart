@@ -78,6 +78,32 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
             child: AuthPageLayout(
               appBar: _appBar(context),
               centerTitle: true,
+              bottom: state is ResetLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(color: AppColors.brandColor1, strokeWidth: 2),
+                    )
+                  : AppButton(
+                      text: l10n.reset_updatePassword,
+                      onPressed: () {
+                        final pass = _passController.text.trim();
+                        final confirm = _confirmController.text.trim();
+
+                        if (pass.isEmpty || confirm.isEmpty) {
+                          TopSnackBar.show(context, message: l10n.reset_errorFillAllFields);
+                        } else if (pass != confirm) {
+                          TopSnackBar.show(context, message: l10n.reset_errorPasswordsMismatch);
+                        } else if (pass.length < 8) {
+                          TopSnackBar.show(context, message: l10n.register_errorPasswordTooShort);
+                        } else {
+                          context.read<ResetPasswordCubit>().confirmNewPassword(
+                            phone: widget.phone,
+                            newPassword: pass,
+                            confirmPassword: confirm,
+                            token: widget.token,
+                          );
+                        }
+                      },
+                    ),
               children: [
                 AuthPageHeader(
                   center: true,
@@ -103,30 +129,6 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
                   enabled: state is! ResetLoading,
                 ),
               ],
-              bottom: state is ResetLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(color: AppColors.brandColor1, strokeWidth: 2),
-                    )
-                  : AppButton(
-                      text: l10n.reset_updatePassword,
-                      onPressed: () {
-                        final pass = _passController.text.trim();
-                        final confirm = _confirmController.text.trim();
-
-                        if (pass.isEmpty || confirm.isEmpty) {
-                          TopSnackBar.show(context, message: l10n.reset_errorFillAllFields);
-                        } else if (pass != confirm) {
-                          TopSnackBar.show(context, message: l10n.reset_errorPasswordsMismatch);
-                        } else {
-                          context.read<ResetPasswordCubit>().confirmNewPassword(
-                            phone: widget.phone,
-                            newPassword: pass,
-                            confirmPassword: confirm,
-                            token: widget.token,
-                          );
-                        }
-                      },
-                    ),
             ),
           );
         },

@@ -196,10 +196,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get about_description =>
-      'TimeLeak helps you capture what matters and tie it to the date you need — photos, voice notes, documents, and more.';
+      'Do you ever lose track of document expiration dates or deadlines for personal or work-related tasks?\n\nThe result: problems, unnecessary expenses, wasted time, and missed opportunities!\n\nWith the TimeLeak app, you can easily attach information—such as photos, videos, audio messages, or documents—to any specific date in your calendar.\n\nWhen the deadline approaches, TimeLeak will send both an audible and a visual notification to your smartphone.\n\nYou can also share this information with colleagues, your spouse, or your children, effectively assigning tasks to them!';
 
   @override
-  String get about_reference => 'Reference: Maksa Tleshov';
+  String get about_reference => 'Reference: Maksat Tleshov';
+
+  @override
+  String get about_privacyPolicy => 'Privacy Policy';
 
   @override
   String get about_deleteAccount => 'Delete account';
@@ -223,7 +226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get about_deleteErrorForbidden =>
-      'Could not deactivate: access denied. The server must allow this action for logged-in users—contact support or your backend team.';
+      'Could not deactivate the account: access denied. Please contact support.';
 
   @override
   String get onboarding_title => 'Forgot?';
@@ -296,6 +299,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendar_action_delete => 'Delete';
+
+  @override
+  String get calendar_deleteSeriesTitle => 'Delete recurring note?';
+
+  @override
+  String get calendar_deleteSeriesBody =>
+      'The note will be removed from all repeat dates.';
 
   @override
   String get calendar_action_download => 'Download';
@@ -423,4 +433,151 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendar_reminderDialog_suffix_minutes => 'min';
+
+  @override
+  String get note_titleHeading => 'Note title';
+
+  @override
+  String get note_editHeading => 'Edit note';
+
+  @override
+  String note_recordingProgress(String elapsed, String limit) {
+    return 'Recording $elapsed / $limit';
+  }
+
+  @override
+  String get note_typeHeading => 'Note type';
+
+  @override
+  String get note_typeOneTime => 'One-time';
+
+  @override
+  String get note_typeRecurring => 'Recurring';
+
+  @override
+  String get note_recurrenceWeekly => 'Weekly';
+
+  @override
+  String get note_reminderDaysHint => 'How many days in advance to remind you';
+
+  @override
+  String note_daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share_title => 'Share';
+
+  @override
+  String share_message(String title, String url) {
+    return '$title — Open in TimeLeak: $url';
+  }
+
+  @override
+  String get share_errorNotSynced => 'This note hasn\'t synced yet';
+
+  @override
+  String get share_errorCreateLink => 'Could not create the link';
+
+  @override
+  String get deepLink_errorOpenNote => 'Could not open the note from this link';
+
+  @override
+  String get media_errorFileNotFound => 'File not found';
+
+  @override
+  String get media_errorOpenFile => 'Could not open the file';
+
+  @override
+  String get update_title => 'Update available';
+
+  @override
+  String get update_action => 'Update';
+
+  @override
+  String get update_later => 'Later';
+
+  @override
+  String password_reqMinLength(int count) {
+    return 'At least $count characters';
+  }
+
+  @override
+  String get password_reqUppercase => 'Uppercase letter';
+
+  @override
+  String get password_reqDigit => 'Digit';
+
+  @override
+  String get password_reqSpecial => 'Special character';
+
+  @override
+  String get ads_label => 'Ad';
+
+  @override
+  String get notification_channelNotes => 'Note reminders';
+
+  @override
+  String get notification_channelNotesDescription => 'Reminders for your notes';
+
+  @override
+  String get notification_channelBadge => 'App badge';
+
+  @override
+  String get notification_channelBadgeDescription =>
+      'Shows the reminder count on the app icon';
+
+  @override
+  String notification_noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_errorRequest => 'Request failed';
+
+  @override
+  String get auth_errorAccountDeactivated => 'Account disabled';
+
+  @override
+  String get auth_errorSignIn => 'Sign-in failed';
+
+  @override
+  String get auth_errorUnexpected => 'An unexpected error occurred';
+
+  @override
+  String get auth_errorSendCode => 'Could not send the code';
+
+  @override
+  String get auth_errorTelegramSession =>
+      'Could not start Telegram verification';
+
+  @override
+  String get auth_errorInvalidCode => 'Invalid code';
+
+  @override
+  String get auth_errorChangePassword => 'Could not change the password';
+
+  @override
+  String get auth_errorTooManyRequests => 'Too many requests';
+
+  @override
+  String get auth_errorSendEmailCode => 'Could not send the code by email';
+
+  @override
+  String get auth_errorTooManyAttempts => 'Too many attempts';
+
+  @override
+  String get user_errorLoadProfile => 'Could not load your profile';
 }

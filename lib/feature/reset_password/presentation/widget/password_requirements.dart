@@ -10,11 +10,12 @@ class PasswordRequirements extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final checks = [
-      _Check('Min 6 characters', password.length >= 6),
-      _Check('Uppercase letter', password.contains(RegExp(r'[A-Z]'))),
-      _Check('Digit', password.contains(RegExp(r'[0-9]'))),
-      _Check('Special character', password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/~`]'))),
+      _Check(l10n.password_reqMinLength(8), password.length >= 8),
+      _Check(l10n.password_reqUppercase, password.contains(RegExp(r'[A-Z]'))),
+      _Check(l10n.password_reqDigit, password.contains(RegExp(r'[0-9]'))),
+      _Check(l10n.password_reqSpecial, password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/~`]'))),
     ];
 
     return Column(

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:time_leak_flutter/core/dependencies/injection.dart';
 import 'package:time_leak_flutter/core/extension/l10n_ext.dart';
 import 'package:time_leak_flutter/core/resources/colors.dart';
@@ -228,6 +229,24 @@ class _AboutPageState extends State<AboutPage> {
                     Text(
                       context.l10n.about_reference,
                       style: AppStyle.style(context.widthByContext(15), fontWeight: FontWeight.w600, color: AppColors.black),
+                    ),
+                    SizedBox(height: context.heightByContext(16)),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: GestureDetector(
+                        onTap: () => launchUrl(
+                          Uri.parse('https://timeleak.kz/privacy'),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        child: Text(
+                          context.l10n.about_privacyPolicy,
+                          style: AppStyle.style(
+                            context.widthByContext(15),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.brandColor1,
+                          ).copyWith(decoration: TextDecoration.underline, decorationColor: AppColors.brandColor1),
+                        ),
+                      ),
                     ),
                   ],
                 ),

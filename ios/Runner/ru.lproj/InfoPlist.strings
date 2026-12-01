@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Приложению требуется доступ к камере для создания фото к выбранной дате.";
+"NSMicrophoneUsageDescription" = "Приложению требуется доступ к микрофону для записи аудиозаметок.";
+"NSPhotoLibraryUsageDescription" = "Приложению требуется доступ к галерее для выбора фотографий к выбранной дате.";
+"NSPhotoLibraryAddUsageDescription" = "Приложению требуется разрешение на сохранение фото в галерею.";
+"NSFaceIDUsageDescription" = "Разблокируйте TimeLeak с помощью Face ID";

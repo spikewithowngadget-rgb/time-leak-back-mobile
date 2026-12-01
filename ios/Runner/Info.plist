@@ -6,6 +6,21 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>hi</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>pt</string>
+		<string>ru</string>
+		<string>zh</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>TimeLeak</string>
 	<key>CFBundleExecutable</key>
@@ -66,19 +81,43 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- Тексты заданы литералами: $(VAR) здесь — подстановка build setting Xcode,
+	     а не локализация. Такие переменные нигде не объявлены, разворачивались в
+	     пустую строку, и ключи выпадали из собранного Info.plist. Для перевода
+	     нужен InfoPlist.strings, подключённый к проекту. -->
 	<key>NSCameraUsageDescription</key>
-	<string>$(CAM_PERMISSION)</string>
+	<string>This app needs camera access to take photos for the selected date.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>$(MIC_PERMISSION)</string>
+	<string>This app needs microphone access to record audio notes.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>$(PHOTO_PERMISSION)</string>
+	<string>This app needs photo library access to choose photos for the selected date.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>$(PHOTO_ADD_PERMISSION)</string>
+	<string>This app needs permission to save photos to your library.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Unlock TimeLeak with Face ID</string>
 	<!-- Export compliance: standard HTTPS/OS crypto only (no custom non-exempt encryption). -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- Намеренно false: у auto_route нет маршрута под /share/{token}, встроенный
+	     диплинкинг Flutter уводил бы приложение на пустой экран. Universal Links
+	     разбирает DeepLinkService через app_links. -->
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<!-- timeleak://share/{token} — фоллбэк для in-app браузеров WhatsApp/Telegram,
+	     откуда Universal Links часто не перехватываются. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>kz.timeleak.project.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>timeleak</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>https</string>

@@ -9,7 +9,6 @@ import 'package:time_leak_flutter/core/resources/style.dart';
 import 'package:time_leak_flutter/core/security/pin_hash.dart';
 import 'package:time_leak_flutter/core/security/pin_session.dart';
 import 'package:time_leak_flutter/core/storage/app_database.dart';
-import 'package:time_leak_flutter/core/storage/pin_prefs.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/snack_bar.dart';
 
 enum _PinStep { setupNew, setupConfirm, unlock }
@@ -57,21 +56,8 @@ class _CalendarPinGateState extends State<CalendarPinGate> {
     final hash = await db.getPinHash();
     _storedHash = hash;
 
-    // PIN вводится один раз и больше не показывается.
-    // Если уже был успешный ввод (или биометрия), сразу показываем календарь.
-    final unlockedOnce = await PinPrefs.isUnlockedOnce();
-    if (!mounted) return;
-    if (unlockedOnce) {
-      PinSession.unlock();
-      setState(() {
-        _loading = false;
-        _showChild = true;
-        _step = null;
-        _buffer = '';
-      });
-      return;
-    }
-
+    // PIN спрашивается при каждом запуске и после автоблокировки (см. [AppLock]);
+    // внутри одной сессии повторно не спрашивается.
     try {
       _biometricAvailable = await _localAuth.canCheckBiometrics && await _localAuth.isDeviceSupported();
       if (_biometricAvailable) {
@@ -111,8 +97,7 @@ class _CalendarPinGateState extends State<CalendarPinGate> {
       );
       if (!mounted) return;
       if (ok) {
-        PinSession.unlock();
-        await PinPrefs.setUnlockedOnce();
+        AppLock.unlocked();
         setState(() {
           _showChild = true;
           _step = null;
@@ -164,8 +149,7 @@ class _CalendarPinGateState extends State<CalendarPinGate> {
         } else {
           await db.setPinHash(hashAppPin(pin));
           _storedHash = hashAppPin(pin);
-          PinSession.unlock();
-          await PinPrefs.setUnlockedOnce();
+          AppLock.unlocked();
           if (mounted) {
             setState(() {
               _showChild = true;
@@ -176,8 +160,7 @@ class _CalendarPinGateState extends State<CalendarPinGate> {
         break;
       case _PinStep.unlock:
         if (hashAppPin(pin) == _storedHash) {
-          PinSession.unlock();
-          await PinPrefs.setUnlockedOnce();
+          AppLock.unlocked();
           if (mounted) {
             setState(() {
               _showChild = true;

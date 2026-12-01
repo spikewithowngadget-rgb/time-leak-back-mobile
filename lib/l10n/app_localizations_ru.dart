@@ -196,10 +196,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get about_description =>
-      'TimeLeak помогает фиксировать важное и привязывать к нужной дате: фото, голос, документы и другое.';
+      'Забываете о сроках действия документов или выполнения дел как личных так и по работе!\n\nРезультат - проблемы, расходы по глупости, потеря времени, упущенная выгода!\n\nВ приложении TimeLeak кликами прикрепите к требуемой дате в календаре инфо о деле: фото /видео /аудиосообщение /документ!\n\nКогда подойдет срок в смартфоне появится звуковое и визуальное уведомление от TimeLeak.\n\nТакже Вы можете переслать это инфо о деле сотруднику, супругу, детям, дав задание им!';
 
   @override
-  String get about_reference => 'Референс: Maksa Tleshov';
+  String get about_reference => 'Референс: Maksat Tleshov';
+
+  @override
+  String get about_privacyPolicy => 'Политика конфиденциальности';
 
   @override
   String get about_deleteAccount => 'Удалить аккаунт';
@@ -223,7 +226,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get about_deleteErrorForbidden =>
-      'Не удалось деактивировать: доступ запрещён (403). На сервере нужно разрешить этот запрос для пользовательского JWT или выдать отдельный эндпоинт — обратитесь к команде бэкенда.';
+      'Не удалось деактивировать аккаунт: доступ запрещён. Обратитесь в поддержку.';
 
   @override
   String get onboarding_title => 'Забыли';
@@ -297,6 +300,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get calendar_action_delete => 'Удалить';
+
+  @override
+  String get calendar_deleteSeriesTitle => 'Удалить циклическую заметку?';
+
+  @override
+  String get calendar_deleteSeriesBody =>
+      'Заметка исчезнет со всех дат повтора.';
 
   @override
   String get calendar_action_download => 'Скачать';
@@ -425,4 +435,155 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get calendar_reminderDialog_suffix_minutes => 'мин.';
+
+  @override
+  String get note_titleHeading => 'Заголовок заметки';
+
+  @override
+  String get note_editHeading => 'Редактировать заметку';
+
+  @override
+  String note_recordingProgress(String elapsed, String limit) {
+    return 'Запись $elapsed / $limit';
+  }
+
+  @override
+  String get note_typeHeading => 'Тип заметки';
+
+  @override
+  String get note_typeOneTime => 'Одноразовая';
+
+  @override
+  String get note_typeRecurring => 'Циклическая';
+
+  @override
+  String get note_recurrenceWeekly => 'Еженедельно';
+
+  @override
+  String get note_reminderDaysHint => 'За сколько дней напомнить';
+
+  @override
+  String note_daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share_title => 'Поделиться';
+
+  @override
+  String share_message(String title, String url) {
+    return '$title — Открой в TimeLeak: $url';
+  }
+
+  @override
+  String get share_errorNotSynced => 'Заметка ещё не синхронизирована';
+
+  @override
+  String get share_errorCreateLink => 'Ошибка при создании ссылки';
+
+  @override
+  String get deepLink_errorOpenNote => 'Не удалось открыть заметку по ссылке';
+
+  @override
+  String get media_errorFileNotFound => 'Файл не найден';
+
+  @override
+  String get media_errorOpenFile => 'Не удалось открыть файл';
+
+  @override
+  String get update_title => 'Доступно обновление';
+
+  @override
+  String get update_action => 'Обновить';
+
+  @override
+  String get update_later => 'Позже';
+
+  @override
+  String password_reqMinLength(int count) {
+    return 'Минимум $count символов';
+  }
+
+  @override
+  String get password_reqUppercase => 'Заглавная буква';
+
+  @override
+  String get password_reqDigit => 'Цифра';
+
+  @override
+  String get password_reqSpecial => 'Спецсимвол';
+
+  @override
+  String get ads_label => 'Реклама';
+
+  @override
+  String get notification_channelNotes => 'Напоминания о заметках';
+
+  @override
+  String get notification_channelNotesDescription => 'Уведомления для заметок';
+
+  @override
+  String get notification_channelBadge => 'Значок приложения';
+
+  @override
+  String get notification_channelBadgeDescription =>
+      'Показывает число напоминаний на значке приложения';
+
+  @override
+  String notification_noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count заметки',
+      many: '$count заметок',
+      few: '$count заметки',
+      one: '$count заметка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_errorRequest => 'Ошибка запроса';
+
+  @override
+  String get auth_errorAccountDeactivated => 'Аккаунт отключён';
+
+  @override
+  String get auth_errorSignIn => 'Ошибка авторизации';
+
+  @override
+  String get auth_errorUnexpected => 'Произошла непредвиденная ошибка';
+
+  @override
+  String get auth_errorSendCode => 'Не удалось отправить код';
+
+  @override
+  String get auth_errorTelegramSession =>
+      'Не удалось начать подтверждение через Telegram';
+
+  @override
+  String get auth_errorInvalidCode => 'Неверный код';
+
+  @override
+  String get auth_errorChangePassword => 'Не удалось сменить пароль';
+
+  @override
+  String get auth_errorTooManyRequests => 'Слишком частые запросы';
+
+  @override
+  String get auth_errorSendEmailCode => 'Не удалось отправить код на email';
+
+  @override
+  String get auth_errorTooManyAttempts => 'Слишком много попыток';
+
+  @override
+  String get user_errorLoadProfile => 'Ошибка при получении профиля';
 }

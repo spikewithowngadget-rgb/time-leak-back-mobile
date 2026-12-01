@@ -71,6 +71,18 @@ class _RegisterVerifyPageState extends State<RegisterVerifyPage> {
           canPop: false,
           child: AuthPageLayout(
             appBar: _appBar(context),
+            bottom: state is RegisterLoading
+                ? const Center(child: CircularProgressIndicator(color: AppColors.brandColor1))
+                : AppButton(
+                    text: l10n.register_confirm,
+                    onPressed: () {
+                      if (_codeController.text.length >= 4) {
+                        _registerCubit.verifyCode(widget.requestId, _codeController.text.trim());
+                      } else {
+                        TopSnackBar.show(context, message: l10n.register_errorEnterFullCode);
+                      }
+                    },
+                  ),
             children: [
               AuthPageHeader(
                 title: l10n.register_verifyTitle,
@@ -94,18 +106,6 @@ class _RegisterVerifyPageState extends State<RegisterVerifyPage> {
                 ),
               ),
             ],
-            bottom: state is RegisterLoading
-                ? const Center(child: CircularProgressIndicator(color: AppColors.brandColor1))
-                : AppButton(
-                    text: l10n.register_confirm,
-                    onPressed: () {
-                      if (_codeController.text.length >= 4) {
-                        _registerCubit.verifyCode(widget.requestId, _codeController.text.trim());
-                      } else {
-                        TopSnackBar.show(context, message: l10n.register_errorEnterFullCode);
-                      }
-                    },
-                  ),
           ),
         );
       },

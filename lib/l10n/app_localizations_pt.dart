@@ -9,168 +9,167 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get login_welcomeBack => 'Welcome Back';
+  String get login_welcomeBack => 'Bem-vindo de volta';
 
   @override
-  String get login_subtitle => 'Sign in to your TimeLeak account';
+  String get login_subtitle => 'Entre na sua conta TimeLeak';
 
   @override
-  String get login_phoneLabel => 'Phone';
+  String get login_phoneLabel => 'Telefone';
 
   @override
-  String get login_passwordLabel => 'Password';
+  String get login_passwordLabel => 'Senha';
 
   @override
-  String get login_forgotPassword => 'Forgot password?';
+  String get login_forgotPassword => 'Esqueceu a senha?';
 
   @override
-  String get login_signIn => 'Sign in';
+  String get login_signIn => 'Entrar';
 
   @override
-  String get login_noAccount => 'No account? ';
+  String get login_noAccount => 'Não tem conta?';
 
   @override
-  String get login_registerLink => 'Sign up';
+  String get login_registerLink => 'Cadastre-se';
 
   @override
-  String get register_title => 'Registration';
+  String get register_title => 'Cadastro';
 
   @override
   String get register_phoneSubtitle =>
-      'Enter your phone number to receive a verification code';
+      'Digite seu número de telefone para receber um código de verificação';
 
   @override
-  String get register_phoneLabel => 'Phone number';
+  String get register_phoneLabel => 'Número de telefone';
 
   @override
-  String get register_getCode => 'Get code';
+  String get register_getCode => 'Obter código';
 
   @override
-  String get register_errorEnterPhone => 'Enter your phone number';
+  String get register_errorEnterPhone => 'Digite seu número de telefone';
 
   @override
-  String get register_verifyTitle => 'Verification';
+  String get register_verifyTitle => 'Verificação';
 
   @override
   String register_verifySubtitle(String phone) {
-    return 'We sent a code to $phone';
+    return 'Enviamos um código para $phone';
   }
 
   @override
-  String get register_smsCodeLabel => 'SMS code';
+  String get register_smsCodeLabel => 'Código SMS';
 
   @override
-  String get register_resendCode => 'Resend code';
+  String get register_resendCode => 'Reenviar código';
 
   @override
-  String get register_confirm => 'Confirm';
+  String get register_confirm => 'Confirmar';
 
   @override
-  String get register_errorEnterFullCode => 'Enter the full code';
+  String get register_errorEnterFullCode => 'Digite o código completo';
 
   @override
-  String get register_passwordTitle => 'Create a password';
+  String get register_passwordTitle => 'Crie uma senha';
 
   @override
   String get register_passwordSubtitle =>
-      'Use at least 8 characters for a strong password';
+      'Use pelo menos 8 caracteres para uma senha forte';
 
   @override
-  String get register_confirmPasswordLabel => 'Confirm password';
+  String get register_confirmPasswordLabel => 'Confirmar senha';
 
   @override
-  String get register_complete => 'Complete registration';
+  String get register_complete => 'Concluir cadastro';
 
   @override
-  String get register_success => 'Registration successful!';
+  String get register_success => 'Cadastro realizado com sucesso!';
 
   @override
-  String get register_errorFillAllFields => 'Fill in all fields';
+  String get register_errorFillAllFields => 'Preencha todos os campos';
 
   @override
-  String get register_errorPasswordsMismatch => 'Passwords do not match';
+  String get register_errorPasswordsMismatch => 'As senhas não coincidem';
 
   @override
-  String get register_errorPasswordTooShort => 'Password is too short';
+  String get register_errorPasswordTooShort => 'A senha é muito curta';
 
   @override
-  String get reset_title => 'Password recovery';
+  String get reset_title => 'Recuperação de senha';
 
   @override
   String get reset_subtitle =>
-      'Enter your phone number to receive an access code';
+      'Digite seu número de telefone para receber um código de acesso';
 
   @override
-  String get reset_sendCode => 'Send code';
+  String get reset_sendCode => 'Enviar código';
 
   @override
-  String get reset_verifyTitle => 'Verification code';
+  String get reset_verifyTitle => 'Código de verificação';
 
   @override
   String reset_verifySubtitle(String phone) {
-    return 'We sent it to\n$phone';
+    return 'Enviamos para\n$phone';
   }
 
   @override
-  String get reset_resendCode => 'Send again';
+  String get reset_resendCode => 'Enviar novamente';
 
   @override
-  String get reset_continue => 'Continue';
+  String get reset_continue => 'Continuar';
 
   @override
-  String get reset_newPasswordTitle => 'New password';
+  String get reset_newPasswordTitle => 'Nova senha';
 
   @override
-  String get reset_newPasswordSubtitle =>
-      'Create a new password for your account';
+  String get reset_newPasswordSubtitle => 'Crie uma nova senha para sua conta';
 
   @override
-  String get reset_passwordHint => 'Password';
+  String get reset_passwordHint => 'Senha';
 
   @override
-  String get reset_confirmPasswordHint => 'Repeat password';
+  String get reset_confirmPasswordHint => 'Repita a senha';
 
   @override
-  String get reset_updatePassword => 'Update password';
+  String get reset_updatePassword => 'Atualizar senha';
 
   @override
-  String get reset_success => 'Password changed successfully!';
+  String get reset_success => 'Senha alterada com sucesso!';
 
   @override
-  String get reset_errorFillAllFields => 'Fill in all fields';
+  String get reset_errorFillAllFields => 'Preencha todos os campos';
 
   @override
-  String get reset_errorPasswordsMismatch => 'Passwords do not match';
+  String get reset_errorPasswordsMismatch => 'As senhas não coincidem';
 
   @override
-  String get pin_screenTitle => 'Authorization';
+  String get pin_screenTitle => 'Autorização';
 
   @override
-  String get pin_accessCode => 'Access code';
+  String get pin_accessCode => 'Código de acesso';
 
   @override
-  String get pin_createCode => 'Create access code';
+  String get pin_createCode => 'Crie um código de acesso';
 
   @override
-  String get pin_confirmCode => 'Confirm code';
+  String get pin_confirmCode => 'Confirme o código';
 
   @override
-  String get pin_wrongCode => 'Wrong code';
+  String get pin_wrongCode => 'Código incorreto';
 
   @override
-  String get pin_codesDoNotMatch => 'Codes do not match';
+  String get pin_codesDoNotMatch => 'Os códigos não coincidem';
 
   @override
-  String get pin_biometricReason => 'Unlock the app';
+  String get pin_biometricReason => 'Desbloqueie o aplicativo';
 
   @override
-  String get drawer_settings => 'Settings';
+  String get drawer_settings => 'Configurações';
 
   @override
-  String get drawer_language => 'Language';
+  String get drawer_language => 'Idioma';
 
   @override
-  String get drawer_logout => 'Log out';
+  String get drawer_logout => 'Sair';
 
   @override
   String get drawer_logoutConfirmTitle => 'Sair?';
@@ -192,14 +191,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get about_title => 'Sobre';
 
   @override
-  String get about_versionLabel => 'Version';
+  String get about_versionLabel => 'Versão';
 
   @override
   String get about_description =>
-      'O TimeLeak ajuda você a guardar o que importa e vincular à data que precisa — fotos, notas de voz, documentos e muito mais.';
+      'Esquecer-se de datas de entrega de documentos ou tarefas, tanto pessoais como profissionais!\n\nO resultado: problemas, despesas desnecessárias, tempo perdido e lucros cessantes!\n\nNa aplicação TimeLeak, basta clicar para anexar a informação da tarefa (foto/vídeo/mensagem áudio/documento) à data pretendida no seu calendário!\n\nQuando o prazo estiver a aproximar-se, uma notificação audiovisual do TimeLeak aparecerá no seu smartphone.\n\nTambém pode encaminhar estas informações da tarefa para um funcionário, cônjuge ou filhos, atribuindo-lhes a tarefa!';
 
   @override
-  String get about_reference => 'Referência: Maksa Tleshov';
+  String get about_reference => 'Referência: Maksat Tleshov';
+
+  @override
+  String get about_privacyPolicy => 'Política de privacidade';
 
   @override
   String get about_deleteAccount => 'Excluir conta';
@@ -223,7 +225,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get about_deleteErrorForbidden =>
-      'Não foi possível desativar: acesso negado. O servidor precisa permitir esta ação para usuários autenticados—fale com o suporte ou com sua equipe de backend.';
+      'Não foi possível desativar a conta: acesso negado. Fale com o suporte.';
 
   @override
   String get onboarding_title => 'Esqueceu?';
@@ -296,6 +298,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get calendar_action_delete => 'Excluir';
+
+  @override
+  String get calendar_deleteSeriesTitle => 'Excluir a nota recorrente?';
+
+  @override
+  String get calendar_deleteSeriesBody =>
+      'A nota será removida de todas as datas de repetição.';
 
   @override
   String get calendar_action_download => 'Baixar';
@@ -424,4 +433,156 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get calendar_reminderDialog_suffix_minutes => 'min';
+
+  @override
+  String get note_titleHeading => 'Título da nota';
+
+  @override
+  String get note_editHeading => 'Editar nota';
+
+  @override
+  String note_recordingProgress(String elapsed, String limit) {
+    return 'Gravando $elapsed / $limit';
+  }
+
+  @override
+  String get note_typeHeading => 'Tipo de nota';
+
+  @override
+  String get note_typeOneTime => 'Única';
+
+  @override
+  String get note_typeRecurring => 'Recorrente';
+
+  @override
+  String get note_recurrenceWeekly => 'Semanalmente';
+
+  @override
+  String get note_reminderDaysHint =>
+      'Com quantos dias de antecedência lembrar';
+
+  @override
+  String note_daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+      zero: '0 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get share_title => 'Compartilhar';
+
+  @override
+  String share_message(String title, String url) {
+    return '$title — Abrir no TimeLeak: $url';
+  }
+
+  @override
+  String get share_errorNotSynced => 'Esta nota ainda não foi sincronizada';
+
+  @override
+  String get share_errorCreateLink => 'Não foi possível criar o link';
+
+  @override
+  String get deepLink_errorOpenNote =>
+      'Não foi possível abrir a nota por este link';
+
+  @override
+  String get media_errorFileNotFound => 'Arquivo não encontrado';
+
+  @override
+  String get media_errorOpenFile => 'Não foi possível abrir o arquivo';
+
+  @override
+  String get update_title => 'Atualização disponível';
+
+  @override
+  String get update_action => 'Atualizar';
+
+  @override
+  String get update_later => 'Mais tarde';
+
+  @override
+  String password_reqMinLength(int count) {
+    return 'Pelo menos $count caracteres';
+  }
+
+  @override
+  String get password_reqUppercase => 'Letra maiúscula';
+
+  @override
+  String get password_reqDigit => 'Dígito';
+
+  @override
+  String get password_reqSpecial => 'Caractere especial';
+
+  @override
+  String get ads_label => 'Anúncio';
+
+  @override
+  String get notification_channelNotes => 'Lembretes de notas';
+
+  @override
+  String get notification_channelNotesDescription => 'Lembretes das suas notas';
+
+  @override
+  String get notification_channelBadge => 'Selo do aplicativo';
+
+  @override
+  String get notification_channelBadgeDescription =>
+      'Mostra o número de lembretes no ícone do aplicativo';
+
+  @override
+  String notification_noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notas',
+      one: '1 nota',
+      zero: '0 nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_errorRequest => 'Falha na solicitação';
+
+  @override
+  String get auth_errorAccountDeactivated => 'Conta desativada';
+
+  @override
+  String get auth_errorSignIn => 'Falha ao entrar';
+
+  @override
+  String get auth_errorUnexpected => 'Ocorreu um erro inesperado';
+
+  @override
+  String get auth_errorSendCode => 'Não foi possível enviar o código';
+
+  @override
+  String get auth_errorTelegramSession =>
+      'Não foi possível iniciar a verificação pelo Telegram';
+
+  @override
+  String get auth_errorInvalidCode => 'Código incorreto';
+
+  @override
+  String get auth_errorChangePassword => 'Não foi possível alterar a senha';
+
+  @override
+  String get auth_errorTooManyRequests => 'Muitas solicitações';
+
+  @override
+  String get auth_errorSendEmailCode =>
+      'Não foi possível enviar o código por e-mail';
+
+  @override
+  String get auth_errorTooManyAttempts => 'Muitas tentativas';
+
+  @override
+  String get user_errorLoadProfile => 'Não foi possível carregar seu perfil';
 }

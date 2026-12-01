@@ -1,16 +1,24 @@
 import 'package:dio/dio.dart';
+import 'package:time_leak_flutter/core/dependencies/injection.dart';
+import 'package:time_leak_flutter/feature/locale/cubit/locale_cubit.dart';
 import 'package:time_leak_flutter/feature/user/data/model/user_mode.dart';
+import 'package:time_leak_flutter/l10n/app_localizations.dart';
 
 class UserRepository {
   final Dio _dio;
 
   UserRepository(this._dio);
+
+  AppLocalizations get _l10n => lookupAppLocalizations(sl<LocaleCubit>().state);
+
   Future<UserModel> getMe() async {
     try {
       final response = await _dio.get('/api/v1/me');
       return UserModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw e.response?.data['message'] ?? 'Ошибка при получении профиля';
+      final data = e.response?.data;
+      final message = data is Map ? data['message'] ?? data['error'] : null;
+      throw message?.toString() ?? _l10n.user_errorLoadProfile;
     }
   }
 
@@ -25,7 +33,7 @@ class UserRepository {
       if (data is Map && data['status'] == 'deactivated') {
         return;
       }
-      throw 'Unexpected response';
+      throw _l10n.auth_errorUnexpected;
     } on DioException catch (e) {
       final code = e.response?.statusCode;
       final data = e.response?.data;

@@ -5,6 +5,7 @@ import 'package:time_leak_flutter/core/resources/colors.dart';
 import 'package:time_leak_flutter/core/resources/style.dart';
 import 'package:time_leak_flutter/core/shared/panel_3d.dart';
 import 'package:time_leak_flutter/core/shared/responsive.dart';
+import 'package:time_leak_flutter/feature/notification/reminder_schedule.dart';
 
 import '../../data/models/calendar_entry_model.dart';
 import '../cubit/calendar_cubit.dart';
@@ -63,7 +64,7 @@ class CalendarGrid extends StatelessWidget {
                         day: day,
                         selectedMonth: state.selectedDate.month,
                         clickedDate: state.clickedDate,
-                        onTap: () => context.read<CalendarCubit>().clickDate(day),
+                        onTap: () => context.read<CalendarCubit>().openDay(day),
                       );
                     },
                   ),
@@ -105,12 +106,21 @@ class CalendarGrid extends StatelessWidget {
     required double badgeMinSize,
     required double badgeFontSize,
   }) {
-    if (_isPastDay(day)) return const [];
-
     final dayEntries = monthEntries
         .where((e) => e.date.year == day.year && e.date.month == day.month && e.date.day == day.day)
         .toList();
     if (dayEntries.isEmpty) return const [];
+
+    // Скрывать бейдж для завершённых one_time в прошлом
+    final activeEntries = dayEntries.where((e) => !(e.isCompleted && e.lifecycle == 'one_time')).toList();
+    if (activeEntries.isEmpty && _isPastDay(day)) return const [];
+
+    // Прошедшая дата держит кружок ещё 7 дней после срока, потом он исчезает.
+    // Для повторов циклической заметки так же: иначе прошлые месяцы были бы
+    // усыпаны кружками каждой прошедшей недели. Будущие повторы видны всегда.
+    if (_isPastDay(day) && !isPastDayBadgeVisible(day: day, today: DateTime.now())) {
+      return const [];
+    }
 
     final col = index % 7;
     final row = index ~/ 7;
@@ -119,13 +129,14 @@ class CalendarGrid extends StatelessWidget {
 
     final badgeOutset = badgeMinSize * _badgeOutsetRatio;
 
+    final displayEntries = activeEntries.isNotEmpty ? activeEntries : dayEntries;
     return [
       Positioned(
         left: cellLeft + cellWidth - badgeMinSize + badgeOutset,
         top: cellTop - badgeOutset,
         child: _CalendarDayBadge(
-          entryCount: dayEntries.length,
-          color: calendarDayBadgeColor(dayEntries, day: day),
+          entryCount: displayEntries.length,
+          color: calendarDayBadgeColor(displayEntries, day: day),
           minSize: badgeMinSize,
           fontSize: badgeFontSize,
         ),

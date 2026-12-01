@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
@@ -20,13 +21,18 @@ import 'package:time_leak_flutter/feature/calendar_page/presentation/cubit/calen
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/action_panel.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/audio_player_widget.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/calendar_grid.dart';
+import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/day_notes_popup.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/media_item_card.dart';
+import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/note_title_sheet.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/reminder_dialog.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/snack_bar.dart';
 import 'package:time_leak_flutter/feature/locale/cubit/locale_cubit.dart';
+import 'package:time_leak_flutter/feature/notification/notification_service.dart';
+import 'package:time_leak_flutter/l10n/calendar_default_note_title.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/update_dialog.dart';
 import 'package:time_leak_flutter/feature/pin/presentation/calendar_pin_gate.dart';
 import 'package:time_leak_flutter/feature/user/cubit/user_cubit.dart';
+import 'package:time_leak_flutter/core/service/deep_link_service.dart';
 
 @RoutePage()
 class CalendarPage extends StatelessWidget {
@@ -47,15 +53,77 @@ class CalendarView extends StatefulWidget {
   State<CalendarView> createState() => _CalendarViewState();
 }
 
-class _CalendarViewState extends State<CalendarView> {
+class _CalendarViewState extends State<CalendarView> with WidgetsBindingObserver {
+  StreamSubscription<DateTime>? _deepLinkSub;
+  StreamSubscription<String>? _deepLinkErrorSub;
+  StreamSubscription<void>? _entryTappedSub;
+
+  final _notesPopupKey = GlobalKey<DayNotesPopupState>();
+  bool _isNotesPopupOpen = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     sl<UserCubit>().fetchUser();
+    final deepLinks = sl<DeepLinkService>();
+    final notifications = sl<NotificationService>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<CalendarCubit>().syncFromBackend();
       UpdateChecker.checkAndShowDialog(context);
+      // Ссылка могла открыть приложение до монтирования календаря или до логина.
+      // После первого кадра — чтобы снекбар об ошибке нашёл Overlay.
+      deepLinks.processPendingLink();
+      // Уведомление могло запустить приложение до логина и PIN.
+      _openTappedEntry();
     });
+    _entryTappedSub = notifications.onEntryTapped.listen((_) => _openTappedEntry());
+    _deepLinkSub = deepLinks.onNoteImported.listen((date) {
+      if (!mounted) return;
+      final cubit = context.read<CalendarCubit>();
+      cubit.goToMonth(date);
+      cubit.openDay(date);
+    });
+    _deepLinkErrorSub = deepLinks.onImportError.listen((message) {
+      if (!mounted) return;
+      TopSnackBar.show(context, message: message, duration: const Duration(seconds: 2));
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _deepLinkSub?.cancel();
+    _deepLinkErrorSub?.cancel();
+    _entryTappedSub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Пока приложение было в фоне, заметки могли поменять на другом устройстве.
+    if (state == AppLifecycleState.resumed && mounted) {
+      context.read<CalendarCubit>().syncOnResume();
+    }
+  }
+
+  void _openTappedEntry() {
+    if (!mounted) return;
+    final tapped = sl<NotificationService>().takeTappedEntry();
+    if (tapped != null) context.read<CalendarCubit>().openEntry(tapped.entryId, date: tapped.deadline);
+  }
+
+  Future<void> _onNotesPopupRequest(BuildContext context, CalendarState state) async {
+    final entryId = state.notesPopupRequest!.entryId;
+    context.read<CalendarCubit>().clearNotesPopupRequest();
+
+    if (_isNotesPopupOpen) {
+      _notesPopupKey.currentState?.showEntry(entryId);
+      return;
+    }
+    _isNotesPopupOpen = true;
+    await DayNotesPopup.show(context, key: _notesPopupKey, initialEntryId: entryId);
+    _isNotesPopupOpen = false;
   }
 
   void _onBackPressed(BuildContext context) {
@@ -78,6 +146,32 @@ class _CalendarViewState extends State<CalendarView> {
         _onBackPressed(context);
       },
       child: BlocListener<CalendarCubit, CalendarState>(
+        listenWhen: (prev, curr) =>
+            curr.pendingFilePath != null && prev.pendingFilePath != curr.pendingFilePath,
+        listener: (context, state) async {
+          final cubit = context.read<CalendarCubit>();
+          final clickedDate = state.clickedDate;
+          if (clickedDate == null) return;
+          final l10n = context.l10n;
+          final defaultTitle = calendarDefaultNoteTitle(l10n, clickedDate);
+
+          final result = await NoteTitleSheet.show(
+            context,
+            defaultTitle: defaultTitle,
+          );
+          if (result != null) {
+            cubit.saveEntryWithTitle(
+              title: result.title,
+              lifecycle: result.lifecycle,
+              recurrenceRule: result.recurrenceRule,
+              titleAudioPath: result.titleAudioPath,
+              reminderDays: result.reminderDays,
+            );
+          } else {
+            cubit.clearPendingFile();
+          }
+        },
+        child: BlocListener<CalendarCubit, CalendarState>(
         listenWhen: (prev, curr) =>
             curr.entryPendingReminder != null && prev.entryPendingReminder != curr.entryPendingReminder,
         listener: (context, state) async {
@@ -108,7 +202,11 @@ class _CalendarViewState extends State<CalendarView> {
               TopSnackBar.show(context, message: state.message!, duration: const Duration(seconds: 2));
             }
           },
-          child: Scaffold(
+          child: BlocListener<CalendarCubit, CalendarState>(
+            listenWhen: (prev, curr) =>
+                curr.notesPopupRequest != null && prev.notesPopupRequest != curr.notesPopupRequest,
+            listener: _onNotesPopupRequest,
+            child: Scaffold(
             backgroundColor: AppColors.backgroundColor,
             drawer: const _CalendarDrawer(),
             body: SafeArea(
@@ -125,24 +223,17 @@ class _CalendarViewState extends State<CalendarView> {
                           const ActionPanel(embeddedInHeader: true),
                           SizedBox(height: context.heightByContext(12)),
                           Expanded(
-                            child: BlocBuilder<CalendarCubit, CalendarState>(
-                              buildWhen: (prev, curr) =>
-                                  prev.clickedDate != curr.clickedDate || prev.savedData != curr.savedData,
-                              builder: (context, state) {
-                                return CustomScrollView(
-                                  slivers: [
-                                    if (state.clickedDate != null) SavedEntriesList(entries: state.savedData),
-                                    const SliverToBoxAdapter(child: CalendarAdBlock()),
-                                    SliverToBoxAdapter(
-                                      child: SizedBox(
-                                        height: context.heightByContext(
-                                          AppResponsive.isCompact(context) ? 90 : 90,
-                                        ),
-                                      ),
+                            child: CustomScrollView(
+                              slivers: [
+                                const SliverToBoxAdapter(child: CalendarAdBlock()),
+                                SliverToBoxAdapter(
+                                  child: SizedBox(
+                                    height: context.heightByContext(
+                                      AppResponsive.isCompact(context) ? 90 : 90,
                                     ),
-                                  ],
-                                );
-                              },
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -153,7 +244,9 @@ class _CalendarViewState extends State<CalendarView> {
               ),
             ),
           ),
+          ),
         ),
+      ),
       ),
     );
   }
@@ -303,6 +396,8 @@ class _CalendarDrawer extends StatelessWidget {
                     context.router.push(const AboutRoute());
                   },
                 ),
+                const Divider(height: 1),
+                const Divider(height: 1),
                 SizedBox(height: context.heightByContext(4)),
                 Padding(
                   padding: EdgeInsets.fromLTRB(
@@ -620,32 +715,7 @@ class _NavButtonWithBadge extends StatelessWidget {
   }
 }
 
-// --- СПИСОК ЗАПИСЕЙ ---
-class SavedEntriesList extends StatelessWidget {
-  const SavedEntriesList({super.key, required this.entries});
-
-  final List<CalendarEntryModel> entries;
-
-  @override
-  Widget build(BuildContext context) {
-    if (entries.isEmpty) {
-      return const SliverToBoxAdapter(child: SizedBox.shrink());
-    }
-
-    final hPad = AppResponsive.horizontalPadding(context);
-    return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: hPad),
-      sliver: SliverList.separated(
-        itemCount: entries.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
-        itemBuilder: (context, index) {
-          return EntryItemWidget(entry: entries[index]);
-        },
-      ),
-    );
-  }
-}
-
+// --- ЗАПИСЬ ДНЯ ---
 class EntryItemWidget extends StatelessWidget {
   final CalendarEntryModel entry;
 
@@ -654,11 +724,60 @@ class EntryItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!entry.isFileDownloaded) {
-      return _PendingDownloadCard(title: entry.title ?? entry.name);
+      return _PendingDownloadCard(
+        title: displayNoteTitle(context.l10n, title: entry.title, date: entry.date, fallback: entry.name),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Заголовок заметки
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(
+            children: [
+              if (entry.isRecurring)
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Icon(Icons.repeat_rounded, size: 16, color: AppColors.brandColor1),
+                ),
+              Expanded(
+                child: Text(
+                  displayNoteTitle(context.l10n, title: entry.title, date: entry.date, fallback: entry.name),
+                  style: AppStyle.style(
+                    15,
+                    fontWeight: FontWeight.w600,
+                    color: entry.isCompleted ? AppColors.grey : AppColors.black,
+                  ).copyWith(
+                    decoration: entry.isCompleted ? TextDecoration.lineThrough : null,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (entry.hasTitleAudio)
+                Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Icon(Icons.mic_rounded, size: 16, color: AppColors.brandColor1),
+                ),
+              GestureDetector(
+                onTap: () => EntryActionMenu.showEditSheet(context, entry),
+                behavior: HitTestBehavior.opaque,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6, top: 2, bottom: 2),
+                  child: Icon(Icons.edit_outlined, size: 22, color: AppColors.brandColor1),
+                ),
+              ),
+            ],
+          ),
+        ),
+        // Аудио-заголовок плеер
+        if (entry.hasTitleAudio)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: AudioPlayerWidget(filePath: entry.titleAudioPath!, compact: true),
+          ),
+        // Основной контент
         if (entry.type == 'audio')
           AudioPlayerWidget(filePath: entry.localPath)
         else
@@ -729,7 +848,7 @@ class EntryActionMenu extends StatelessWidget {
                 l10n.calendar_action_delete,
                 iconSize,
                 labelSize,
-                () => cubit.deleteEntry(entry),
+                () => _confirmAndDelete(context, entry),
               ),
             ),
             _divider(iconSize),
@@ -764,6 +883,16 @@ class EntryActionMenu extends StatelessWidget {
                 ),
               ),
             ),
+            _divider(iconSize),
+            Expanded(
+              child: _buildIconItem(
+                Icons.share_rounded,
+                context.l10n.share_title,
+                iconSize,
+                labelSize,
+                () => _showShareSheet(context, entry),
+              ),
+            ),
           ],
         ),
       ),
@@ -771,6 +900,39 @@ class EntryActionMenu extends StatelessWidget {
   }
 
   Widget _divider(double iconSize) => Container(width: 1, color: AppColors.brandColor6);
+
+  /// Циклическая заметка удаляется целиком, со всех дат повтора, — поэтому
+  /// спрашиваем. Разовая удаляется сразу, как и раньше.
+  static Future<void> _confirmAndDelete(BuildContext context, CalendarEntryModel entry) async {
+    final cubit = context.read<CalendarCubit>();
+    if (entry.isRecurring) {
+      final l10n = context.l10n;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: AppColors.backgroundColor,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Text(l10n.calendar_deleteSeriesTitle, style: AppStyle.style(18, fontWeight: FontWeight.w700)),
+          content: Text(l10n.calendar_deleteSeriesBody, style: AppStyle.style(15, height: 1.4)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.drawer_logoutConfirmCancel, style: AppStyle.style(15)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(
+                l10n.calendar_action_delete,
+                style: AppStyle.style(15, fontWeight: FontWeight.w700, color: AppColors.red),
+              ),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
+    }
+    await cubit.deleteEntry(entry);
+  }
 
   Widget _buildItem(String svg, String title, double iconSize, double labelSize, VoidCallback onTap) =>
       GestureDetector(
@@ -783,6 +945,135 @@ class EntryActionMenu extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(svg, height: iconSize),
+              const SizedBox(height: 4),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppStyle.style(labelSize),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  static void showEditSheet(BuildContext context, CalendarEntryModel entry) async {
+    final cubit = context.read<CalendarCubit>();
+    final defaultTitle = calendarDefaultNoteTitle(context.l10n, entry.date);
+
+    final result = await NoteTitleSheet.show(
+      context,
+      defaultTitle: defaultTitle,
+      initialTitle: entry.title,
+      initialLifecycle: entry.lifecycle,
+      initialRecurrenceRule: entry.recurrenceRule,
+      initialTitleAudioPath: entry.hasTitleAudio ? entry.titleAudioPath : null,
+      isEditing: true,
+    );
+    if (result == null) return;
+
+    await cubit.editEntry(
+      entry,
+      title: result.title,
+      lifecycle: result.lifecycle,
+      recurrenceRule: result.recurrenceRule,
+      newTitleAudioPath: result.titleAudioPath,
+      removeTitleAudio: result.removeTitleAudio,
+    );
+  }
+
+  void _showShareSheet(BuildContext context, CalendarEntryModel entry) async {
+    final cubit = context.read<CalendarCubit>();
+    final shareText = await cubit.getShareUrl(entry);
+    if (shareText == null || !context.mounted) return;
+
+    final encoded = Uri.encodeComponent(shareText);
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.backgroundColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40, height: 4,
+                decoration: BoxDecoration(color: AppColors.grey, borderRadius: BorderRadius.circular(2)),
+              ),
+              const SizedBox(height: 20),
+              Text(context.l10n.share_title, style: AppStyle.style(18, fontWeight: FontWeight.w700, color: AppColors.black)),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _shareOption(
+                    icon: Icons.chat_rounded,
+                    color: const Color(0xFF25D366),
+                    label: 'WhatsApp',
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      launchUrl(Uri.parse('https://wa.me/?text=$encoded'), mode: LaunchMode.externalApplication);
+                    },
+                  ),
+                  _shareOption(
+                    icon: Icons.send_rounded,
+                    color: const Color(0xFF0088CC),
+                    label: 'Telegram',
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      launchUrl(Uri.parse('https://t.me/share/url?url=&text=$encoded'), mode: LaunchMode.externalApplication);
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _shareOption({
+    required IconData icon,
+    required Color color,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 56, height: 56,
+            decoration: BoxDecoration(color: color.withValues(alpha: 0.15), shape: BoxShape.circle),
+            child: Icon(icon, color: color, size: 28),
+          ),
+          const SizedBox(height: 8),
+          Text(label, style: AppStyle.style(13, fontWeight: FontWeight.w600, color: AppColors.black)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildIconItem(IconData icon, String title, double iconSize, double labelSize, VoidCallback onTap) =>
+      GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: iconSize, color: AppColors.black),
               const SizedBox(height: 4),
               Text(
                 title,
@@ -923,7 +1214,7 @@ class CalendarAdBlock extends StatelessWidget {
                             Icon(Icons.campaign_rounded, size: 14, color: AppColors.brandColor1),
                             const SizedBox(width: 4),
                             Text(
-                              'Ad',
+                              context.l10n.ads_label,
                               style: AppStyle.style(11, color: AppColors.brandColor3, fontWeight: FontWeight.w700),
                             ),
                           ],

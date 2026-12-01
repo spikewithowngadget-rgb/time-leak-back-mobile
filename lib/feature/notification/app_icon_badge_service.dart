@@ -13,7 +13,6 @@ class AppIconBadgeService {
   final NotificationService _notificationService;
 
   StreamSubscription<int>? _countSubscription;
-  int _lastCount = 0;
 
   AppIconBadgeService(this._notesRepository, this._notificationService);
 
@@ -44,7 +43,6 @@ class AppIconBadgeService {
   }
 
   Future<void> _applyCount(int count) async {
-    _lastCount = count;
     try {
       if (Platform.isIOS || Platform.isMacOS) {
         await AppBadgePlus.updateBadge(count <= 0 ? 0 : count);
@@ -70,7 +68,6 @@ class AppIconBadgeService {
   Future<void> clear() async {
     await _countSubscription?.cancel();
     _countSubscription = null;
-    _lastCount = 0;
     await _applyCount(0);
   }
 

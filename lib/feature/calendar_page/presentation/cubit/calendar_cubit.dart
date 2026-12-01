@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -8,14 +9,24 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:time_leak_flutter/core/dependencies/injection.dart';
+import 'package:time_leak_flutter/core/storage/media_paths.dart';
 import 'package:time_leak_flutter/feature/calendar_page/data/models/calendar_entry_model.dart';
 import 'package:time_leak_flutter/feature/calendar_page/data/repository/synced_notes_repository.dart';
 import 'package:time_leak_flutter/feature/calendar_page/presentation/widget/calendar_day_badge.dart';
 import 'package:time_leak_flutter/feature/locale/cubit/locale_cubit.dart';
 import 'package:time_leak_flutter/feature/notification/app_icon_badge_service.dart';
 import 'package:time_leak_flutter/feature/notification/notification_service.dart';
+import 'package:time_leak_flutter/feature/notification/reminder_scheduler.dart';
 import 'package:time_leak_flutter/l10n/app_localizations.dart';
 import 'package:time_leak_flutter/l10n/calendar_default_note_title.dart';
+
+/// Запрос показать заметки дня во всплывающем окне.
+class NotesPopupRequest {
+  /// С какой заметки открыть; null — с первой.
+  final int? entryId;
+
+  const NotesPopupRequest({this.entryId});
+}
 
 class CalendarState {
   final DateTime selectedDate;
@@ -31,6 +42,11 @@ class CalendarState {
   final bool hasNotesInPrevMonth;
   final bool hasNotesInNextMonth;
   final CalendarEntryModel? entryPendingReminder;
+  /// Путь к файлу, ожидающему ввода заголовка (bottom sheet flow).
+  final String? pendingFilePath;
+  /// Тип файла, ожидающего ввода заголовка.
+  final String? pendingFileType;
+  final NotesPopupRequest? notesPopupRequest;
 
   CalendarState({
     required this.selectedDate,
@@ -46,6 +62,9 @@ class CalendarState {
     this.hasNotesInPrevMonth = false,
     this.hasNotesInNextMonth = false,
     this.entryPendingReminder,
+    this.pendingFilePath,
+    this.pendingFileType,
+    this.notesPopupRequest,
   });
 
   CalendarState copyWith({
@@ -64,6 +83,11 @@ class CalendarState {
     bool? hasNotesInNextMonth,
     CalendarEntryModel? entryPendingReminder,
     bool clearPendingReminder = false,
+    String? pendingFilePath,
+    String? pendingFileType,
+    bool clearPendingFile = false,
+    NotesPopupRequest? notesPopupRequest,
+    bool clearNotesPopupRequest = false,
   }) {
     return CalendarState(
       selectedDate: selectedDate ?? this.selectedDate,
@@ -79,6 +103,9 @@ class CalendarState {
       hasNotesInPrevMonth: hasNotesInPrevMonth ?? this.hasNotesInPrevMonth,
       hasNotesInNextMonth: hasNotesInNextMonth ?? this.hasNotesInNextMonth,
       entryPendingReminder: clearPendingReminder ? null : (entryPendingReminder ?? this.entryPendingReminder),
+      pendingFilePath: clearPendingFile ? null : (pendingFilePath ?? this.pendingFilePath),
+      pendingFileType: clearPendingFile ? null : (pendingFileType ?? this.pendingFileType),
+      notesPopupRequest: clearNotesPopupRequest ? null : (notesPopupRequest ?? this.notesPopupRequest),
     );
   }
 }
@@ -103,18 +130,32 @@ class CalendarCubit extends Cubit<CalendarState> {
     _watchYearsWithNotes();
   }
 
-  /// Cache-first: show local data immediately, then sync metadata from backend
-  /// and refresh badges without blocking the UI.
+  /// Как часто можно синхронизироваться при возврате в приложение.
+  static const _resumeSyncInterval = Duration(seconds: 30);
+  DateTime? _lastSyncAt;
+
+  /// Подтянуть изменения с сервера. Календарь подписан на базу, поэтому
+  /// обновится сам; здесь остаётся пересчитать бейдж и напоминания.
   Future<void> syncFromBackend() async {
-    loadMarkedDates();
+    _lastSyncAt = DateTime.now();
     try {
       await _repo.syncFromBackend();
-      loadMarkedDates();
-      unawaited(sl<AppIconBadgeService>().refresh());
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('CalendarCubit: синхронизация не удалась: $e');
+    }
+    unawaited(sl<AppIconBadgeService>().refresh());
+    unawaited(sl<ReminderScheduler>().rescheduleAll());
   }
 
-  // --- ЛОГИКА ИНДИКАТОРОВ (КРАСНЫЕ ТОЧКИ) ---
+  /// Приложение вернулось из фона: подтягиваем правки с других устройств,
+  /// но не чаще раза в [_resumeSyncInterval].
+  void syncOnResume() {
+    final last = _lastSyncAt;
+    if (last != null && DateTime.now().difference(last) < _resumeSyncInterval) return;
+    syncFromBackend();
+  }
+
+  // --- ИНДИКАТОРЫ ---
   static DateTime get _today {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
@@ -129,17 +170,20 @@ class CalendarCubit extends Cubit<CalendarState> {
     return entries.where((e) => !_isPastDay(e.date)).toList();
   }
 
+  /// Заметки месяца (с повторами циклических) — из базы, с подпиской: любое
+  /// сохранение, правка, удаление или синхронизация сразу видны в сетке.
   void loadMarkedDates() {
     final startOfMonth = DateTime(state.selectedDate.year, state.selectedDate.month, 1);
     final endOfMonth = DateTime(state.selectedDate.year, state.selectedDate.month + 1, 0, 23, 59, 59);
 
     _markedDatesSubscription?.cancel();
     _markedDatesSubscription = _repo.watchCalendarsByRange(startOfMonth, endOfMonth).listen((entries) {
+      if (isClosed) return;
       final dates = entries.map((e) => DateTime(e.date.year, e.date.month, e.date.day)).toList();
       emit(state.copyWith(markedDates: dates, monthEntries: entries));
+      // Новая заметка могла появиться и в соседнем месяце — стрелки тоже обновляем.
+      _loadAdjacentMonthsHints();
     });
-
-    _loadAdjacentMonthsHints();
   }
 
   void _watchYearsWithNotes() {
@@ -161,23 +205,23 @@ class CalendarCubit extends Cubit<CalendarState> {
     });
   }
 
+  /// Есть ли не прошедшие заметки в прошлом месяце и где-то дальше текущего.
   void _loadAdjacentMonthsHints() async {
     final current = state.selectedDate;
+    final today = _today;
+    DateTime laterOf(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
+
     final startOfCurrentMonth = DateTime(current.year, current.month, 1);
     final endOfPrevMonth = startOfCurrentMonth.subtract(const Duration(microseconds: 1));
+    final startOfPrevMonth = DateTime(current.year, current.month - 1, 1);
     final startOfNextMonth = DateTime(current.year, current.month + 1, 1);
-    final futureEnd = DateTime(2100, 12, 31, 23, 59, 59);
+    final futureEnd = DateTime(today.year + yearsAhead, 12, 31, 23, 59, 59);
 
     try {
-      final prevList = await _repo.getCalendarsByRange(DateTime(current.year, current.month - 1, 1), endOfPrevMonth);
-      final futureList = await _repo.getCalendarsByRange(startOfNextMonth, futureEnd);
+      final hasPrev = await _repo.hasEntriesBetween(laterOf(startOfPrevMonth, today), endOfPrevMonth);
+      final hasNext = await _repo.hasEntriesBetween(laterOf(startOfNextMonth, today), futureEnd);
       if (!isClosed && state.selectedDate == current) {
-        emit(
-          state.copyWith(
-            hasNotesInPrevMonth: _futureEntries(prevList).isNotEmpty,
-            hasNotesInNextMonth: _futureEntries(futureList).isNotEmpty,
-          ),
-        );
+        emit(state.copyWith(hasNotesInPrevMonth: hasPrev, hasNotesInNextMonth: hasNext));
       }
     } catch (_) {}
   }
@@ -198,7 +242,13 @@ class CalendarCubit extends Cubit<CalendarState> {
     loadMarkedDates();
   }
 
-  void clickDate(DateTime date) {
+  void goToMonth(DateTime month) {
+    emit(state.copyWith(selectedDate: DateTime(month.year, month.month, 1)));
+    loadMarkedDates();
+  }
+
+  /// Выбрать день. Future завершается, когда файлы дня догружены с бэка.
+  Future<void> clickDate(DateTime date) {
     final cleanDate = DateTime(date.year, date.month, date.day);
     emit(state.copyWith(clickedDate: cleanDate, clearPendingReminder: true));
 
@@ -207,8 +257,44 @@ class CalendarCubit extends Cubit<CalendarState> {
       emit(state.copyWith(savedData: models));
     });
 
-    // Lazy-загрузка файлов: скачать полные заметки за выбранный день с API.
-    unawaited(_loadDayFiles(cleanDate));
+    return _loadDayFiles(cleanDate);
+  }
+
+  /// Выбрать день и показать его заметки поверх календаря. На пустой дате окна
+  /// нет: она просто выделяется, чтобы можно было добавить заметку.
+  Future<void> openDay(DateTime date, {int? entryId}) async {
+    final loaded = clickDate(date);
+    final cleanDate = state.clickedDate!;
+
+    var entries = await _repo.getCalendarsByDate(cleanDate);
+    // Заметка могла быть только на бэке, если синхронизация ещё не прошла.
+    if (entries.isEmpty) {
+      await loaded;
+      entries = await _repo.getCalendarsByDate(cleanDate);
+    }
+
+    final isStale = isClosed || state.clickedDate != cleanDate;
+    if (isStale || entries.isEmpty || state.isRecording) return;
+    emit(state.copyWith(savedData: entries, notesPopupRequest: NotesPopupRequest(entryId: entryId)));
+  }
+
+  /// Открыть заметку из нажатого уведомления. Заметки уже может не быть.
+  /// [date] — срок, о котором напоминало уведомление: у циклической заметки
+  /// это день повтора, а не исходная дата.
+  Future<void> openEntry(int entryId, {DateTime? date}) async {
+    final entry = await _repo.getEntryById(entryId);
+    if (entry == null || isClosed) return;
+    var day = entry.seriesStart;
+    if (date != null && (await _repo.getCalendarsByDate(date)).any((e) => e.id == entryId)) {
+      day = date;
+    }
+    if (isClosed) return;
+    goToMonth(day);
+    await openDay(day, entryId: entryId);
+  }
+
+  void clearNotesPopupRequest() {
+    emit(state.copyWith(clearNotesPopupRequest: true));
   }
 
   Future<void> _loadDayFiles(DateTime date) async {
@@ -222,6 +308,10 @@ class CalendarCubit extends Cubit<CalendarState> {
   }
 
   void clearSelectedDate() {
+    if (state.isRecording) {
+      stopRecording();
+      return;
+    }
     _dataSubscription?.cancel();
     emit(state.copyWith(
       clickedDate: null,
@@ -230,29 +320,97 @@ class CalendarCubit extends Cubit<CalendarState> {
     ));
   }
 
-  // --- РАБОТА С МЕДИА ---
+  // --- МЕДИА: теперь пикеры возвращают путь для bottom sheet ---
   Future<void> pickImageFromCamera() async {
     final XFile? photo = await _picker.pickImage(source: ImageSource.camera);
-    if (photo != null) await saveEntry(photo.path, 'image');
+    if (photo != null) _setPendingFile(photo.path, 'image');
   }
 
   Future<void> pickVideoFromCamera() async {
     final XFile? video = await _picker.pickVideo(source: ImageSource.camera);
-    if (video != null) await saveEntry(video.path, 'video');
+    if (video != null) _setPendingFile(video.path, 'video');
   }
 
   Future<void> pickImageFromGallery() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-    if (image != null) await saveEntry(image.path, 'image');
+    if (image != null) _setPendingFile(image.path, 'image');
   }
 
   Future<void> pickDocument() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(type: FileType.any);
     if (result?.files.single.path != null) {
-      await saveEntry(result!.files.single.path!, 'doc');
+      _setPendingFile(result!.files.single.path!, 'doc');
     }
   }
 
+  void _setPendingFile(String path, String type) {
+    emit(state.copyWith(pendingFilePath: path, pendingFileType: type));
+  }
+
+  void clearPendingFile() {
+    emit(state.copyWith(clearPendingFile: true));
+  }
+
+  /// Сохранить запись с данными из bottom sheet.
+  Future<void> saveEntryWithTitle({
+    required String title,
+    String lifecycle = 'one_time',
+    String? recurrenceRule,
+    String? titleAudioPath,
+    int? reminderDays,
+  }) async {
+    final filePath = state.pendingFilePath;
+    final fileType = state.pendingFileType;
+    if (filePath == null || fileType == null || state.clickedDate == null) return;
+
+    emit(state.copyWith(clearPendingFile: true));
+
+    final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
+    try {
+      final result = await _repo.putCalendar(
+        pickedPath: filePath,
+        type: fileType,
+        date: state.clickedDate!,
+        noteTitle: title,
+        title: title,
+        lifecycle: lifecycle,
+        recurrenceRule: recurrenceRule,
+        titleAudioPath: titleAudioPath,
+      );
+      final fileName = result.localPath.split('/').last;
+      final dotIndex = fileName.lastIndexOf('.');
+      final savedEntry = CalendarEntryModel(
+        id: result.id,
+        localPath: result.localPath,
+        name: dotIndex > 0 ? fileName.substring(0, dotIndex) : fileName,
+        extension: dotIndex > 0 ? fileName.substring(dotIndex + 1) : '',
+        type: fileType,
+        date: state.clickedDate!,
+        title: title,
+        lifecycle: lifecycle,
+        recurrenceRule: recurrenceRule,
+        titleAudioPath: titleAudioPath,
+      );
+      if (reminderDays != null) {
+        final reminderMinutes = reminderDays * 24 * 60;
+        await _repo.updateReminder(result.id, reminderMinutes);
+        await sl<NotificationService>().ensureAndroidNotificationsEnabled();
+        unawaited(sl<ReminderScheduler>().rescheduleAll());
+        emit(state.copyWith(message: l10n.calendar_status_fileSaved));
+      } else {
+        emit(state.copyWith(
+          message: l10n.calendar_status_fileSaved,
+          entryPendingReminder: savedEntry,
+        ));
+      }
+      _clearMessage();
+    } catch (e) {
+      emit(state.copyWith(message: l10n.calendar_status_saveError));
+      _clearMessage();
+    }
+  }
+
+  /// Для обратной совместимости — быстрое сохранение без bottom sheet.
   Future<void> saveEntry(String pickedPath, String type) async {
     if (state.clickedDate == null) return;
     final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
@@ -288,11 +446,30 @@ class CalendarCubit extends Cubit<CalendarState> {
 
   // --- ЗАПИСЬ АУДИО ---
   Future<void> startRecording() async {
-    if (await Permission.microphone.request().isGranted) {
+    final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
+
+    final status = await Permission.microphone.request();
+    if (!status.isGranted) {
+      if (status.isPermanentlyDenied) {
+        await openAppSettings();
+      }
+      emit(state.copyWith(message: l10n.calendar_status_saveError));
+      _clearMessage();
+      return;
+    }
+
+    try {
       final directory = await getTemporaryDirectory();
       final path = '${directory.path}/temp_record_${DateTime.now().millisecondsSinceEpoch}.m4a';
 
-      await _audioRecorder.start(const RecordConfig(), path: path);
+      await _audioRecorder.start(
+        const RecordConfig(
+          encoder: AudioEncoder.aacLc,
+          bitRate: 128000,
+          sampleRate: 44100,
+        ),
+        path: path,
+      );
       _recordSeconds = 0;
       emit(state.copyWith(isRecording: true, recordDuration: "00:00"));
 
@@ -301,6 +478,10 @@ class CalendarCubit extends Cubit<CalendarState> {
         _recordSeconds++;
         emit(state.copyWith(recordDuration: _formatSeconds(_recordSeconds)));
       });
+    } catch (e) {
+      debugPrint('startRecording error: $e');
+      emit(state.copyWith(message: l10n.calendar_status_saveError));
+      _clearMessage();
     }
   }
 
@@ -308,15 +489,33 @@ class CalendarCubit extends Cubit<CalendarState> {
     final path = await _audioRecorder.stop();
     _recordTimer?.cancel();
     emit(state.copyWith(isRecording: false));
-    if (path != null) await saveEntry(path, 'audio');
+    if (path == null) return;
+
+    // Запись могла оборваться (например, на устройстве нет места) — тогда в
+    // файле остался только заголовок. Не даём такому пути попасть в базу.
+    if (!await MediaPaths.hasPlayableSize(path)) {
+      final file = File(path);
+      final int size = await file.exists() ? await file.length() : -1;
+      debugPrint('stopRecording: запись непригодна, $size байт (нужно от '
+          '${MediaPaths.minPlayableBytes}), длительность $_recordSeconds с: $path');
+      try {
+        await File(path).delete();
+      } catch (_) {}
+      final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
+      emit(state.copyWith(message: l10n.calendar_status_saveError));
+      _clearMessage();
+      return;
+    }
+
+    _setPendingFile(path, 'audio');
   }
 
   // --- УДАЛЕНИЕ И ЭКСПОРТ ---
   Future<void> deleteEntry(CalendarEntryModel model) async {
     final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
     try {
-      await sl<NotificationService>().cancelNotification(model.id);
       await _repo.deleteCalendar(model);
+      unawaited(sl<ReminderScheduler>().rescheduleAll());
       emit(state.copyWith(message: l10n.calendar_status_fileDeleted));
       _clearMessage();
     } catch (e) {
@@ -337,6 +536,69 @@ class CalendarCubit extends Cubit<CalendarState> {
     }
   }
 
+  // --- ШЕРИНГ ---
+  Future<String?> getShareUrl(CalendarEntryModel model) async {
+    final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
+    var backendId = model.backendNoteId;
+    if (backendId == null || backendId.isEmpty) {
+      final fresh = await _repo.getEntryById(model.id);
+      backendId = fresh?.backendNoteId;
+    }
+    if (backendId == null || backendId.isEmpty) {
+      emit(state.copyWith(message: l10n.share_errorNotSynced));
+      _clearMessage();
+      return null;
+    }
+    try {
+      final shareResponse = await _repo.shareNote(backendId);
+      return l10n.share_message(model.title ?? l10n.calendar_defaultNoteTitle(''), shareResponse.shareUrl);
+    } catch (e) {
+      emit(state.copyWith(message: l10n.share_errorCreateLink));
+      _clearMessage();
+      return null;
+    }
+  }
+
+  // --- ОБНОВЛЕНИЕ ЗАГОЛОВКА ---
+  Future<void> updateEntryTitle(CalendarEntryModel model, String newTitle) async {
+    try {
+      await _repo.updateCalendar(model, title: newTitle);
+      unawaited(sl<ReminderScheduler>().rescheduleAll());
+    } catch (_) {}
+  }
+
+  /// Редактирование существующей заметки: заголовок, тип и аудио-заголовок.
+  /// [newTitleAudioPath] — только что записанный временный файл,
+  /// [removeTitleAudio] — пользователь удалил прежнюю запись.
+  Future<void> editEntry(
+    CalendarEntryModel model, {
+    required String title,
+    required String lifecycle,
+    String? recurrenceRule,
+    String? newTitleAudioPath,
+    bool removeTitleAudio = false,
+  }) async {
+    final l10n = lookupAppLocalizations(sl<LocaleCubit>().state);
+    try {
+      await _repo.updateCalendar(
+        model,
+        title: title,
+        lifecycle: lifecycle,
+        recurrenceRule: recurrenceRule,
+        titleAudioPath: newTitleAudioPath,
+        removeTitleAudio: removeTitleAudio,
+      );
+      // Смена типа / правила повторения меняет даты напоминаний, заголовок — их текст.
+      unawaited(sl<ReminderScheduler>().rescheduleAll());
+      emit(state.copyWith(message: l10n.calendar_status_fileSaved));
+      _clearMessage();
+    } catch (e) {
+      debugPrint('editEntry error: $e');
+      emit(state.copyWith(message: l10n.calendar_status_saveError));
+      _clearMessage();
+    }
+  }
+
   void _clearMessage() {
     Future.delayed(const Duration(milliseconds: 500), () {
       if (!isClosed) emit(state.copyWith(clearMessage: true));
@@ -347,7 +609,10 @@ class CalendarCubit extends Cubit<CalendarState> {
       "${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}";
 
   @override
-  Future<void> close() {
+  Future<void> close() async {
+    if (state.isRecording) {
+      await _audioRecorder.stop();
+    }
     _dataSubscription?.cancel();
     _markedDatesSubscription?.cancel();
     _yearsSubscription?.cancel();

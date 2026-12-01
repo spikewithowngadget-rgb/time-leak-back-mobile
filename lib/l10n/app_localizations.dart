@@ -12,6 +12,8 @@ import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_hi.dart';
 import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ru.dart';
 import 'app_localizations_zh.dart';
@@ -109,6 +111,8 @@ abstract class AppLocalizations {
     Locale('fr'),
     Locale('hi'),
     Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
     Locale('pt'),
     Locale('ru'),
     Locale('zh'),
@@ -471,14 +475,20 @@ abstract class AppLocalizations {
   /// No description provided for @about_description.
   ///
   /// In en, this message translates to:
-  /// **'TimeLeak helps you capture what matters and tie it to the date you need — photos, voice notes, documents, and more.'**
+  /// **'Do you ever lose track of document expiration dates or deadlines for personal or work-related tasks?\n\nThe result: problems, unnecessary expenses, wasted time, and missed opportunities!\n\nWith the TimeLeak app, you can easily attach information—such as photos, videos, audio messages, or documents—to any specific date in your calendar.\n\nWhen the deadline approaches, TimeLeak will send both an audible and a visual notification to your smartphone.\n\nYou can also share this information with colleagues, your spouse, or your children, effectively assigning tasks to them!'**
   String get about_description;
 
   /// No description provided for @about_reference.
   ///
   /// In en, this message translates to:
-  /// **'Reference: Maksa Tleshov'**
+  /// **'Reference: Maksat Tleshov'**
   String get about_reference;
+
+  /// No description provided for @about_privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get about_privacyPolicy;
 
   /// No description provided for @about_deleteAccount.
   ///
@@ -519,7 +529,7 @@ abstract class AppLocalizations {
   /// No description provided for @about_deleteErrorForbidden.
   ///
   /// In en, this message translates to:
-  /// **'Could not deactivate: access denied. The server must allow this action for logged-in users—contact support or your backend team.'**
+  /// **'Could not deactivate the account: access denied. Please contact support.'**
   String get about_deleteErrorForbidden;
 
   /// No description provided for @onboarding_title.
@@ -653,6 +663,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get calendar_action_delete;
+
+  /// No description provided for @calendar_deleteSeriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recurring note?'**
+  String get calendar_deleteSeriesTitle;
+
+  /// No description provided for @calendar_deleteSeriesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The note will be removed from all repeat dates.'**
+  String get calendar_deleteSeriesBody;
 
   /// No description provided for @calendar_action_download.
   ///
@@ -887,6 +909,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'min'**
   String get calendar_reminderDialog_suffix_minutes;
+
+  /// No description provided for @note_titleHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Note title'**
+  String get note_titleHeading;
+
+  /// No description provided for @note_editHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get note_editHeading;
+
+  /// No description provided for @note_recordingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording {elapsed} / {limit}'**
+  String note_recordingProgress(String elapsed, String limit);
+
+  /// No description provided for @note_typeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Note type'**
+  String get note_typeHeading;
+
+  /// No description provided for @note_typeOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time'**
+  String get note_typeOneTime;
+
+  /// No description provided for @note_typeRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get note_typeRecurring;
+
+  /// No description provided for @note_recurrenceWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get note_recurrenceWeekly;
+
+  /// No description provided for @note_reminderDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days in advance to remind you'**
+  String get note_reminderDaysHint;
+
+  /// No description provided for @note_daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String note_daysCount(int count);
+
+  /// No description provided for @share_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share_title;
+
+  /// No description provided for @share_message.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} — Open in TimeLeak: {url}'**
+  String share_message(String title, String url);
+
+  /// No description provided for @share_errorNotSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'This note hasn\'t synced yet'**
+  String get share_errorNotSynced;
+
+  /// No description provided for @share_errorCreateLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the link'**
+  String get share_errorCreateLink;
+
+  /// No description provided for @deepLink_errorOpenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the note from this link'**
+  String get deepLink_errorOpenNote;
+
+  /// No description provided for @media_errorFileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'File not found'**
+  String get media_errorFileNotFound;
+
+  /// No description provided for @media_errorOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file'**
+  String get media_errorOpenFile;
+
+  /// No description provided for @update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get update_title;
+
+  /// No description provided for @update_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update_action;
+
+  /// No description provided for @update_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get update_later;
+
+  /// No description provided for @password_reqMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String password_reqMinLength(int count);
+
+  /// No description provided for @password_reqUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Uppercase letter'**
+  String get password_reqUppercase;
+
+  /// No description provided for @password_reqDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit'**
+  String get password_reqDigit;
+
+  /// No description provided for @password_reqSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Special character'**
+  String get password_reqSpecial;
+
+  /// No description provided for @ads_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad'**
+  String get ads_label;
+
+  /// No description provided for @notification_channelNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note reminders'**
+  String get notification_channelNotes;
+
+  /// No description provided for @notification_channelNotesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for your notes'**
+  String get notification_channelNotesDescription;
+
+  /// No description provided for @notification_channelBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'App badge'**
+  String get notification_channelBadge;
+
+  /// No description provided for @notification_channelBadgeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the reminder count on the app icon'**
+  String get notification_channelBadgeDescription;
+
+  /// No description provided for @notification_noteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 note} other{{count} notes}}'**
+  String notification_noteCount(int count);
+
+  /// No description provided for @auth_errorRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request failed'**
+  String get auth_errorRequest;
+
+  /// No description provided for @auth_errorAccountDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account disabled'**
+  String get auth_errorAccountDeactivated;
+
+  /// No description provided for @auth_errorSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed'**
+  String get auth_errorSignIn;
+
+  /// No description provided for @auth_errorUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred'**
+  String get auth_errorUnexpected;
+
+  /// No description provided for @auth_errorSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the code'**
+  String get auth_errorSendCode;
+
+  /// No description provided for @auth_errorTelegramSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start Telegram verification'**
+  String get auth_errorTelegramSession;
+
+  /// No description provided for @auth_errorInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid code'**
+  String get auth_errorInvalidCode;
+
+  /// No description provided for @auth_errorChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the password'**
+  String get auth_errorChangePassword;
+
+  /// No description provided for @auth_errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests'**
+  String get auth_errorTooManyRequests;
+
+  /// No description provided for @auth_errorSendEmailCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the code by email'**
+  String get auth_errorSendEmailCode;
+
+  /// No description provided for @auth_errorTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts'**
+  String get auth_errorTooManyAttempts;
+
+  /// No description provided for @user_errorLoadProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile'**
+  String get user_errorLoadProfile;
 }
 
 class _AppLocalizationsDelegate
@@ -907,6 +1175,8 @@ class _AppLocalizationsDelegate
     'fr',
     'hi',
     'it',
+    'ja',
+    'ko',
     'pt',
     'ru',
     'zh',
@@ -933,6 +1203,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsHi();
     case 'it':
       return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
     case 'pt':
       return AppLocalizationsPt();
     case 'ru':

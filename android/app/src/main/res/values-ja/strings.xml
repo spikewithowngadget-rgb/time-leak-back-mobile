@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TimeLeak</string>
+    <string name="microphone_permission">音声メモを録音するため、マイクへのアクセスが必要です。</string>
+    <string name="camera_permission">選択した日付の写真を撮影するため、カメラへのアクセスが必要です。</string>
+    <string name="gallery_permission">選択した日付の写真を選ぶため、ギャラリーへのアクセスが必要です。</string>
+</resources>

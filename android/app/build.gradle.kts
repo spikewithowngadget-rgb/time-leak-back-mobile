@@ -14,6 +14,12 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+// Релиз, подписанный debug-ключом, Google Play не примет: лучше упасть сразу.
+val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+if (isReleaseBuild && !keystorePropertiesFile.exists()) {
+    throw GradleException("android/key.properties не найден: релизную сборку нечем подписать.")
+}
+
 android {
     namespace = "kz.timeleak.app"
     compileSdk = flutter.compileSdkVersion

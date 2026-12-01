@@ -77,6 +77,30 @@ class _RegisterPasswordPageState extends State<RegisterPasswordPage> {
           canPop: false,
           child: AuthPageLayout(
             appBar: _appBar(context),
+            bottom: state is RegisterLoading
+                ? const Center(child: CircularProgressIndicator(color: AppColors.brandColor1))
+                : AppButton(
+                    text: l10n.register_complete,
+                    onPressed: () {
+                      final pass = _passwordController.text.trim();
+                      final confirm = _confirmPasswordController.text.trim();
+
+                      if (pass.isEmpty || confirm.isEmpty) {
+                        TopSnackBar.show(context, message: l10n.register_errorFillAllFields);
+                      } else if (pass != confirm) {
+                        TopSnackBar.show(context, message: l10n.register_errorPasswordsMismatch);
+                      } else if (pass.length < 8) {
+                        TopSnackBar.show(context, message: l10n.register_errorPasswordTooShort);
+                      } else {
+                        _registerCubit.completeRegistration(
+                          phone: widget.phone,
+                          password: pass,
+                          confirmPassword: confirm,
+                          token: widget.verificationToken,
+                        );
+                      }
+                    },
+                  ),
             children: [
               AuthPageHeader(
                 title: l10n.register_passwordTitle,
@@ -102,30 +126,6 @@ class _RegisterPasswordPageState extends State<RegisterPasswordPage> {
                 enabled: state is! RegisterLoading,
               ),
             ],
-            bottom: state is RegisterLoading
-                ? const Center(child: CircularProgressIndicator(color: AppColors.brandColor1))
-                : AppButton(
-                    text: l10n.register_complete,
-                    onPressed: () {
-                      final pass = _passwordController.text.trim();
-                      final confirm = _confirmPasswordController.text.trim();
-
-                      if (pass.isEmpty || confirm.isEmpty) {
-                        TopSnackBar.show(context, message: l10n.register_errorFillAllFields);
-                      } else if (pass != confirm) {
-                        TopSnackBar.show(context, message: l10n.register_errorPasswordsMismatch);
-                      } else if (pass.length < 8) {
-                        TopSnackBar.show(context, message: l10n.register_errorPasswordTooShort);
-                      } else {
-                        _registerCubit.completeRegistration(
-                          phone: widget.phone,
-                          password: pass,
-                          confirmPassword: confirm,
-                          token: widget.verificationToken,
-                        );
-                      }
-                    },
-                  ),
           ),
         );
       },

@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "login_welcomeBack": "Welcome Back",
   "login_subtitle": "Sign in to your TimeLeak account",
   "login_phoneLabel": "Phone",
@@ -9,7 +8,6 @@
   "login_signIn": "Sign in",
   "login_noAccount": "No account? ",
   "login_registerLink": "Sign up",
-
   "register_title": "Registration",
   "register_phoneSubtitle": "Enter your phone number to receive a verification code",
   "register_phoneLabel": "Phone number",
@@ -36,7 +34,6 @@
   "register_errorFillAllFields": "Fill in all fields",
   "register_errorPasswordsMismatch": "Passwords do not match",
   "register_errorPasswordTooShort": "Password is too short",
-
   "reset_title": "Password recovery",
   "reset_subtitle": "Enter your phone number to receive an access code",
   "reset_sendCode": "Send code",
@@ -59,7 +56,6 @@
   "reset_success": "Password changed successfully!",
   "reset_errorFillAllFields": "Fill in all fields",
   "reset_errorPasswordsMismatch": "Passwords do not match",
-
   "pin_screenTitle": "Authorization",
   "pin_accessCode": "Access code",
   "pin_createCode": "Create access code",
@@ -67,7 +63,6 @@
   "pin_wrongCode": "Wrong code",
   "pin_codesDoNotMatch": "Codes do not match",
   "pin_biometricReason": "Unlock the app",
-
   "drawer_settings": "Settings",
   "drawer_language": "Language",
   "drawer_logout": "Log out",
@@ -76,19 +71,18 @@
   "drawer_logoutConfirmYes": "Sign out",
   "drawer_logoutConfirmCancel": "Cancel",
   "drawer_about": "About the app",
-
   "about_title": "About",
   "about_versionLabel": "Version",
-  "about_description": "TimeLeak helps you capture what matters and tie it to the date you need — photos, voice notes, documents, and more.",
-  "about_reference": "Reference: Maksa Tleshov",
+  "about_description": "Do you ever lose track of document expiration dates or deadlines for personal or work-related tasks?\n\nThe result: problems, unnecessary expenses, wasted time, and missed opportunities!\n\nWith the TimeLeak app, you can easily attach information—such as photos, videos, audio messages, or documents—to any specific date in your calendar.\n\nWhen the deadline approaches, TimeLeak will send both an audible and a visual notification to your smartphone.\n\nYou can also share this information with colleagues, your spouse, or your children, effectively assigning tasks to them!",
+  "about_reference": "Reference: Maksat Tleshov",
+  "about_privacyPolicy": "Privacy Policy",
   "about_deleteAccount": "Delete account",
   "about_deleteDialogTitle": "Deactivate account?",
   "about_deleteDialogBody": "Your account will be deactivated. You will not be able to sign in again.",
   "about_deleteDialogConfirm": "Deactivate",
   "about_deleteDialogCancel": "Cancel",
   "about_deleteErrorNoProfile": "Could not load your profile. Please try again.",
-  "about_deleteErrorForbidden": "Could not deactivate: access denied. The server must allow this action for logged-in users—contact support or your backend team.",
-
+  "about_deleteErrorForbidden": "Could not deactivate the account: access denied. Please contact support.",
   "onboarding_title": "Forgot?",
   "onboarding_page1_bullets": "• driver's license expired => fine, retake, impound lot\n• wedding anniversary => trouble at home",
   "onboarding_page1_question": "How do you remind yourself?",
@@ -97,7 +91,6 @@
   "onboarding_page2_conclusion": "In TimeLeak, just take a photo, video, or voice note, or pick a document — then tap the date you need!",
   "onboarding_next": "Next",
   "onboarding_skip": "Skip",
-
   "calendar_defaultNoteTitle": "Reminder from TimeLeak: {date} — you have a note",
   "@calendar_defaultNoteTitle": {
     "placeholders": {
@@ -107,21 +100,20 @@
     }
   },
   "calendar_reminderNotificationBody": "You have a note",
-
   "calendar_cameraSheetTitle": "Camera",
   "calendar_cameraPhoto": "Take photo",
   "calendar_cameraVideo": "Record video",
   "calendar_selectDayFirst": "Select a day on the calendar first",
-
   "calendar_status_fileSaved": "File saved",
   "calendar_status_saveError": "Save failed",
   "calendar_status_fileDeleted": "File deleted",
   "calendar_status_deleteError": "Delete failed",
   "calendar_status_fileExportedToDownloads": "Saved to Downloads",
   "calendar_status_exportError": "Export failed",
-
   "calendar_action_onRepeat": "On repeat",
   "calendar_action_delete": "Delete",
+  "calendar_deleteSeriesTitle": "Delete recurring note?",
+  "calendar_deleteSeriesBody": "The note will be removed from all repeat dates.",
   "calendar_action_download": "Download",
   "calendar_action_remind": "Remind",
   "calendar_status_reminderSaved": "Reminder saved",
@@ -133,7 +125,6 @@
       }
     }
   },
-
   "calendar_reminderDialog_title": "Reminder",
   "calendar_reminderDialog_afterAttachTitle": "Remind me",
   "calendar_reminderDialog_current": "Now:",
@@ -155,7 +146,6 @@
   "calendar_reminderDialog_unit_minutes": "Minutes",
   "calendar_reminderDialog_save": "Save",
   "calendar_reminderDialog_setError": "Could not set reminder",
-
   "calendar_reminderLabel_notSet": "Not set",
   "calendar_reminderLabel_yearly": "Annually",
   "calendar_reminderLabel_quarterly": "Quarterly",
@@ -185,11 +175,92 @@
       }
     }
   },
-
   "calendar_reminderDialog_hint_days": "Number of days",
   "calendar_reminderDialog_hint_hours": "Number of hours",
   "calendar_reminderDialog_hint_minutes": "Number of minutes",
   "calendar_reminderDialog_suffix_days": "d",
   "calendar_reminderDialog_suffix_hours": "h",
-  "calendar_reminderDialog_suffix_minutes": "min"
+  "calendar_reminderDialog_suffix_minutes": "min",
+  "note_titleHeading": "Note title",
+  "note_editHeading": "Edit note",
+  "note_recordingProgress": "Recording {elapsed} / {limit}",
+  "@note_recordingProgress": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "note_typeHeading": "Note type",
+  "note_typeOneTime": "One-time",
+  "note_typeRecurring": "Recurring",
+  "note_recurrenceWeekly": "Weekly",
+  "note_reminderDaysHint": "How many days in advance to remind you",
+  "note_daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@note_daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "share_title": "Share",
+  "share_message": "{title} — Open in TimeLeak: {url}",
+  "@share_message": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "share_errorNotSynced": "This note hasn't synced yet",
+  "share_errorCreateLink": "Could not create the link",
+  "deepLink_errorOpenNote": "Could not open the note from this link",
+  "media_errorFileNotFound": "File not found",
+  "media_errorOpenFile": "Could not open the file",
+  "update_title": "Update available",
+  "update_action": "Update",
+  "update_later": "Later",
+  "password_reqMinLength": "At least {count} characters",
+  "@password_reqMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "password_reqUppercase": "Uppercase letter",
+  "password_reqDigit": "Digit",
+  "password_reqSpecial": "Special character",
+  "ads_label": "Ad",
+  "notification_channelNotes": "Note reminders",
+  "notification_channelNotesDescription": "Reminders for your notes",
+  "notification_channelBadge": "App badge",
+  "notification_channelBadgeDescription": "Shows the reminder count on the app icon",
+  "notification_noteCount": "{count, plural, =1{1 note} other{{count} notes}}",
+  "@notification_noteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auth_errorRequest": "Request failed",
+  "auth_errorAccountDeactivated": "Account disabled",
+  "auth_errorSignIn": "Sign-in failed",
+  "auth_errorUnexpected": "An unexpected error occurred",
+  "auth_errorSendCode": "Could not send the code",
+  "auth_errorTelegramSession": "Could not start Telegram verification",
+  "auth_errorInvalidCode": "Invalid code",
+  "auth_errorChangePassword": "Could not change the password",
+  "auth_errorTooManyRequests": "Too many requests",
+  "auth_errorSendEmailCode": "Could not send the code by email",
+  "auth_errorTooManyAttempts": "Too many attempts",
+  "user_errorLoadProfile": "Could not load your profile"
 }

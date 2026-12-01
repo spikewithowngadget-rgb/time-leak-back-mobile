@@ -115,7 +115,10 @@ class DioClient {
       ),
     );
 
-    dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+    // В логи попадают пароли и токены, поэтому только в debug-сборке.
+    if (kDebugMode) {
+      dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+    }
   }
 
   Future<String> _refreshAccessToken() {

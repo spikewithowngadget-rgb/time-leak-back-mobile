@@ -4,13 +4,16 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:time_leak_flutter/core/resources/colors.dart';
 import 'package:time_leak_flutter/core/resources/style.dart';
+import 'package:time_leak_flutter/core/storage/media_paths.dart';
 
 class AudioPlayerWidget extends StatefulWidget {
   final String filePath;
+  final bool compact;
 
   const AudioPlayerWidget({
     super.key,
     required this.filePath,
+    this.compact = false,
   });
 
   @override
@@ -20,6 +23,8 @@ class AudioPlayerWidget extends StatefulWidget {
 class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
   late AudioPlayer _player;
   bool _isPlaying = false;
+  bool _isSourceSet = false;
+  bool _isUnavailable = false;
   Duration _duration = Duration.zero;
   Duration _position = Duration.zero;
   late final List<double> _waveform;
@@ -41,15 +46,56 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
 
     _player.onPlayerStateChanged.listen((s) {
       if (mounted) setState(() => _isPlaying = s == PlayerState.playing);
-    });
+    }, onError: _handlePlayerError);
 
     _player.onDurationChanged.listen((d) {
       if (mounted) setState(() => _duration = d);
-    });
+    }, onError: _handlePlayerError);
 
     _player.onPositionChanged.listen((p) {
       if (mounted) setState(() => _position = p);
+    }, onError: _handlePlayerError);
+
+    _player.onPlayerComplete.listen((_) {
+      if (mounted) {
+        setState(() {
+          _position = Duration.zero;
+          _isPlaying = false;
+          _isSourceSet = false;
+        });
+      }
+    }, onError: _handlePlayerError);
+  }
+
+  /// Путь мог поменяться на том же месте в дереве — например, аудио-заголовок
+  /// заметки перезаписали новой записью. State при этом переиспользуется,
+  /// поэтому сбрасываем источник, иначе плеер играл бы прежний файл.
+  @override
+  void didUpdateWidget(AudioPlayerWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.filePath == widget.filePath) return;
+    _player.stop();
+    setState(() {
+      _isSourceSet = false;
+      _isPlaying = false;
+      _isUnavailable = false;
+      _duration = Duration.zero;
+      _position = Duration.zero;
     });
+  }
+
+  /// audioplayers отдаёт ошибки платформы асинхронно, через свои стримы.
+  /// Без onError они всплывают как Unhandled Exception, даже если сам вызов
+  /// setSource обёрнут в try/catch.
+  void _handlePlayerError(Object error, StackTrace stackTrace) {
+    debugPrint('AudioPlayerWidget: ошибка плеера на ${widget.filePath}: $error');
+    _isSourceSet = false;
+    if (mounted) {
+      setState(() {
+        _isUnavailable = true;
+        _isPlaying = false;
+      });
+    }
   }
 
   @override
@@ -58,11 +104,32 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
     super.dispose();
   }
 
-  void _playPause() async {
+  Future<void> _playPause() async {
     if (_isPlaying) {
       await _player.pause();
-    } else {
-      await _player.play(DeviceFileSource(widget.filePath));
+      return;
+    }
+
+    // Файла может не быть: запись оборвалась, файл удалён, либо в базе остался
+    // путь из старого контейнера приложения. Плеер на это отвечает
+    // PlatformException, поэтому проверяем сами и не даём ему упасть.
+    final file = MediaPaths.playableFile(widget.filePath);
+    if (file == null) {
+      if (mounted) setState(() => _isUnavailable = true);
+      return;
+    }
+
+    try {
+      if (!_isSourceSet) {
+        await _player.setSource(DeviceFileSource(file.path));
+        _isSourceSet = true;
+      }
+      await _player.resume();
+      if (mounted && _isUnavailable) setState(() => _isUnavailable = false);
+    } catch (e) {
+      debugPrint('AudioPlayerWidget: не удалось открыть ${file.path}: $e');
+      _isSourceSet = false;
+      if (mounted) setState(() => _isUnavailable = true);
     }
   }
 
@@ -72,17 +139,24 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
         ? _position.inMilliseconds / _duration.inMilliseconds
         : 0.0;
 
+    final vPad = widget.compact ? 4.0 : 8.0;
+    final iconSize = widget.compact ? 22.0 : 26.0;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+      padding: EdgeInsets.symmetric(horizontal: 9, vertical: vPad),
       decoration: BoxDecoration(color: AppColors.brandColor, borderRadius: BorderRadius.circular(10)),
       child: Row(
         children: [
           IconButton(
             icon: Icon(
-              _isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
-              color: AppColors.brandColor2,
-              size: 26,
+              _isUnavailable
+                  ? Icons.error_outline
+                  : (_isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill),
+              color: _isUnavailable ? AppColors.black.withValues(alpha: 0.3) : AppColors.brandColor2,
+              size: iconSize,
             ),
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(minWidth: iconSize + 12, minHeight: iconSize + 12),
             onPressed: _playPause,
           ),
           const SizedBox(width: 12),
@@ -97,12 +171,12 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
                     _player.seek(Duration(milliseconds: seekMs));
                   },
                   child: SizedBox(
-                    height: 40,
+                    height: widget.compact ? 28 : 40,
                     child: CustomPaint(
                       painter: WaveformPainter(
                         progress: progress,
                         activeColor: AppColors.black,
-                        inactiveColor: AppColors.black.withOpacity(0.2),
+                        inactiveColor: AppColors.black.withValues(alpha: 0.2),
                         waveform: _waveform,
                       ),
                     ),
@@ -112,7 +186,10 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
             ),
           ),
           const SizedBox(width: 12),
-          Text(_formatDuration(_duration - _position), style: AppStyle.style(16, color: AppColors.black)),
+          Text(
+            _isUnavailable ? "--:--" : _formatDuration(_duration - _position),
+            style: AppStyle.style(widget.compact ? 13 : 16, color: AppColors.black),
+          ),
         ],
       ),
     );

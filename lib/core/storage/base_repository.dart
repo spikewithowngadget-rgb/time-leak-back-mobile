@@ -1,9 +1,8 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:time_leak_flutter/core/storage/app_database.dart';
+import 'package:time_leak_flutter/core/storage/media_paths.dart';
 import 'package:time_leak_flutter/feature/calendar_page/data/models/calendar_entry_model.dart';
 
 class BaseRepository<T extends Table, D> {
@@ -20,25 +19,33 @@ class BaseRepository<T extends Table, D> {
 
   // 1. Метод для генерации постоянного пути (вызывай его в UI/Cubit)
   Future<String> generateLocalPath(String originalPath) async {
-    final appDir = await getApplicationDocumentsDirectory();
-    final String folderPath = p.join(appDir.path, 'stored_media');
-
-    final directory = Directory(folderPath);
+    final directory = Directory(MediaPaths.folder);
     if (!await directory.exists()) {
       await directory.create(recursive: true);
     }
-
-    final String fileName = "${DateTime.now().millisecondsSinceEpoch}_${p.basename(originalPath)}";
-    return p.join(folderPath, fileName);
+    return MediaPaths.newAbsolutePath(originalPath);
   }
 
+  /// Копирует файл в постоянное хранилище и только после успешной проверки
+  /// пишет запись в базу: иначе в базе остаётся путь на пустой или
+  /// недокопированный файл (например, когда на устройстве нет места).
   Future<int> saveFilePermanently({
     required String originalPath,
     required String newPath,
     required Insertable<D> entry, // Ошибка "argument_type_not_assignable" исчезнет здесь
   }) async {
-    await File(originalPath).copy(newPath);
+    await copyToStorage(originalPath, newPath);
     return db.into(table).insert(entry);
+  }
+
+  Future<void> copyToStorage(String originalPath, String newPath) async {
+    final source = File(originalPath);
+    final int sourceLength = await source.length();
+    final copied = await source.copy(newPath);
+    if (await copied.length() != sourceLength) {
+      await copied.delete();
+      throw FileSystemException('Файл скопирован не полностью', newPath);
+    }
   }
 
   Stream<List<D>> watchByDate(DateTime targetDate) {

@@ -1,8 +1,8 @@
 name: time_leak_flutter
-description: "A new Flutter project with full localization support."
+description: "TimeLeak: attach photos, videos, audio and documents to calendar dates and get reminders."
 publish_to: 'none'
 
-version: 1.1.5+20
+version: 1.2.3+30
 
 
 
@@ -48,13 +48,18 @@ dependencies:
   pdfx: ^2.9.2
   photo_view: ^0.15.0
   share_plus: ^12.0.2
+  app_links: ^6.3.3
   video_player: ^2.11.1
   url_launcher: ^6.3.3
+  path: ^1.9.1
+  timezone: ^0.11.2
 
   # audio_router: ^1.1.1
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
 

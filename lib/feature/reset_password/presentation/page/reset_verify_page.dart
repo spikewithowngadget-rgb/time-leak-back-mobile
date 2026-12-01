@@ -65,6 +65,21 @@ class _ResetVerifyPageState extends State<ResetVerifyPage> {
             child: AuthPageLayout(
               appBar: _appBar(context),
               centerTitle: true,
+              bottom: state is ResetLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(color: AppColors.brandColor1, strokeWidth: 2),
+                    )
+                  : AppButton(
+                      text: l10n.reset_continue,
+                      onPressed: () {
+                        if (_codeController.text.length >= 4) {
+                          context.read<ResetPasswordCubit>().verifyResetCode(
+                            widget.requestId,
+                            _codeController.text.trim(),
+                          );
+                        }
+                      },
+                    ),
               children: [
                 AuthPageHeader(
                   center: true,
@@ -88,21 +103,6 @@ class _ResetVerifyPageState extends State<ResetVerifyPage> {
                   child: Text(l10n.reset_resendCode, style: linkStyle),
                 ),
               ],
-              bottom: state is ResetLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(color: AppColors.brandColor1, strokeWidth: 2),
-                    )
-                  : AppButton(
-                      text: l10n.reset_continue,
-                      onPressed: () {
-                        if (_codeController.text.length >= 4) {
-                          context.read<ResetPasswordCubit>().verifyResetCode(
-                            widget.requestId,
-                            _codeController.text.trim(),
-                          );
-                        }
-                      },
-                    ),
             ),
           );
         },

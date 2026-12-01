@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Este aplicativo requer acesso à câmera para tirar fotos da data selecionada.";
+"NSMicrophoneUsageDescription" = "Este aplicativo requer acesso ao microfone para gravar notas de áudio.";
+"NSPhotoLibraryUsageDescription" = "Este aplicativo requer acesso à galeria para selecionar fotos da data selecionada.";
+"NSPhotoLibraryAddUsageDescription" = "Este aplicativo requer permissão para salvar fotos em sua biblioteca.";
+"NSFaceIDUsageDescription" = "Desbloqueie o TimeLeak com o Face ID";

@@ -115,6 +115,85 @@ class $CalendarEntriesTable extends CalendarEntries
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _titleAudioPathMeta = const VerificationMeta(
+    'titleAudioPath',
+  );
+  @override
+  late final GeneratedColumn<String> titleAudioPath = GeneratedColumn<String>(
+    'title_audio_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lifecycleMeta = const VerificationMeta(
+    'lifecycle',
+  );
+  @override
+  late final GeneratedColumn<String> lifecycle = GeneratedColumn<String>(
+    'lifecycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('one_time'),
+  );
+  static const VerificationMeta _recurrenceRuleMeta = const VerificationMeta(
+    'recurrenceRule',
+  );
+  @override
+  late final GeneratedColumn<String> recurrenceRule = GeneratedColumn<String>(
+    'recurrence_rule',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isCompletedMeta = const VerificationMeta(
+    'isCompleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isCompleted = GeneratedColumn<bool>(
+    'is_completed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_completed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _remoteConfirmedMeta = const VerificationMeta(
+    'remoteConfirmed',
+  );
+  @override
+  late final GeneratedColumn<bool> remoteConfirmed = GeneratedColumn<bool>(
+    'remote_confirmed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("remote_confirmed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _pendingUploadMeta = const VerificationMeta(
+    'pendingUpload',
+  );
+  @override
+  late final GeneratedColumn<bool> pendingUpload = GeneratedColumn<bool>(
+    'pending_upload',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending_upload" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -127,6 +206,12 @@ class $CalendarEntriesTable extends CalendarEntries
     reminderAt,
     title,
     backendNoteId,
+    titleAudioPath,
+    lifecycle,
+    recurrenceRule,
+    isCompleted,
+    remoteConfirmed,
+    pendingUpload,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -216,6 +301,57 @@ class $CalendarEntriesTable extends CalendarEntries
         ),
       );
     }
+    if (data.containsKey('title_audio_path')) {
+      context.handle(
+        _titleAudioPathMeta,
+        titleAudioPath.isAcceptableOrUnknown(
+          data['title_audio_path']!,
+          _titleAudioPathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('lifecycle')) {
+      context.handle(
+        _lifecycleMeta,
+        lifecycle.isAcceptableOrUnknown(data['lifecycle']!, _lifecycleMeta),
+      );
+    }
+    if (data.containsKey('recurrence_rule')) {
+      context.handle(
+        _recurrenceRuleMeta,
+        recurrenceRule.isAcceptableOrUnknown(
+          data['recurrence_rule']!,
+          _recurrenceRuleMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_completed')) {
+      context.handle(
+        _isCompletedMeta,
+        isCompleted.isAcceptableOrUnknown(
+          data['is_completed']!,
+          _isCompletedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('remote_confirmed')) {
+      context.handle(
+        _remoteConfirmedMeta,
+        remoteConfirmed.isAcceptableOrUnknown(
+          data['remote_confirmed']!,
+          _remoteConfirmedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending_upload')) {
+      context.handle(
+        _pendingUploadMeta,
+        pendingUpload.isAcceptableOrUnknown(
+          data['pending_upload']!,
+          _pendingUploadMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -265,6 +401,30 @@ class $CalendarEntriesTable extends CalendarEntries
         DriftSqlType.string,
         data['${effectivePrefix}backend_note_id'],
       ),
+      titleAudioPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title_audio_path'],
+      ),
+      lifecycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lifecycle'],
+      )!,
+      recurrenceRule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recurrence_rule'],
+      ),
+      isCompleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_completed'],
+      )!,
+      remoteConfirmed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}remote_confirmed'],
+      )!,
+      pendingUpload: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending_upload'],
+      )!,
     );
   }
 
@@ -289,6 +449,28 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
 
   /// Id заметки на бэкенде (для синхронизации с API).
   final String? backendNoteId;
+
+  /// Локальный путь к аудио-заголовку (title audio).
+  final String? titleAudioPath;
+
+  /// Жизненный цикл: 'one_time' | 'recurring'.
+  final String lifecycle;
+
+  /// Правило повторения: null | 'FREQ=YEARLY' | 'FREQ=MONTHLY' | 'FREQ=WEEKLY' | 'FREQ=MONTHLY;INTERVAL=3'.
+  final String? recurrenceRule;
+
+  /// Автоматически завершена (для one_time после даты).
+  final bool isCompleted;
+
+  /// Сервер подтвердил, что заметка [backendNoteId] есть в аккаунте: она
+  /// пришла в синхронизации или создана этим телефоном. Удалять локально,
+  /// когда заметка пропала с сервера, можно только такие записи — старые
+  /// импорты по ссылке хранят id чужой заметки.
+  final bool remoteConfirmed;
+
+  /// Заметка создана на телефоне и ещё не дошла до сервера: отправка
+  /// повторяется при каждой синхронизации.
+  final bool pendingUpload;
   const CalendarEntry({
     required this.id,
     required this.localPath,
@@ -300,6 +482,12 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
     this.reminderAt,
     this.title,
     this.backendNoteId,
+    this.titleAudioPath,
+    required this.lifecycle,
+    this.recurrenceRule,
+    required this.isCompleted,
+    required this.remoteConfirmed,
+    required this.pendingUpload,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -322,6 +510,16 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
     if (!nullToAbsent || backendNoteId != null) {
       map['backend_note_id'] = Variable<String>(backendNoteId);
     }
+    if (!nullToAbsent || titleAudioPath != null) {
+      map['title_audio_path'] = Variable<String>(titleAudioPath);
+    }
+    map['lifecycle'] = Variable<String>(lifecycle);
+    if (!nullToAbsent || recurrenceRule != null) {
+      map['recurrence_rule'] = Variable<String>(recurrenceRule);
+    }
+    map['is_completed'] = Variable<bool>(isCompleted);
+    map['remote_confirmed'] = Variable<bool>(remoteConfirmed);
+    map['pending_upload'] = Variable<bool>(pendingUpload);
     return map;
   }
 
@@ -345,6 +543,16 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
       backendNoteId: backendNoteId == null && nullToAbsent
           ? const Value.absent()
           : Value(backendNoteId),
+      titleAudioPath: titleAudioPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(titleAudioPath),
+      lifecycle: Value(lifecycle),
+      recurrenceRule: recurrenceRule == null && nullToAbsent
+          ? const Value.absent()
+          : Value(recurrenceRule),
+      isCompleted: Value(isCompleted),
+      remoteConfirmed: Value(remoteConfirmed),
+      pendingUpload: Value(pendingUpload),
     );
   }
 
@@ -364,6 +572,12 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
       reminderAt: serializer.fromJson<DateTime?>(json['reminderAt']),
       title: serializer.fromJson<String?>(json['title']),
       backendNoteId: serializer.fromJson<String?>(json['backendNoteId']),
+      titleAudioPath: serializer.fromJson<String?>(json['titleAudioPath']),
+      lifecycle: serializer.fromJson<String>(json['lifecycle']),
+      recurrenceRule: serializer.fromJson<String?>(json['recurrenceRule']),
+      isCompleted: serializer.fromJson<bool>(json['isCompleted']),
+      remoteConfirmed: serializer.fromJson<bool>(json['remoteConfirmed']),
+      pendingUpload: serializer.fromJson<bool>(json['pendingUpload']),
     );
   }
   @override
@@ -380,6 +594,12 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
       'reminderAt': serializer.toJson<DateTime?>(reminderAt),
       'title': serializer.toJson<String?>(title),
       'backendNoteId': serializer.toJson<String?>(backendNoteId),
+      'titleAudioPath': serializer.toJson<String?>(titleAudioPath),
+      'lifecycle': serializer.toJson<String>(lifecycle),
+      'recurrenceRule': serializer.toJson<String?>(recurrenceRule),
+      'isCompleted': serializer.toJson<bool>(isCompleted),
+      'remoteConfirmed': serializer.toJson<bool>(remoteConfirmed),
+      'pendingUpload': serializer.toJson<bool>(pendingUpload),
     };
   }
 
@@ -394,6 +614,12 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
     Value<DateTime?> reminderAt = const Value.absent(),
     Value<String?> title = const Value.absent(),
     Value<String?> backendNoteId = const Value.absent(),
+    Value<String?> titleAudioPath = const Value.absent(),
+    String? lifecycle,
+    Value<String?> recurrenceRule = const Value.absent(),
+    bool? isCompleted,
+    bool? remoteConfirmed,
+    bool? pendingUpload,
   }) => CalendarEntry(
     id: id ?? this.id,
     localPath: localPath ?? this.localPath,
@@ -409,6 +635,16 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
     backendNoteId: backendNoteId.present
         ? backendNoteId.value
         : this.backendNoteId,
+    titleAudioPath: titleAudioPath.present
+        ? titleAudioPath.value
+        : this.titleAudioPath,
+    lifecycle: lifecycle ?? this.lifecycle,
+    recurrenceRule: recurrenceRule.present
+        ? recurrenceRule.value
+        : this.recurrenceRule,
+    isCompleted: isCompleted ?? this.isCompleted,
+    remoteConfirmed: remoteConfirmed ?? this.remoteConfirmed,
+    pendingUpload: pendingUpload ?? this.pendingUpload,
   );
   CalendarEntry copyWithCompanion(CalendarEntriesCompanion data) {
     return CalendarEntry(
@@ -430,6 +666,22 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
       backendNoteId: data.backendNoteId.present
           ? data.backendNoteId.value
           : this.backendNoteId,
+      titleAudioPath: data.titleAudioPath.present
+          ? data.titleAudioPath.value
+          : this.titleAudioPath,
+      lifecycle: data.lifecycle.present ? data.lifecycle.value : this.lifecycle,
+      recurrenceRule: data.recurrenceRule.present
+          ? data.recurrenceRule.value
+          : this.recurrenceRule,
+      isCompleted: data.isCompleted.present
+          ? data.isCompleted.value
+          : this.isCompleted,
+      remoteConfirmed: data.remoteConfirmed.present
+          ? data.remoteConfirmed.value
+          : this.remoteConfirmed,
+      pendingUpload: data.pendingUpload.present
+          ? data.pendingUpload.value
+          : this.pendingUpload,
     );
   }
 
@@ -445,7 +697,13 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
           ..write('reminderMinutes: $reminderMinutes, ')
           ..write('reminderAt: $reminderAt, ')
           ..write('title: $title, ')
-          ..write('backendNoteId: $backendNoteId')
+          ..write('backendNoteId: $backendNoteId, ')
+          ..write('titleAudioPath: $titleAudioPath, ')
+          ..write('lifecycle: $lifecycle, ')
+          ..write('recurrenceRule: $recurrenceRule, ')
+          ..write('isCompleted: $isCompleted, ')
+          ..write('remoteConfirmed: $remoteConfirmed, ')
+          ..write('pendingUpload: $pendingUpload')
           ..write(')'))
         .toString();
   }
@@ -462,6 +720,12 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
     reminderAt,
     title,
     backendNoteId,
+    titleAudioPath,
+    lifecycle,
+    recurrenceRule,
+    isCompleted,
+    remoteConfirmed,
+    pendingUpload,
   );
   @override
   bool operator ==(Object other) =>
@@ -476,7 +740,13 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
           other.reminderMinutes == this.reminderMinutes &&
           other.reminderAt == this.reminderAt &&
           other.title == this.title &&
-          other.backendNoteId == this.backendNoteId);
+          other.backendNoteId == this.backendNoteId &&
+          other.titleAudioPath == this.titleAudioPath &&
+          other.lifecycle == this.lifecycle &&
+          other.recurrenceRule == this.recurrenceRule &&
+          other.isCompleted == this.isCompleted &&
+          other.remoteConfirmed == this.remoteConfirmed &&
+          other.pendingUpload == this.pendingUpload);
 }
 
 class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
@@ -490,6 +760,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
   final Value<DateTime?> reminderAt;
   final Value<String?> title;
   final Value<String?> backendNoteId;
+  final Value<String?> titleAudioPath;
+  final Value<String> lifecycle;
+  final Value<String?> recurrenceRule;
+  final Value<bool> isCompleted;
+  final Value<bool> remoteConfirmed;
+  final Value<bool> pendingUpload;
   const CalendarEntriesCompanion({
     this.id = const Value.absent(),
     this.localPath = const Value.absent(),
@@ -501,6 +777,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
     this.reminderAt = const Value.absent(),
     this.title = const Value.absent(),
     this.backendNoteId = const Value.absent(),
+    this.titleAudioPath = const Value.absent(),
+    this.lifecycle = const Value.absent(),
+    this.recurrenceRule = const Value.absent(),
+    this.isCompleted = const Value.absent(),
+    this.remoteConfirmed = const Value.absent(),
+    this.pendingUpload = const Value.absent(),
   });
   CalendarEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -513,6 +795,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
     this.reminderAt = const Value.absent(),
     this.title = const Value.absent(),
     this.backendNoteId = const Value.absent(),
+    this.titleAudioPath = const Value.absent(),
+    this.lifecycle = const Value.absent(),
+    this.recurrenceRule = const Value.absent(),
+    this.isCompleted = const Value.absent(),
+    this.remoteConfirmed = const Value.absent(),
+    this.pendingUpload = const Value.absent(),
   }) : localPath = Value(localPath),
        originalName = Value(originalName),
        extension = Value(extension),
@@ -529,6 +817,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
     Expression<DateTime>? reminderAt,
     Expression<String>? title,
     Expression<String>? backendNoteId,
+    Expression<String>? titleAudioPath,
+    Expression<String>? lifecycle,
+    Expression<String>? recurrenceRule,
+    Expression<bool>? isCompleted,
+    Expression<bool>? remoteConfirmed,
+    Expression<bool>? pendingUpload,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -541,6 +835,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
       if (reminderAt != null) 'reminder_at': reminderAt,
       if (title != null) 'title': title,
       if (backendNoteId != null) 'backend_note_id': backendNoteId,
+      if (titleAudioPath != null) 'title_audio_path': titleAudioPath,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (recurrenceRule != null) 'recurrence_rule': recurrenceRule,
+      if (isCompleted != null) 'is_completed': isCompleted,
+      if (remoteConfirmed != null) 'remote_confirmed': remoteConfirmed,
+      if (pendingUpload != null) 'pending_upload': pendingUpload,
     });
   }
 
@@ -555,6 +855,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
     Value<DateTime?>? reminderAt,
     Value<String?>? title,
     Value<String?>? backendNoteId,
+    Value<String?>? titleAudioPath,
+    Value<String>? lifecycle,
+    Value<String?>? recurrenceRule,
+    Value<bool>? isCompleted,
+    Value<bool>? remoteConfirmed,
+    Value<bool>? pendingUpload,
   }) {
     return CalendarEntriesCompanion(
       id: id ?? this.id,
@@ -567,6 +873,12 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
       reminderAt: reminderAt ?? this.reminderAt,
       title: title ?? this.title,
       backendNoteId: backendNoteId ?? this.backendNoteId,
+      titleAudioPath: titleAudioPath ?? this.titleAudioPath,
+      lifecycle: lifecycle ?? this.lifecycle,
+      recurrenceRule: recurrenceRule ?? this.recurrenceRule,
+      isCompleted: isCompleted ?? this.isCompleted,
+      remoteConfirmed: remoteConfirmed ?? this.remoteConfirmed,
+      pendingUpload: pendingUpload ?? this.pendingUpload,
     );
   }
 
@@ -603,6 +915,24 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
     if (backendNoteId.present) {
       map['backend_note_id'] = Variable<String>(backendNoteId.value);
     }
+    if (titleAudioPath.present) {
+      map['title_audio_path'] = Variable<String>(titleAudioPath.value);
+    }
+    if (lifecycle.present) {
+      map['lifecycle'] = Variable<String>(lifecycle.value);
+    }
+    if (recurrenceRule.present) {
+      map['recurrence_rule'] = Variable<String>(recurrenceRule.value);
+    }
+    if (isCompleted.present) {
+      map['is_completed'] = Variable<bool>(isCompleted.value);
+    }
+    if (remoteConfirmed.present) {
+      map['remote_confirmed'] = Variable<bool>(remoteConfirmed.value);
+    }
+    if (pendingUpload.present) {
+      map['pending_upload'] = Variable<bool>(pendingUpload.value);
+    }
     return map;
   }
 
@@ -618,7 +948,13 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
           ..write('reminderMinutes: $reminderMinutes, ')
           ..write('reminderAt: $reminderAt, ')
           ..write('title: $title, ')
-          ..write('backendNoteId: $backendNoteId')
+          ..write('backendNoteId: $backendNoteId, ')
+          ..write('titleAudioPath: $titleAudioPath, ')
+          ..write('lifecycle: $lifecycle, ')
+          ..write('recurrenceRule: $recurrenceRule, ')
+          ..write('isCompleted: $isCompleted, ')
+          ..write('remoteConfirmed: $remoteConfirmed, ')
+          ..write('pendingUpload: $pendingUpload')
           ..write(')'))
         .toString();
   }
@@ -1087,6 +1423,12 @@ typedef $$CalendarEntriesTableCreateCompanionBuilder =
       Value<DateTime?> reminderAt,
       Value<String?> title,
       Value<String?> backendNoteId,
+      Value<String?> titleAudioPath,
+      Value<String> lifecycle,
+      Value<String?> recurrenceRule,
+      Value<bool> isCompleted,
+      Value<bool> remoteConfirmed,
+      Value<bool> pendingUpload,
     });
 typedef $$CalendarEntriesTableUpdateCompanionBuilder =
     CalendarEntriesCompanion Function({
@@ -1100,6 +1442,12 @@ typedef $$CalendarEntriesTableUpdateCompanionBuilder =
       Value<DateTime?> reminderAt,
       Value<String?> title,
       Value<String?> backendNoteId,
+      Value<String?> titleAudioPath,
+      Value<String> lifecycle,
+      Value<String?> recurrenceRule,
+      Value<bool> isCompleted,
+      Value<bool> remoteConfirmed,
+      Value<bool> pendingUpload,
     });
 
 class $$CalendarEntriesTableFilterComposer
@@ -1158,6 +1506,36 @@ class $$CalendarEntriesTableFilterComposer
 
   ColumnFilters<String> get backendNoteId => $composableBuilder(
     column: $table.backendNoteId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titleAudioPath => $composableBuilder(
+    column: $table.titleAudioPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lifecycle => $composableBuilder(
+    column: $table.lifecycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recurrenceRule => $composableBuilder(
+    column: $table.recurrenceRule,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get remoteConfirmed => $composableBuilder(
+    column: $table.remoteConfirmed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pendingUpload => $composableBuilder(
+    column: $table.pendingUpload,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1220,6 +1598,36 @@ class $$CalendarEntriesTableOrderingComposer
     column: $table.backendNoteId,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get titleAudioPath => $composableBuilder(
+    column: $table.titleAudioPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lifecycle => $composableBuilder(
+    column: $table.lifecycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recurrenceRule => $composableBuilder(
+    column: $table.recurrenceRule,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get remoteConfirmed => $composableBuilder(
+    column: $table.remoteConfirmed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pendingUpload => $composableBuilder(
+    column: $table.pendingUpload,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CalendarEntriesTableAnnotationComposer
@@ -1268,6 +1676,34 @@ class $$CalendarEntriesTableAnnotationComposer
     column: $table.backendNoteId,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get titleAudioPath => $composableBuilder(
+    column: $table.titleAudioPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lifecycle =>
+      $composableBuilder(column: $table.lifecycle, builder: (column) => column);
+
+  GeneratedColumn<String> get recurrenceRule => $composableBuilder(
+    column: $table.recurrenceRule,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isCompleted => $composableBuilder(
+    column: $table.isCompleted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get remoteConfirmed => $composableBuilder(
+    column: $table.remoteConfirmed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get pendingUpload => $composableBuilder(
+    column: $table.pendingUpload,
+    builder: (column) => column,
+  );
 }
 
 class $$CalendarEntriesTableTableManager
@@ -1313,6 +1749,12 @@ class $$CalendarEntriesTableTableManager
                 Value<DateTime?> reminderAt = const Value.absent(),
                 Value<String?> title = const Value.absent(),
                 Value<String?> backendNoteId = const Value.absent(),
+                Value<String?> titleAudioPath = const Value.absent(),
+                Value<String> lifecycle = const Value.absent(),
+                Value<String?> recurrenceRule = const Value.absent(),
+                Value<bool> isCompleted = const Value.absent(),
+                Value<bool> remoteConfirmed = const Value.absent(),
+                Value<bool> pendingUpload = const Value.absent(),
               }) => CalendarEntriesCompanion(
                 id: id,
                 localPath: localPath,
@@ -1324,6 +1766,12 @@ class $$CalendarEntriesTableTableManager
                 reminderAt: reminderAt,
                 title: title,
                 backendNoteId: backendNoteId,
+                titleAudioPath: titleAudioPath,
+                lifecycle: lifecycle,
+                recurrenceRule: recurrenceRule,
+                isCompleted: isCompleted,
+                remoteConfirmed: remoteConfirmed,
+                pendingUpload: pendingUpload,
               ),
           createCompanionCallback:
               ({
@@ -1337,6 +1785,12 @@ class $$CalendarEntriesTableTableManager
                 Value<DateTime?> reminderAt = const Value.absent(),
                 Value<String?> title = const Value.absent(),
                 Value<String?> backendNoteId = const Value.absent(),
+                Value<String?> titleAudioPath = const Value.absent(),
+                Value<String> lifecycle = const Value.absent(),
+                Value<String?> recurrenceRule = const Value.absent(),
+                Value<bool> isCompleted = const Value.absent(),
+                Value<bool> remoteConfirmed = const Value.absent(),
+                Value<bool> pendingUpload = const Value.absent(),
               }) => CalendarEntriesCompanion.insert(
                 id: id,
                 localPath: localPath,
@@ -1348,6 +1802,12 @@ class $$CalendarEntriesTableTableManager
                 reminderAt: reminderAt,
                 title: title,
                 backendNoteId: backendNoteId,
+                titleAudioPath: titleAudioPath,
+                lifecycle: lifecycle,
+                recurrenceRule: recurrenceRule,
+                isCompleted: isCompleted,
+                remoteConfirmed: remoteConfirmed,
+                pendingUpload: pendingUpload,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

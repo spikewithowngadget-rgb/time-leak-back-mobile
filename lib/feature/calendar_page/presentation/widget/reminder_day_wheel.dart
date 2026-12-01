@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:time_leak_flutter/core/resources/colors.dart';
 import 'package:time_leak_flutter/core/resources/style.dart';
+import 'package:time_leak_flutter/feature/notification/reminder_schedule.dart';
+
+export 'package:time_leak_flutter/feature/notification/reminder_schedule.dart' show reminderMaxDays;
 
 const int reminderMinDays = 1;
-const int reminderMaxDays = 100;
 
-/// Горизонтальное «рулевое колесо» для выбора числа дней (1–100).
+/// Горизонтальное «рулевое колесо» для выбора числа дней (1–[reminderMaxDays]).
 class ReminderDayWheel extends StatefulWidget {
   const ReminderDayWheel({
     super.key,

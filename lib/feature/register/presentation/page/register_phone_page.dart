@@ -67,6 +67,18 @@ class _RegisterPhonePageState extends State<RegisterPhonePage> {
       builder: (context, state) {
         return AuthPageLayout(
           appBar: _appBar(context),
+          bottom: state is RegisterLoading
+              ? const Center(child: CircularProgressIndicator(color: AppColors.brandColor1))
+              : AppButton(
+                  text: l10n.register_getCode,
+                  onPressed: () {
+                    if (_phoneController.text.isNotEmpty) {
+                      _registerCubit.sendOtp(_phoneController.text.trim());
+                    } else {
+                      TopSnackBar.show(context, message: l10n.register_errorEnterPhone);
+                    }
+                  },
+                ),
           children: [
             AuthPageHeader(
               title: l10n.register_title,
@@ -82,18 +94,6 @@ class _RegisterPhonePageState extends State<RegisterPhonePage> {
               enabled: state is! RegisterLoading,
             ),
           ],
-          bottom: state is RegisterLoading
-              ? const Center(child: CircularProgressIndicator(color: AppColors.brandColor1))
-              : AppButton(
-                  text: l10n.register_getCode,
-                  onPressed: () {
-                    if (_phoneController.text.isNotEmpty) {
-                      _registerCubit.sendOtp(_phoneController.text.trim());
-                    } else {
-                      TopSnackBar.show(context, message: l10n.register_errorEnterPhone);
-                    }
-                  },
-                ),
         );
       },
     );
